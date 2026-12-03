@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<title>猫咪图鉴</title>
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="猫咪图鉴">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<style>
+	body {
+		padding: 0;
+		margin: 0;
+		width: 100%;
+		font-family: "Lato", "Noto Sans TC", "MS Gothic", sans-serif;
+		user-select: none;
+	}
+	@keyframes tooltip {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+	.tooltip {
+		display: block;
+		position: absolute;
+		white-space: nowrap;
+		left: 0px;
+		top: 0px;
+		z-index: 1;
+		background-color: black;
+		color: white;
+		text-align: center;
+		border-radius: 6px;
+		padding: 0.3em 0.5em;
+		animation: 0.4s linear tooltip;
+	}
+	.grayscale {
+	}
+	[data-t="1"] .grayscale {
+		filter: brightness(0.6);
+	}
+	#cats a {
+		margin: 7px;
+		display: inline-block;
+	}
+	#cats img {
+		max-width: 13vw;
+		height: auto;
+	}
+	@media screen and (max-width: 600px) {
+		#cats a {
+			max-width: 15vw;
+		}
+	}
+	@media screen and (max-width: 500px) {
+		#cats a {
+			max-width: 17vw;
+		}
+	}
+	.btn,
+	.M button {
+		user-select: none;
+		font-size: larger;
+		cursor: pointer;
+		font-weight: bold;
+		color: #fff;
+		text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;
+		border: solid #000 2px;
+		background-image: linear-gradient(#ffd10a, #eb8900);
+		padding: 2px 0.5em;
+		text-align: center;
+		border-radius: 0.35em;
+		margin: 0.2em;
+	}
+	.btn:active, .M button:active {
+		background-color: #3e8e41 !important;
+		box-shadow: 2px 3px #666;
+		transform: translateY(2px);
+	}
+	fieldset button {
+		display: flex;
+		align-items: center;
+	}
+	.or {
+		cursor: pointer;
+		transition: 0.4s;
+	}
+	.or:active {
+		transform: translate(2px, 2px);
+	}
+	#loader {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		z-index: 1;
+		width: 120px;
+		height: 120px;
+		margin: -76px 0 0 -76px;
+		border: 16px solid #f3f3f3;
+		border-radius: 50%;
+		border-top: 16px solid #3498db;
+		-webkit-animation: spin 2s linear infinite;
+		animation: spin 2s linear infinite;
+	}
+	@-webkit-keyframes spin {
+		0% {
+			-webkit-transform: rotate(0deg);
+		}
+		100% {
+			-webkit-transform: rotate(360deg);
+		}
+	}
+	@keyframes spin {
+		0% {
+			transform: rotate(0deg);
+		}
+		100% {
+			transform: rotate(360deg);
+		}
+	}
+	.M {
+		max-width: 90vw;
+		margin: auto;
+		margin-top: 10vh;
+		background-color: #595959;
+		position: relative;
+		padding: 1em;
+		border-radius: 0.5em;
+		outline: 0;
+		box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.2),
+			0 4px 20px 0 rgba(0, 0, 0, 0.19);
+		color: #efefef;
+	}
+	.modal {
+		display: none;
+		position: fixed;
+		left: 0;
+		top: 0;
+		background-color: #0000008a;
+		width: 100%;
+		height: 100%;
+		overflow: auto;
+		z-index: 2;
+	}
+	input[type="radio"] {
+		width: 24px;
+		height: 24px;
+		position: relative;
+		top: 6px;
+	}
+	.selected {
+		background-image: linear-gradient(
+			rgb(66, 156, 78),
+			rgb(47, 110, 55)
+		) !important;
+	}
+	#trait-f .selected:nth-child(2) {
+		background-image: linear-gradient(
+			rgb(255, 75, 3),
+			rgb(172, 51, 0)
+		) !important;
+	}
+	#trait-f .selected:nth-child(3) {
+		background-image: linear-gradient(
+			rgb(119, 177, 66),
+			rgb(86, 129, 48)
+		) !important;
+	}
+	#trait-f .selected:nth-child(4) {
+		background-image: linear-gradient(
+			rgb(56, 56, 56),
+			rgb(32, 32, 32)
+		) !important;
+	}
+	#trait-f .selected:nth-child(5) {
+		background-image: linear-gradient(
+			140deg,
+			rgb(227, 227, 227) 0%,
+			rgb(175, 175, 175) 25%,
+			rgb(227, 227, 227) 75%,
+			rgb(175, 175, 175) 100%
+		) !important;
+	}
+	#trait-f .selected:nth-child(6) {
+		background-image: linear-gradient(
+			rgb(205, 191, 54),
+			rgb(141, 131, 35)
+		) !important;
+	}
+	#trait-f .selected:nth-child(7) {
+		background-image: linear-gradient(
+			rgb(33, 213, 191),
+			rgb(24, 149, 134)
+		) !important;
+	}
+	#trait-f .selected:nth-child(8) {
+		background-image: linear-gradient(
+			rgb(172, 38, 227),
+			rgb(121, 27, 159)
+		) !important;
+	}
+	#trait-f .selected:nth-child(9) {
+		background-image: linear-gradient(
+			rgb(179, 191, 207),
+			rgb(161, 176, 195)
+		) !important;
+	}
+	#trait-f .selected:nth-child(10) {
+		background-image: linear-gradient(
+			rgb(129, 145, 48),
+			rgb(103, 112, 11)
+		) !important;
+	}
+	#trait-f .selected:nth-child(11) {
+		background-image: linear-gradient(
+			rgb(82, 144, 187),
+			rgb(55, 80, 146)
+		) !important;
+	}
+	.ok {
+		display: flex;
+		justify-content: center;
+	}
+	.ok button {
+		width: 8em;
+		padding: 0.3em 0;
+		gap: 1em;
+	}
+	.ok button:first-child {
+		background-image: linear-gradient(#2196f3, #3f51b5);
+	}
+	.ok button:nth-child(2) {
+		background-image: linear-gradient(#ff5722, #e72213);
+	}
+	.fav {
+		background-image: linear-gradient(
+			rgb(255, 75, 3),
+			rgb(172, 51, 0)
+		);
+	}
+	</style>
+	<script src="cat_guide.js" type="module"></script>
+</head>
+<body>
+	<div id="loader"></div>
+	<h1 style="background-image: linear-gradient(#955100, #633600);text-shadow: -1px 0 2px #e9ac64, 0 1px 2px #e9ac64, 1px 0 2px white, 0 -1px 2px #e9ac64;font-size: larger;margin: 0;padding: 0.1em 3em;"> 猫咪图鉴 <a href="https://ponosgames.com/information/appli/battlecats/zukan/tw/index.html" rel="noreferrer" style="text-shadow: none;color: black;color: white;font-size: smaller;text-decoration: none;font-weight: lighter;float: right;"> 什么是猫咪图鉴？ </a>
+		</h1>
+	<div style="display: none;background-image: linear-gradient(#4093b5, #4794b3, #4093b5);padding: 1vh 4vw;min-height: 100vh;">
+		<button class="btn C">稀有度</button>
+		<div class="modal">
+			<div class="M">
+				<fieldset id="rarity" style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>选择稀有度</legend>
+					<button value="0">基本</button>
+					<button value="1">EX</button>
+					<button value="2">稀有</button>
+					<button value="3">激稀有</button>
+					<button value="4">超激稀有</button>
+					<button value="5">传说稀有</button>
+				</fieldset>
+				<div class="ok">
+					<button class="filter">筛选</button>
+					<button class="clear">清除</button>
+				</div>
+			</div>
+		</div>
+		<button class="btn C">攻击对象</button>
+		<div class="modal">
+			<div class="M">
+				<img class="or" src="and.png">
+				<fieldset id="trait-f" style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>选择攻击对象</legend>
+					<button value="1">红色敌人</button>
+					<button value="2">漂浮敌人</button>
+					<button value="4">黑色敌人</button>
+					<button value="8">钢铁敌人</button>
+					<button value="16">天使</button>
+					<button value="32">异星战士</button>
+					<button value="64">不死生物</button>
+					<button value="256">无属性</button>
+					<button value="128">古代种</button>
+					<button value="2048">恶魔</button>
+				</fieldset>
+				<div class="ok">
+					<button class="filter">筛选</button>
+					<button class="clear">清除</button>
+				</div>
+			</div>
+		</div>
+		<button class="btn C">效果能力</button>
+		<div class="modal">
+			<div class="M" id="ab">
+				<img class="or" src="or.png">
+				<fieldset style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>效果</legend>
+					<button value="21">
+						<img src="/battle-cats-info/online/img/i/a/21.png" width="40" height="40">攻击力下降 </button>
+					<button value="22">
+						<img src="/battle-cats-info/online/img/i/a/22.png" width="40" height="40">使动作停止 </button>
+					<button value="23">
+						<img src="/battle-cats-info/online/img/i/a/23.png" width="40" height="40">使动作变慢 </button>
+					<button value="24">
+						<img src="/battle-cats-info/online/img/i/a/24.png" width="40" height="40">只能攻击 </button>
+					<button value="25">
+						<img src="/battle-cats-info/online/img/i/a/25.png" width="40" height="40">善于攻击 </button>
+					<button value="26">
+						<img src="/battle-cats-info/online/img/i/a/26.png" width="40" height="40">很耐打 </button>
+					<button value="27">
+						<img src="/battle-cats-info/online/img/i/a/27.png" width="40" height="40">超级耐打 </button>
+					<button value="28">
+						<img src="/battle-cats-info/online/img/i/a/28.png" width="40" height="40">超大伤害 </button>
+					<button value="29">
+						<img src="/battle-cats-info/online/img/i/a/29.png" width="40" height="40">极度伤害 </button>
+					<button value="30">
+						<img src="/battle-cats-info/online/img/i/a/30.png" width="40" height="40">打飞敌人 </button>
+					<button value="31">
+						<img src="/battle-cats-info/online/img/i/a/31.png" width="40" height="40">传送 </button>
+					<button value="33">
+						<img src="/battle-cats-info/online/img/i/a/33.png" width="40" height="40">诅咒 </button>
+					<button value="32">
+						<img src="/battle-cats-info/online/img/i/a/32.png" width="40" height="40">攻击无效 </button>
+				</fieldset>
+				<fieldset style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>能力</legend>
+					<button value="1">
+						<img src="/battle-cats-info/online/img/i/a/1.png" width="40" height="40">攻击力上升 </button>
+					<button value="2">
+						<img src="/battle-cats-info/online/img/i/a/2.png" width="40" height="40">死前存活 </button>
+					<button value="3">
+						<img src="/battle-cats-info/online/img/i/a/3.png" width="40" height="40">善于攻城 </button>
+					<button value="4">
+						<img src="/battle-cats-info/online/img/i/a/4.png" width="40" height="40">会心一击 </button>
+					<button value="44">
+						<img src="/battle-cats-info/online/img/i/a/44.png" width="40" height="40">钢铁杀手 </button>
+					<button value="5">
+						<img src="/battle-cats-info/online/img/i/a/5.png" width="40" height="40">终结不死 </button>
+					<button value="6">
+						<img src="/battle-cats-info/online/img/i/a/6.png" width="40" height="40">灵魂攻击 </button>
+					<button value="7">
+						<img src="/battle-cats-info/online/img/i/a/7.png" width="40" height="40">破坏护盾 </button>
+					<button value="8">
+						<img src="/battle-cats-info/online/img/i/a/8.png" width="40" height="40">破坏恶魔盾 </button>
+					<button value="9">
+						<img src="/battle-cats-info/online/img/i/a/9.png" width="40" height="40">浑身一击 </button>
+					<button value="10">
+						<img src="/battle-cats-info/online/img/i/a/10.png" width="40" height="40">得到很多金钱 </button>
+					<button value="11">
+						<img src="/battle-cats-info/online/img/i/a/11.png" width="40" height="40">钢铁 </button>
+					<button value="12">
+						<img src="/battle-cats-info/online/img/i/a/12.png" width="40" height="40">小波动 </button>
+					<button value="13">
+						<img src="/battle-cats-info/online/img/i/a/13.png" width="40" height="40">波动 </button>
+					<button value="14">
+						<img src="/battle-cats-info/online/img/i/a/14.png" width="40" height="40">小烈波 </button>
+					<button value="15">
+						<img src="/battle-cats-info/online/img/i/a/15.png" width="40" height="40">烈波攻击 </button>
+					<button value="40">
+						<img src="/battle-cats-info/online/img/i/a/40.png" width="40" height="40">烈波反击 </button>
+					<button value="45">
+						<img src="/battle-cats-info/online/img/i/a/45.png" width="40" height="40">爆波攻击 </button>
+					<button value="16">
+						<img src="/battle-cats-info/online/img/i/a/16.png" width="40" height="40">波动灭止 </button>
+					<button value="43">
+						<img src="/battle-cats-info/online/img/i/a/43.png" width="40" height="40">召唤 </button>
+					<button value="1001">
+						<img src="/battle-cats-info/online/img/i/o/1.png" width="40" height="40">单体攻击 </button>
+					<button value="1002">
+						<img src="/battle-cats-info/online/img/i/o/0.png" width="40" height="40">范围攻击 </button>
+					<button value="1004">
+						<img src="/battle-cats-info/online/img/i/o/2.png" width="40" height="40">远距攻击 </button>
+					<button value="1008">
+						<img src="/battle-cats-info/online/img/i/o/3.png" width="40" height="40">全方位攻击 </button>
+					<button value="19">
+						<img src="/battle-cats-info/online/img/i/a/19.png" width="40" height="40">终结魔女 </button>
+					<button value="20">
+						<img src="/battle-cats-info/online/img/i/a/20.png" width="40" height="40">终结使徒 </button>
+					<button value="17">
+						<img src="/battle-cats-info/online/img/i/a/17.png" width="40" height="40">超生命体特效 </button>
+					<button value="18">
+						<img src="/battle-cats-info/online/img/i/a/18.png" width="40" height="40">超兽特效 </button>
+					<button value="42">
+						<img src="/battle-cats-info/online/img/i/a/42.png" width="40" height="40">超贤者特效 </button>
+					<button value="46">
+						<img src="/battle-cats-info/online/img/i/a/46.png" width="40" height="40">怪人特效 </button>
+					<button value="37">
+						<img src="/battle-cats-info/online/img/i/a/37.png" width="40" height="40">一次攻击 </button>
+					<button value="48">
+						<img src="/battle-cats-info/online/img/i/a/48.png" width="40" height="40">缩短生产时间 </button>
+					<button value="49">
+						<img src="/battle-cats-info/online/img/i/a/49.png" width="40" height="40">新增猫咪联组 </button>
+				</fieldset>
+				<fieldset style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>抗性</legend>
+					<button value="32">
+						<img src="/battle-cats-info/online/img/i/m/5.png" width="40" height="40">攻击力下降无效 </button>
+					<button value="2">
+						<img src="/battle-cats-info/online/img/i/m/1.png" width="40" height="40">动作停止无效 </button>
+					<button value="4">
+						<img src="/battle-cats-info/online/img/i/m/2.png" width="40" height="40">动作变慢无效 </button>
+					<button value="8">
+						<img src="/battle-cats-info/online/img/i/m/3.png" width="40" height="40">打飞敌人无效 </button>
+					<button value="1">
+						<img src="/battle-cats-info/online/img/i/m/0.png" width="40" height="40">波动伤害无效 </button>
+					<button value="16">
+						<img src="/battle-cats-info/online/img/i/m/4.png" width="40" height="40">烈波伤害无效 </button>
+					<button value="1024">
+						<img src="/battle-cats-info/online/img/i/m/10.png" width="40" height="40">爆波伤害无效 </button>
+					<button value="64">
+						<img src="/battle-cats-info/online/img/i/m/6.png" width="40" height="40">传送无效 </button>
+					<button value="128">
+						<img src="/battle-cats-info/online/img/i/m/7.png" width="40" height="40">古代的诅咒无效 </button>
+					<button value="256">
+						<img src="/battle-cats-info/online/img/i/m/8.png" width="40" height="40">毒击伤害无效 </button>
+					<button value="512">
+						<img src="/battle-cats-info/online/img/i/m/9.png" width="40" height="40">魔王震波无效 </button>
+					<button value="2048">
+						<img src="/battle-cats-info/online/img/i/m/11.png" width="40" height="40">延迟无效 </button>
+				</fieldset>
+				<fieldset style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>耐性</legend>
+					<button value="0">
+						<img src="/battle-cats-info/online/img/i/r/0.png" width="40" height="40">抗击耐性 </button>
+					<button value="1">
+						<img src="/battle-cats-info/online/img/i/r/1.png" width="40" height="40">动止耐性 </button>
+					<button value="2">
+						<img src="/battle-cats-info/online/img/i/r/2.png" width="40" height="40">动慢耐性 </button>
+					<button value="3">
+						<img src="/battle-cats-info/online/img/i/r/3.png" width="40" height="40">抗飞耐性 </button>
+					<button value="4">
+						<img src="/battle-cats-info/online/img/i/r/4.png" width="40" height="40">抗波耐性 </button>
+					<button value="5">
+						<img src="/battle-cats-info/online/img/i/r/5.png" width="40" height="40">抗烈波耐性 </button>
+					<button value="8">
+						<img src="/battle-cats-info/online/img/i/r/8.png" width="40" height="40">抗传耐性 </button>
+					<button value="6">
+						<img src="/battle-cats-info/online/img/i/r/6.png" width="40" height="40">抗古代诅咒耐性 </button>
+					<button value="7">
+						<img src="/battle-cats-info/online/img/i/r/7.png" width="40" height="40">抗毒耐性 </button>
+				</fieldset>
+				<div class="ok">
+					<button class="filter">筛选</button>
+					<button class="clear">清除</button>
+				</div>
+			</div>
+		</div>
+		<button class="btn C">本能</button>
+		<div class="modal">
+			<div class="M">
+				<form>
+					<fieldset id="to">
+						<legend>本能解放</legend>
+						<p>
+							<input name="t" type="radio" id="t0" checked>
+							<label for="t0">不限制</label>
+						</p>
+						<p>
+							<input name="t" type="radio" id="t1">
+							<label for="t1">无本能</label>
+						</p>
+						<p>
+							<input name="t" type="radio" id="t2">
+							<label for="t2">开放本能</label>
+						</p>
+						<p>
+							<input name="t" type="radio" id="t3">
+							<label for="t3">开放超本能</label>
+						</p>
+						<p>
+							<input name="t" type="radio" id="t4">
+							<label for="t4">开放第四进化</label>
+						</p>
+					</fieldset>
+					<fieldset id="orb-count">
+						<legend>本能玉</legend>
+						<p>
+							<input name="orbc" type="radio" id="orbc-0" checked>
+							<label for="orbc-0">不限制</label>
+						</p>
+						<p>
+							<input name="orbc" type="radio" id="orbc-1">
+							<label for="orbc-1">可装置 1 颗</label>
+						</p>
+						<p>
+							<input name="orbc" type="radio" id="orbc-2">
+							<label for="orbc-2">可装置 2 颗</label>
+						</p>
+					</fieldset>
+				</form>
+				<div class="ok">
+					<button class="filter">筛选</button>
+				</div>
+			</div>
+		</div>
+		<button class="btn C">名称</button>
+		<div class="modal" id="name">
+			<div class="M">
+				<form role="search" style="width: 100%;">
+					<fieldset>
+						<legend>搜寻名称或Id</legend>
+						<input aria-label="搜寻名称或Id" id="name-search" name="q" placeholder="搜寻名称或Id" style="padding: .5em 1em;width: 100%;font-size: larger;border-radius: 4px;border: 2px solid #9E9E9E;" type="search">
+					</fieldset>
+					<input style="display: block;width: 10em;margin: .5em auto;" class="btn" type="submit" name="s" value="搜寻" id="search-name">
+				</form>
+			</div>
+		</div>
+		<button class="btn C">分类</button>
+		<div class="modal">
+			<div class="M">
+				<fieldset id="G0" style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>特殊</legend>
+					<button value="37,38,41,46,47,48,49,50,51,52,55,56,58,145,146,147,148,149,197,198,308,325,376,495,523">常驻稀有猫</button>
+					<button value="30,31,32,33,35,36,39,40,61,150,151,152,153,199,307,377,522">常驻激稀有猫</button>
+					<button value="443,444,445,446,447">土龙钻部队</button>
+					<button value="129,131,144,200">限定激稀有系列</button>
+					<button value="237,238,239">猫咪军团支援队</button>
+					<button value="629,636,645,654,662,667,684,688,694">洗脑猫</button>
+					<button value="91,92,93,94,95,96,97,98,99">狂乱猫</button>
+					<button value="319,695,785,852">杀意猫</button>
+					<button value="9,10,11,12,13,14,15,18,19,20,21,22,23">EX罐头购买猫</button>
+					<button value="16,24,25,123,437,462,622">世界/未来/宇宙/魔界掉落猫</button>
+					<button value="130,172,268,323,426,464,532,568,613,653,691,728,771,801,854">传说关卡掉落猫</button>
+					<button value="352,383,554">风云猫咪塔掉落猫</button>
+					<button value="60,78,88,126,154,201,260,267,273,284,287,324,379,382,442,452,507,521,527,528,531,539,545,553,581,621,623,630,708,718,819,851">降临和漩涡关卡掉落</button>
+					<button value="656,658,659,663,664,665,669,670,675,676,685,691,697,700,706,707,713,716,717,720,724,730,757,765,870,871">远古的蛋</button>
+					<button value="63,70,74,79,80,81,100,104,109,122,128,132">月份猫</button>
+				</fieldset>
+				<fieldset id="G1" style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>常驻转蛋池</legend>
+					<button value="435,824,886,520">超级选拔祭</button>
+					<button value="484,543,520">特极选拔祭</button>
+					<button value="448,449,450,451,455,461,463,478,481,493,544,873">下载纪念选拔</button>
+					<button value="731,738,269,318,333,378,380,441,529,543,585,609,641,657,690,705,779,787,837,859">超极猫咪祭</button>
+					<button value="731,269,318,380,529,585,641,690,779,837">超级猫咪祭</button>
+					<button value="738,333,378,441,543,609,657,705,787,859">特级猫咪祭</button>
+					<button value="269,283,286,318,333,378,380,397,441,529,543,559,585,609,612,641,657,686,690,705,779,787">白金转蛋</button>
+					<button value="448,449,450,451,455,461,463,478,481,493,586,731,738,269,283,286,318,333,378,380,397,441,529,543,559,585,609,612,641,657,686,690,705,779,787">传说转蛋</button>
+					<button value="461,34,168,169,170,171,240,436,546,625,712,781">传说中的不明猫一族</button>
+					<button value="455,42,43,44,57,59,143,427,519,617,668,763,869">超激烈爆弹</button>
+					<button value="448,71,72,73,124,125,158,338,496,618,649,754,850">战国武神巴萨拉斯</button>
+					<button value="449,75,76,105,106,107,159,351,502,619,647,733,830">电脑学园银河美少女</button>
+					<button value="450,83,84,85,86,87,177,396,505,620,660,760,861">超破坏大帝龙皇因佩拉斯</button>
+					<button value="451,134,135,136,137,138,203,322,525,633,692,769,877">超古代勇者超级灵魂勇者</button>
+					<button value="481,194,195,196,212,226,261,431,533,634,698,774">逆袭的战士黑暗英雄</button>
+					<button value="493,257,258,259,271,272,316,439,534,642,723,811">究极降临巨神宙斯</button>
+					<button value="463,304,305,306,355,417,594,632,674,715,799">革命军队钢铁战团</button>
+					<button value="478,359,360,361,401,569,631,655,719,817">古灵精怪元素小精灵</button>
+					<button value="587,588,644,589">情人节淑女们</button>
+					<button value="648,693,736,786">白色情人节转蛋</button>
+					<button value="330,331,595,699,737,332">复活节嘉年华</button>
+					<button value="661,711,756,862">完美新娘</button>
+					<button value="275,354,438,563,666,820,276,565,566">夏日美少女团 绚烂阳光</button>
+					<button value="274,494,564,614,714,759,872,276,565,566">夏日美少女团 悠然海洋</button>
+					<button value="229,230,302,570,683,772,228,773">万圣节转蛋</button>
+					<button value="241,242,243,310,526,584,687,777">圣诞美少女</button>
+					<button value="283,286,397,559,686">破坏者祭</button>
+					<button value="283">红色破坏者</button>
+					<button value="286">飘浮破坏者</button>
+					<button value="397,228,276,314,332,589">钢铁破坏者</button>
+					<button value="559">波动破坏者</button>
+					<button value="686">超生命体破坏者</button>
+					<button value="586,229,230,241,242,243,274,275,302,310,330,331,354,438,494,526,563,564,570,584,587,588,595,614,644,648,661,666,683,687,693,699,711,714,736,737,756,759,772,777,786,820,228,276,314,332,565,566,589,773">超国王祭</button>
+					<button value="448,449,450,451,455,461,463,478,481,493,544,302,330,612,644,661,687,714">女王祭</button>
+				</fieldset>
+				<fieldset id="G2" style="display: flex;flex-wrap: wrap;flex-direction: row;">
+					<legend>合作转蛋池</legend>
+					<button value="544,334,335,336,357,358,607,682,725,824">绝命美少女怪物萌娘队</button>
+					<button value="789,790,791,792,793,794">范马刃牙</button>
+					<button value="881,746,747,748,749,878,879,880,750,751">神剑闯江湖－明治剑客浪漫谭－</button>
+					<button value="741,742">神魔之塔</button>
+					<button value="66,161,337,485,530,68,160,486,64,65,67">公主踢骑士Sweets</button>
+					<button value="119,185,186,187,188,345,346,506,768,117,118,189,190,344,110,111,112,113,114,115,116">梅露可物语</button>
+					<button value="350,430,349,348">蛋黄哥</button>
+					<button value="236,235,232,233,234">悠闲世界树</button>
+					<button value="174,173">活下去！曼波鱼！</button>
+					<button value="180,270,341,482,429,428">消灭都市</button>
+					<button value="222,223,224,225,727,219,220,215,216,217,218,221">越南大战</button>
+					<button value="288,289,290,291,292,440,778,293,294,295,296,297,298">魔法少女小圆</button>
+					<button value="326,327">Crash Fever</button>
+					<button value="362,363,364,365,366,367,368,456,864,865,460,370,371,372,458,459">Fate/stay night [HF]</button>
+					<button value="393,394,395,390,391,392">实况野球</button>
+					<button value="815,412,413,415,547,549,550,814,409,410,489,406,407,408,552">福音战士合作转蛋</button>
+					<button value="815,414,416,487,488,548,551,709,710,411,490,491,406,407,408,552">福音战士合作转蛋2nd</button>
+					<button value="466,467,468,469,470,471,555,762,472,556">圣魔大战</button>
+					<button value="510,515,516,517,571,574,575,681,827,576,828,829,577,578,579,580">快打旋风V CE合作转蛋 BLUE TEAM</button>
+					<button value="510,511,512,513,514,572,573,680,826,576,828,829,577,578,579,580">快打旋风V CE合作转蛋 RED TEAM</button>
+					<button value="840,841,842,843,844,845,846,847">鬼灭之刃</button>
+					<button value="535,536,537,560,582,583,590,722,561,591,562,592,593">初音未来</button>
+					<button value="596,597,598,599,600,671,601,602,603,672,605">乱马1/2</button>
+					<button value="">热血！大运动会 红队</button>
+					<button value="">热血！大运动会 黑队</button>
+					<button value="90">龙族扑克</button>
+					<button value="803,804,805,806,809">音速小子</button>
+				</fieldset>
+				<div class="ok">
+					<button class="filter">筛选</button>
+					<button class="clear">清除</button>
+				</div>
+			</div>
+		</div>
+		<button class="btn filter" id="fav-only">我的最爱</button>
+		<button class="btn selected filter" id="ex-only">限定角色</button>
+		<button class="btn" id="clear-all">清除全部</button>
+		<button class="btn filter" id="display-order">按编号排序</button>
+		<div class="modal" id="not-f">
+			<div class="M" style="text-align: center;font-weight: bold;max-width: 25em;font-size: larger;">进行筛选的结果，找不到
+				<br>符合条件的角色 </div>
+		</div>
+		<div style="z-index: 3;display: none;position: absolute;margin: 0;top: 0;left: 50%;transform: translate(-50%, 0%);">
+			<div id="text" class="M" style="text-align: center;width: 35em;font-size: larger;box-shadow: none;background-color: #ffffffb0;color: black;font-weight: bold;"></div>
+		</div>
+		<div id="cats" style="margin-top:7px;"></div>
+	</div>
+	<button class="btn" style="position: fixed;right: 1vw;bottom: 1vh;" id="favorite" data-s="0">★设定我的最爱</button>
+</body>
+</html>

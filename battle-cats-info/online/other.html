@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>其他功能</title>
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="其他功能">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<style>
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: #f1f1f1;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #888;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #555;
+	}
+	h1 {
+		font-size: 2em;
+	}
+	h2 {
+		font-size: 1.5em;
+	}
+	h3 {
+		font-size: 1.3em;
+	}
+	:root {
+		--bg: #fff;
+		--color: black;
+		--ac: #4d64ff;
+	}
+	:root.dark {
+		--bg: #141414;
+		--color: #f8f8f2;
+		--ac: #7c8eff;
+	}
+	input {
+		font: inherit;
+		margin: 0;
+		text-align: left;
+	}
+	body {
+		color: var(--color);
+		background-color: var(--bg);
+		padding: 0;
+		margin: 0;
+		font-size: clamp(14px, 0.7vw + 5px, 24px);
+	}
+	.main-content {
+		width: 65%;
+		margin: 0 auto;
+	}
+	@media only screen and (max-width: 1100px) {
+		.main-content {
+		width: 80%;
+		}
+	}
+	@media only screen and (max-width: 768px) {
+		.main-content {
+		width: 96%;
+		}
+	}
+	a,
+	a:visited,
+	a:hover,
+	a:active {
+		color: var(--ac) !important;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	th,
+	td {
+		border: 1px solid #ccc;
+		padding: 0.5em;
+	}
+	table {
+		text-align: center;
+		display: block;
+		overflow: auto;
+		width: max-content;
+		max-width: 100%;
+		white-space: nowrap;
+		border-collapse: collapse;
+		margin: 0 auto;
+		margin-bottom: 1em;
+	}
+	blockquote {
+		border-left-style: solid;
+		border-left-width: 0.2em;
+		border-left-color: rgb(204, 204, 204);
+		margin: 1.5em 0;
+		padding-left: 1.5em;
+		line-height: 2.4em;
+	}
+	thead th {
+    	background-color: #cfcfcf;
+	    border: 1px solid #b2b2b2;
+	}
+	tbody th {
+		font-weight: normal;
+		background-color: #e2e2e2;
+	}
+	:root.dark thead th {
+		background-color: #2f2f2f !important;
+	}
+	:root.dark tbody th {
+		background-color: #2f2f2f !important;
+	}
+	.pink-tbl thead th {
+		background-color: #f1cac8;
+	}
+	.pink-tbl tbody th {
+		background-color: #f5dddc;
+	}
+	.blue-tbl thead th {
+		background-color: #c4ccff;
+	}
+	.blue-tbl tbody th {
+		background-color: #d7ddff;
+	}
+	.green-tbl thead th {
+		background-color: #c4e0c6;
+	}
+	.green-tbl tbody th {
+		background-color: #d2e7d3;
+	}
+	.icon {
+		vertical-align: middle;
+		height: 1.5em;
+		width: auto;
+	}
+	.icon-l {
+		vertical-align: middle;
+		height: 2.5em;
+		width: auto;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="text-align:center;">
+		其他功能
+	</h1>
+<div class="main-content">
+	<h2>网站内资源</h2>
+	<ul>
+		<li><a href="ototo.html">城堡宝开发队</a></li>
+		<li><a href="materials.html">城堡素材掉落率</a></li>
+		<li><a href="combo_effect.html">猫咪联组效果</a></li>
+		<li><a href="metal_killer.html">钢铁杀手敌方体力计算</a></li>
+		<li><a href="dpsgraph_png.html">DPS-距离图表（PNG点阵图）</a></li>
+		<li><a href="dpsgraph_svg.html">DPS-距离图表（SVG向量图）</a></li>
+		<li><a href="treasure_list.html">宝物关卡对照</a></li>
+		<li><a href="crown.html">关卡倍率一览</a></li>
+		<li><a href="rewards.html">关卡奖励一览</a></li>
+		<li><a href="gamatoto.html">加码多多队员一览</a></li>
+		<li><a href="stage_difficulty.html">关卡难易度列表</a></li>
+	</ul>
+
+	<h2>猫咪大战争 官方</h2>
+	<ul>
+		<li><a target="_blank" href="https://battlecats.club/tw/">猫咪大入口</a></li>
+		<li><a target="_blank" href="https://play.google.com/store/apps/details?id=jp.co.ponos.battlecatstw">Google Play</a></li>
+		<li><a target="_blank" href="https://apps.apple.com/tw/app/%E8%B2%93%E5%92%AA%E5%A4%A7%E6%88%B0%E7%88%AD/id971601423">App Store</a></li>
+		<li><a target="_blank" href="https://www.youtube.com/channel/UC6UBir4I6o_0dJQa8eoGoDQ">YouTube</a></li>
+		<li><a target="_blank" href="https://www.instagram.com/insta_nyanko_zh/">Instagram</a></li>
+		<li><a target="_blank" href="https://www.facebook.com/NyankoTW">Facebook</a></li>
+	</ul>
+
+	<h2>にゃんこ大戦争 公式</h2>
+	<ul>
+		<li><a target="_blank" href="https://battlecats.club/">猫咪大入口</a></li>
+		<li><a target="_blank" href="https://www.nyanko-daishoten.jp/">猫咪大商店</a></li>
+		<li><a target="_blank" href="https://play.google.com/store/apps/details?id=jp.co.ponos.battlecats">Google Play</a></li>
+		<li><a target="_blank" href="https://itunes.apple.com/jp/app/battle-cats/id547145938?l=ja&ls=1&mt=8">App Store</a></li>
+		<li><a target="_blank" href="https://twitter.com/PONOS_GAME">Twitter</a></li>
+		<li><a target="_blank" href="https://www.youtube.com/channel/UCORhp_TycEGGw-PEo6igDMg">YouTube</a></li>
+		<li><a target="_blank" href="https://www.facebook.com/ponosgame/">Facebook</a></li>
+		<li><a target="_blank" href="https://www.instagram.com/insta_nyanko/?hl=ja">Instagram</a></li>
+		<li><a target="_blank" href="https://line.me/ti/p/%40ggz7977g">LINE</a></li>
+	</ul>
+
+	<h2>其他攻略网站</h2>
+	<ul>
+		<li><a target="_blank" href="https://battlecats.miraheze.org/wiki/Battle_Cats_Wiki">Miraheze Wiki</a></li>
+		<li><a target="_blank" href="https://battlecatsstats.com/">Battle Cats Stats</a></li>
+		<li><a target="_blank" href="https://www.battlecatsdata.com/">Battle Cats Data（英文敌人资料库）</a></li>
+		<li><a target="_blank" href="https://battlecats.anypupil.com/">猫咪大战争 攻略网</a></li>
+		<li><a target="_blank" href="https://jarjarblink.github.io/JDB/">JDB</a></li>
+		<li><a target="_blank" href="https://www.reddit.com/r/battlecats/">Reddit</a></li>
+		<li><a target="_blank" href="https://thanksfeanor.pythonanywhere.com/UDP">UDP（已过期）</a></li>
+		<li><a target="_blank" href="https://mygamatoto.com">MyGamatoto</a></li>
+		<li><a target="_blank" href="https://clamchowder.pythonanywhere.com/missions.html">Monthly Missions</a></li>
+		<li><a target="_blank" href="https://github.com/battlecatsultimate">BCU</a></li>
+	</ul>
+	<ul>
+		<li><a target="_blank" href="https://forum.gamer.com.tw/B.php?bsn=23772">巴哈姆特</a></li>
+		<li><a target="_blank" href="https://www.facebook.com/groups/125513772713808">猫咪大战争 攻略社</a></li>
+		<li><a target="_blank" href="https://battlecats.2of3.net/">猫咪大战争 DB 数据资料</a></li>
+		<li><a target="_blank" href="https://forum.gamer.com.tw/C.php?bsn=23772&snA=15334">月间任务 - 敌人所在关卡查询网站</a></li>
+		<li><a target="_blank" href="https://play.google.com/store/apps/details?id=com.jkpb.nyangkolegend&hl=zh_TW">猫咪大战争月间任务搜索</a></li>
+		<li><a target="_blank" href="https://purin359.github.io/Talents/">本能一览/个人本能开放管理</a></li>
+		<li><a target="_blank" href="https://internet-coffee.github.io/GrandAbyss_Calculator/">地底迷宫计算机</a></li>
+		<li><a target="_blank" href="https://colab.research.google.com/drive/1HndJHZh8YZqs-QyXmFwUNg8tTGC6HCJZ">地底迷宫计算机（程式）</a></li>
+		<li><a target="_blank" href="https://docs.google.com/spreadsheets/d/1OWiimtVuHn_YcnyFvNVcwhg3MdlOGvUMH3CNTIYx7t0/edit?usp=sharing">TBC Name（已过期）</a></li>
+		<li><a target="_blank" href="https://docs.google.com/spreadsheets/d/1A_VmK-cx2Tsqcsc2yQ99Ifmom6KdCuu5KsyXQJuPsV8/edit?usp=sharing">BCI</a></li>
+		<li><a target="_blank" href="https://docs.google.com/document/d/1ZDjgukxcQeteHg6ezwMFXs_wkHiqVWNodOELXL_ts6g/edit?usp=sharing">加码多多详细</a></li>
+		<li><a target="_blank" href="https://docs.google.com/spreadsheets/d/1r6lsmC_9ykPSg60lLir-NY495GLkYpoGPbQMOdjok6E/edit?usp=sharing">猫战重要资讯列表</a></li>
+		<li><a target="_blank" href="https://docs.google.com/spreadsheets/d/1MgLiCzexQBI-S8-lFc4F8S3bzW6lTD8WTxyF1014Cys/edit?usp=sharing">猫战不重要资讯列表</a></li>
+	</ul>
+	<ul>
+		<li><a target="_blank" href="https://game8.jp/battlecats">Game8</a></li>
+		<li><a target="_blank" href="https://battlecats-db.com">超绝（DB）</a></li>
+		<li><a target="_blank" href="https://seesaawiki.jp/battlecatswiki/d/">Seesaa Wiki</a></li>
+		<li><a target="_blank" href="https://wikiwiki.jp/bccharadata/">WIKIWIKI</a></li>
+		<li><a target="_blank" href="https://gamerch.com/nyankokouryakuwiki/">Gamerch</a></li>
+	</ul>
+	<ul>
+		<li><a target="_blank" href="https://en.namu.wiki/w/%EB%83%A5%EC%BD%94%20%EB%8C%80%EC%A0%84%EC%9F%81">NamuWiki</a></li>
+	</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>降临和漩涡关卡掉落</title>
+	<meta name="description" content="降临和漩涡关卡掉落转蛋详细资讯">
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="降临和漩涡关卡掉落">
+	<meta property="og:description" content="降临和漩涡关卡掉落转蛋详细资讯">
+	<meta property="og:image" content="/battle-cats-info/online/img/b/advent_and_cyclone_drops.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<link rel="stylesheet" href="/battle-cats-info/online/dracula.css">
+	<link rel="stylesheet" href="/battle-cats-info/online/w3.css">
+	<style>
+	body {
+		width: 100%;
+		margin: 0 auto;
+		padding: 0;
+		padding-bottom: 4vh;
+		text-align: center;
+	}
+	table {
+		margin: 0 auto;
+		max-width: 1600px;
+	}
+	tbody > a {
+		display: block;
+	}
+	.tooltip svg {
+		margin-right: 0.6em;
+		fill: black;
+		width: 1.5em;
+		height: 1.5em;
+		cursor: pointer;
+	}
+	details {
+		margin-bottom: 1em;
+	}
+	summary {
+		cursor: pointer;
+		user-select: none;
+	}
+	.rate th {
+		border: 1px solid #b9b9b9;
+	}
+	.rate td,
+	.rate th {
+		padding: 0.3em 3em !important;
+		border: 1px solid #b9b9b9;
+	}
+	.B {
+		display: block;
+	}
+	.R td {
+		padding: 0;
+		padding-bottom: 1em;
+	}
+	.N th {
+		border: 1px solid #a9a9a9;
+	}
+	.N td {
+		padding: 0 2em !important;
+		border: 1px solid #a9a9a9;
+	}
+	.N img {
+		width: 5em;
+		height: auto;
+	}
+	.N a {
+		text-decoration: none;
+	}
+	.N td:first-child {
+		padding: 0 !important;
+	}
+	.Y th {
+		font-size: smaller;
+		border: 1px solid #999999;
+	}
+	.Y td {
+		font-size: smaller;
+		padding: 0.1em 2em !important;
+		border: 1px solid #999999;
+	}
+	.Y td:first-child {
+		background-color: #f3f3f3;
+	}
+	.Y td:nth-child(2) {
+		background-color: #d9d2e9;
+	}
+	.Y td:nth-child(3) {
+		background-color: #d9ead3;
+	}
+	.Y td:nth-child(4) {
+		background-color: #ead1dc;
+	}
+	.Y td:nth-child(5) {
+		background-color: #fce5cd;
+	}
+	.Y td:nth-child(6) {
+		background-color: #c9daf8;
+	}
+	.M {
+		box-sizing: border-box;
+		width: max(60%, 400px);
+		max-width: 100%;
+		margin: 0.7em auto;
+		padding: 0.3em 0.8em;
+		border: 1px solid #ccc;
+		text-align: left;
+	}
+	.M a {
+		text-decoration: none;
+		color: var(--color) !important;
+	}
+	.M a:hover {
+		color: var(--acolor) !important;
+		text-decoration: underline;
+	}
+	.dark td {
+		background-color: var(--bg) !important;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+	<script src="/battle-cats-info/online/gacha.js" type="module"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html" class="active">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="font-size:1.5em;">
+		降临和漩涡关卡掉落
+		<span class="ss-sub">降臨ステージ&amp;サイクロンドロップネコ</span>
+		<span class="ss-sub">Advent and Cyclone Drops</span>
+	</h1>
+
+	<img style="display: block;margin: 0 auto;width:min(95%, 860px);height:auto;" src="/battle-cats-info/online/img/b/advent_and_cyclone_drops.png" width="860" height="560">
+
+	<table class="w3-table w3-centered w3-striped" style="width:95%;margin:0 auto">
+		<tbody>
+			<tr>
+				<td>
+					<div style="font-weight:bold">铜像猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=60"><img src="/battle-cats-info/online/img/u/60/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						具有很强体力的肉盾角色<br>
+						攻击力似乎也很强<br>
+						有时候打飞钢铁敌人（范围攻击）<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">猫和宇宙</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=78"><img src="/battle-cats-info/online/img/u/78/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						擅长远距离攻击的太空人<br>
+						几乎没有什么体力。有时候能破坏护盾<br>
+						偶尔能使出会心一击<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">跳绳猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=88"><img src="/battle-cats-info/online/img/u/88/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						英文就是rope jumping<br>
+						生产成本低所以比较容易大量生产<br>
+						偶尔能使出会心一击<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">机关人偶猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=126"><img src="/battle-cats-info/online/img/u/126/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						以敏捷俐落的移动方式接近敌人<br>
+						至于他靠什么在移动・・・至今仍然是个谜<br>
+						有时候使钢铁敌人的动作变慢<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">呼拉圈猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=154"><img src="/battle-cats-info/online/img/u/154/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						看着渐渐突起的小腹<br>
+						决定开始摇呼拉圈减肥的猫<br>
+						偶尔会使钢铁敌人动作停止<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">仪队指挥猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=201"><img src="/battle-cats-info/online/img/u/201/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						以轻快节奏引领猫咪军团的猫<br>
+						仪队成员募集中<br>
+						有时候能降低钢铁敌人攻击力<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">赛格威猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=260"><img src="/battle-cats-info/online/img/u/260/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						搭乘未来交通工具的IT企业老总<br>
+						配备有惩罚按钮让他随时教训偷懒的员工<br>
+						善于攻击红色，黑色和天使敌人(范围攻击)<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">台风猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=267"><img src="/battle-cats-info/online/img/u/267/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						一心想要学校停课而变成台风的猫咪<br>
+						身负全国学生的期待持续北上中<br>
+						超高速攻击，有时候会使出会心一击(范围攻击)<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">啦啦队猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=273"><img src="/battle-cats-info/online/img/u/273/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						把青春都奉献给啦啦队了的角色<br>
+						用短短的手脚挥舞出「L・O・V・E」的文字<br>
+						必定能会心一击<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">猫咪特急</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=284"><img src="/battle-cats-info/online/img/u/284/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						最高时速222km　1节车厢　全座位一等车厢<br>
+						今天搭客率120％<br>
+						打倒敌人的时候可以得到很多金钱<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">猫咪球儿</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=287"><img src="/battle-cats-info/online/img/u/287/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						从小接受棒球英才教育的猫咪<br>
+						靠着打断百棒传接千球的训练挺进县大会第5名<br>
+						的名教练。对上异星战士很耐打(远距范围攻击)<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">冰壶猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=324"><img src="/battle-cats-info/online/img/u/324/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						瞄准目标后直线出击，意志坚定的猫咪<br>
+						撞击敌人就会一动也不动，如石坚硬的猫咪<br>
+						波动伤害无效<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">排球猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=379"><img src="/battle-cats-info/online/img/u/379/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						让人惊恐的名选手「市立体育馆魔女」<br>
+						灵巧地使用钉鞋把对方一举KO<br>
+						偶尔能使出会心一击（远距攻击）<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">玻璃猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=382"><img src="/battle-cats-info/online/img/u/382/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						玻璃做的猫<br>
+						认为人生就是要一撞定生死<br>
+						可使没有属性的敌人动作变慢(一次攻击)<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">带子猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=442"><img src="/battle-cats-info/online/img/u/442/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						休育婴假中的浪人猫<br>
+						每天都在公园旅行。对上没有属性<br>
+						的敌人很耐打，能打飞并使其动作停止<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">古代猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=452"><img src="/battle-cats-info/online/img/u/452/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						生存在遥远古代的猫咪祖先<br>
+						健壮的四肢跟带有尾鳍的尾巴是魅力所在<br>
+						对上钢铁敌人与古代种很耐打<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">超人猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=507"><img src="/battle-cats-info/online/img/u/507/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						一只穿着神秘斗篷飞天假装英雄的普通猫咪<br>
+						每天朝夕忙着收银台打工，梦想着独立生活<br>
+						能使无属性敌人攻击力下降，并能抵消波动<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">蛇发猫杜莎</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=521"><img src="/battle-cats-info/online/img/u/521/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						对个性十足的发型十分满意的猫咪<br>
+						头发重量：重量级<br>
+						有时候会让古代种瞬间动作停止(远距范围攻击)<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">史莱姆猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=527"><img src="/battle-cats-info/online/img/u/527/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						睡醒后发现变成水晶泥史莱姆惹・・・<br>
+						只徘徊在寻找新手勇者们的街道周围<br>
+						必定能发射波动<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">哥萨克猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=528"><img src="/battle-cats-info/online/img/u/528/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						在酷寒地带中学会了流行舞蹈的猫咪<br>
+						学舞过程中练出超强脚技的破坏力很吓人<br>
+						给予古代种超大伤害<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">熊熊猫咪</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=531"><img src="/battle-cats-info/online/img/u/531/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						八点档「森林中的熊熊老师」主角<br>
+						遇到比自己更醒目的东西就会一拳揍下去<br>
+						给予无属性敌人极度伤害(范围攻击)<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">英式橄榄球猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=539"><img src="/battle-cats-info/online/img/u/539/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						入坑了热门运动的新手猫咪<br>
+						统率不会输给汪队伍的喵队伍<br>
+						善于攻击黑色敌人，使波动无效(远距范围)<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">幻影猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=545"><img src="/battle-cats-info/online/img/u/545/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						难以捉摸的似猫又不似猫的...?<br>
+						无法存在于风强大的地方<br>
+						给予天使敌人超大伤害(远距范围攻击)<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">面包师傅猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=553"><img src="/battle-cats-info/online/img/u/553/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						抛弃家族事务的交接成为面包师傅的猫咪<br>
+						看起来像是咬过一口的可颂是店内人气商品<br>
+						必定可以诅咒天使和不死敌和异星战士(远距攻击)<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">岩猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=581"><img src="/battle-cats-info/online/img/u/581/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						在地下深处被发掘出有点像岩石的新种猫咪<br>
+						被加码多多探险队发掘出来的第八年头<br>
+						终于找到了使用价值(一次攻击)<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">恶魔研究家</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=621"><img src="/battle-cats-info/online/img/u/621/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						赌上性命飞向恶魔的大漩涡，决死调查的结果<br>
+						就是成为从魔界生还的恶魔研究者第一人<br>
+						将全财产投入稀有转蛋以至恶魔特性也明解<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">魔笛猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=623"><img src="/battle-cats-info/online/img/u/623/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						穿梭于大街小巷间吹着笛子的猫咪<br>
+						吹着美妙笛音吸引人潮，也把赚钱妙招带入人潮<br>
+						必定能使恶魔的攻击力下降，有时候能破坏恶魔盾<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">书道猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=630"><img src="/battle-cats-info/online/img/u/630/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						以特大号毛笔大胆写书法的猫<br>
+						缺点是有时候会出现错字或缺字<br>
+						善于攻击古代种<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">喷射猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=708"><img src="/battle-cats-info/online/img/u/708/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						用10年来慢慢累积的储蓄买了喷射背包，<br>
+						打算从空中攻击敌人的策士。但还没买武器<br>
+						有超生命体特效，对上黑敌与异星战士很耐打<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">玉蜀黍猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=718"><img src="/battle-cats-info/online/img/u/718/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						全身都是丰硕果实的猫科蔬菜<br>
+						拿来食用时，皮和种子很容易卡到牙缝间<br>
+						有超生命体特效，对上古代种和恶魔很耐打<br>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div style="font-weight:bold">木工猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=819"><img src="/battle-cats-info/online/img/u/819/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						全神贯注并安全地施工的木工<br>
+						总是带着节奏感钉钉子并开心地工作<br>
+						有超贤者特效，对上红色与飘浮敌人很耐打<br>
+					</div>
+				</td>
+				<td>
+					<div style="font-weight:bold">送报猫</div>
+					<a class="B" href="/battle-cats-info/online/unit.html?id=851"><img src="/battle-cats-info/online/img/u/851/0.png" width="104" height="79" loading="lazy"></a>
+					<div style="font-size:0.8em">
+						向熬夜的人宣告早晨来临的猫咪<br>
+						若有似无的引擎声让人充满绝望<br>
+						给予古代种与恶魔极度伤害(远距范围攻击)<br>
+					</div>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<div style="display: none;" class="tooltip">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+			<path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" />
+		</svg>
+	</div>
+</body>
+</html>

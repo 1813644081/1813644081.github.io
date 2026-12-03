@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>等级排行奖励</title>
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="等级排行奖励">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<style>
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: #f1f1f1;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #888;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #555;
+	}
+	h1 {
+		font-size: 2em;
+	}
+	h2 {
+		font-size: 1.5em;
+	}
+	h3 {
+		font-size: 1.3em;
+	}
+	:root {
+		--bg: #fff;
+		--color: black;
+		--ac: #4d64ff;
+	}
+	:root.dark {
+		--bg: #141414;
+		--color: #f8f8f2;
+		--ac: #7c8eff;
+	}
+	input {
+		font: inherit;
+		margin: 0;
+		text-align: left;
+	}
+	body {
+		color: var(--color);
+		background-color: var(--bg);
+		padding: 0;
+		margin: 0;
+		font-size: clamp(14px, 0.7vw + 5px, 24px);
+	}
+	.main-content {
+		width: 65%;
+		margin: 0 auto;
+	}
+	@media only screen and (max-width: 1100px) {
+		.main-content {
+		width: 80%;
+		}
+	}
+	@media only screen and (max-width: 768px) {
+		.main-content {
+		width: 96%;
+		}
+	}
+	a,
+	a:visited,
+	a:hover,
+	a:active {
+		color: var(--ac) !important;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	th,
+	td {
+		border: 1px solid #ccc;
+		padding: 0.5em;
+	}
+	table {
+		text-align: center;
+		display: block;
+		overflow: auto;
+		width: max-content;
+		max-width: 100%;
+		white-space: nowrap;
+		border-collapse: collapse;
+		margin: 0 auto;
+		margin-bottom: 1em;
+	}
+	blockquote {
+		border-left-style: solid;
+		border-left-width: 0.2em;
+		border-left-color: rgb(204, 204, 204);
+		margin: 1.5em 0;
+		padding-left: 1.5em;
+		line-height: 2.4em;
+	}
+	thead th {
+    	background-color: #cfcfcf;
+	    border: 1px solid #b2b2b2;
+	}
+	tbody th {
+		font-weight: normal;
+		background-color: #e2e2e2;
+	}
+	:root.dark thead th {
+		background-color: #2f2f2f !important;
+	}
+	:root.dark tbody th {
+		background-color: #2f2f2f !important;
+	}
+	.pink-tbl thead th {
+		background-color: #f1cac8;
+	}
+	.pink-tbl tbody th {
+		background-color: #f5dddc;
+	}
+	.blue-tbl thead th {
+		background-color: #c4ccff;
+	}
+	.blue-tbl tbody th {
+		background-color: #d7ddff;
+	}
+	.green-tbl thead th {
+		background-color: #c4e0c6;
+	}
+	.green-tbl tbody th {
+		background-color: #d2e7d3;
+	}
+	.icon {
+		vertical-align: middle;
+		height: 1.5em;
+		width: auto;
+	}
+	.icon-l {
+		vertical-align: middle;
+		height: 2.5em;
+		width: auto;
+	}
+	</style>
+	<style>
+	td img {
+		width: 3em;
+		height: auto;
+	}
+	td:nth-child(4) {
+		padding: 0 !important;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="text-align:center;">
+		等级排行奖励
+		<div style="font-size:0.6em;">Ver 16.0</div>
+	</h1>
+	<div class="main-content">
+		<p style="text-align:center;">※解放「？？稀有角色」是指「传说稀有」※</p>
+		<table>
+			<thead>
+				<tr>
+					<th>等排</th>
+					<th>说明</th>
+					<th>报酬</th>
+					<th>图示</th>
+				</tr>
+			</thead>
+			<tbody id="rank">
+			<tr>
+				<th>10</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>100</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>200</th>
+				<td>获得5个加速</td>
+				<td>加速 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/0.png"></td>
+			</tr>
+			<tr>
+				<th>300</th>
+				<td>获得XP50000</td>
+				<td>XP × 50000</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/6.png"></td>
+			</tr>
+			<tr>
+				<th>400</th>
+				<td>获得1个宝物雷达</td>
+				<td>宝物雷达 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/1.png"></td>
+			</tr>
+			<tr>
+				<th>500</th>
+				<td>获得2张猫咪券</td>
+				<td>猫咪券 × 2</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/20.png"></td>
+			</tr>
+			<tr>
+				<th>600</th>
+				<td>获得2个洞悉先机</td>
+				<td>洞悉先机 × 2</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/4.png"></td>
+			</tr>
+			<tr>
+				<th>700</th>
+				<td>获得XP100000</td>
+				<td>XP × 100000</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/6.png"></td>
+			</tr>
+			<tr>
+				<th>800</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>900</th>
+				<td>解放「稀有角色」的等级上限<br>可升至25级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1000</th>
+				<td>解放「激稀有角色」的等级上限(狂乱及部分角色除外)<br>最高可升至25级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1050</th>
+				<td>获得3个土豪猫</td>
+				<td>土豪猫 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/2.png"></td>
+			</tr>
+			<tr>
+				<th>1100</th>
+				<td>解放「超激稀有角色」的等级上限<br>最高可升至25级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1110</th>
+				<td>解放「？？稀有角色」的等级上限<br>可升至25级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1150</th>
+				<td>获得2个狙击手</td>
+				<td>狙击手 × 2</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/5.png"></td>
+			</tr>
+			<tr>
+				<th>1200</th>
+				<td>解放「稀有角色」的等级上限<br>可升至30级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1250</th>
+				<td>获得2张猫咪转蛋券</td>
+				<td>猫咪券 × 2</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/20.png"></td>
+			</tr>
+			<tr>
+				<th>1300</th>
+				<td>解放「激稀有角色」的等级上限(狂乱及部分角色除外)<br>最高可升至30级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1350</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>1400</th>
+				<td>解放「超激稀有角色」的等级上限<br>最高可升至30级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1410</th>
+				<td>解放「？？稀有角色」的等级上限<br>可升至30级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1450</th>
+				<td>解放3组新的猫咪联组</td>
+				<td><a target="_blank" href="/battle-cats-info/online/combos.html#喵卜力工作室">喵卜力工作室</a>、<a target="_blank" href="/battle-cats-info/online/combos.html#兜裆布祭典">兜裆布祭典</a>、<a target="_blank" href="/battle-cats-info/online/combos.html#南瓜裤">南瓜裤</a></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1500</th>
+				<td>解放「基本角色」的附加等级上限<br>最高可附加至＋25<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1550</th>
+				<td>获得1个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>1600</th>
+				<td>解放「EX角色」的附加等级上限<br>最高可升至30级<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1650</th>
+				<td>获得3个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>1700</th>
+				<td>解放「基本角色」的附加等级上限<br>最高可附加至＋30<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1750</th>
+				<td>获得3个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>1800</th>
+				<td>解放「稀有角色」的附加等级上限<br>最高可附加至＋20<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1850</th>
+				<td>获得3个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>1900</th>
+				<td>解放「稀有角色」的附加等级上限<br>最高可附加至＋30<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>1950</th>
+				<td>获得3个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>2000</th>
+				<td>解放「激稀有角色」的附加等级上限<br>最高可附加至＋20<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2050</th>
+				<td>获得3个喵力达C</td>
+				<td>喵力达C × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>2100</th>
+				<td>解放「超激稀有角色」的附加等级上限<br>最高可附加至＋20<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2150</th>
+				<td>解放3组新的猫咪联组</td>
+				<td><a target="_blank" href="/battle-cats-info/online/combos.html#酒疯青年">酒疯青年</a>、<a target="_blank" href="/battle-cats-info/online/combos.html#恐龙时代">恐龙时代</a>、<a target="_blank" href="/battle-cats-info/online/combos.html#百鬼夜行">百鬼夜行</a></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2200</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>2250</th>
+				<td>获得1个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>2300</th>
+				<td>解放「稀有角色」的附加等级上限<br>最高可附加至＋40<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2350</th>
+				<td>获得3个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>2400</th>
+				<td>解放「激稀有角色」的附加等级上限<br>最高可附加至＋30<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2450</th>
+				<td>获得3个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>2500</th>
+				<td>解放「超激稀有角色」的附加等级上限<br>最高可附加至＋30<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2550</th>
+				<td>获得3个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>2600</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>2650</th>
+				<td>获得3个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>2700</th>
+				<td>解放3组新的猫咪联组</td>
+				<td><a target="_blank" href="/battle-cats-info/online/combos.html#幽魂来也">幽魂来也</a>、<a target="_blank" href="/battle-cats-info/online/combos.html#懒鬼一族">懒鬼一族</a>、<a target="_blank" href="/battle-cats-info/online/combos.html#四人约会">四人约会</a></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2750</th>
+				<td>获得5个狙击手</td>
+				<td>狙击手 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/5.png"></td>
+			</tr>
+			<tr>
+				<th>2800</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>2850</th>
+				<td>获得3个喵力达C</td>
+				<td>喵力达C × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>2900</th>
+				<td>解放「基本角色」的附加等级上限<br>最高可附加至＋35<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>2950</th>
+				<td>获得3张猫咪转蛋券</td>
+				<td>猫咪券 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/20.png"></td>
+			</tr>
+			<tr>
+				<th>3000</th>
+				<td>解放「基本角色」的附加等级上限<br>最高可附加至＋40<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3050</th>
+				<td>获得1个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>3100</th>
+				<td>解放「稀有角色」的附加等级上限<br>最高可附加至＋50<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3150</th>
+				<td>获得3个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>3200</th>
+				<td>解放「激稀有角色」的附加等级上限<br>最高可附加至＋40<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3250</th>
+				<td>获得3个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>3300</th>
+				<td>解放「超激稀有角色」的附加等级上限<br>最高可附加至＋40<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3350</th>
+				<td>获得3个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>3400</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>3450</th>
+				<td>获得3个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>3500</th>
+				<td>解放「基本角色」的附加等级上限<br>最高可附加至＋45<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3550</th>
+				<td>解放「基本角色」的附加等级上限<br>最高可附加至＋50<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3600</th>
+				<td>解放「激稀有」的「狂乱角色」等级上限<br>※可升至25级※<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3650</th>
+				<td>解放「激稀有」的「狂乱角色」等级上限<br>※可升至30级※<br><span class="fs76">※以XP升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>3700</th>
+				<td>获得3个宝物雷达</td>
+				<td>宝物雷达 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/1.png"></td>
+			</tr>
+			<tr>
+				<th>3750</th>
+				<td>获得3个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>3800</th>
+				<td>获得3个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>3850</th>
+				<td>获得3个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>3900</th>
+				<td>获得3个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>3950</th>
+				<td>获得3个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>4000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>4050</th>
+				<td>解放「稀有角色」的附加等级上限<br>※可附加至＋60※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4100</th>
+				<td>解放「激稀有角色」的附加等级上限<br>※可附加至＋50※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4150</th>
+				<td>解放「超激稀有角色」的附加等级上限<br>※可附加至＋50※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4200</th>
+				<td>解放「基本角色」的附加等级上限<br>※可附加至＋55※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4250</th>
+				<td>解放「基本角色」的附加等级上限<br>※可附加至＋60※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4300</th>
+				<td>获得3个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>4350</th>
+				<td>获得3个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>4400</th>
+				<td>获得3个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>4450</th>
+				<td>获得3个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>4500</th>
+				<td>获得3个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>4550</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>4600</th>
+				<td>解放「稀有角色」的附加等级上限<br>※可附加至＋70※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4650</th>
+				<td>解放「激稀有角色」的附加等级上限<br>※可附加至＋60※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4700</th>
+				<td>解放「超激稀有角色」的附加等级上限<br>※可附加至＋60※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>4750</th>
+				<td>获得5个绿色猫薄荷</td>
+				<td>绿色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/38.png"></td>
+			</tr>
+			<tr>
+				<th>4800</th>
+				<td>获得5个紫色猫薄荷</td>
+				<td>紫色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/35.png"></td>
+			</tr>
+			<tr>
+				<th>4850</th>
+				<td>获得5个红色猫薄荷</td>
+				<td>红色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/36.png"></td>
+			</tr>
+			<tr>
+				<th>4900</th>
+				<td>获得5个蓝色猫薄荷</td>
+				<td>蓝色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/37.png"></td>
+			</tr>
+			<tr>
+				<th>4950</th>
+				<td>获得5个黄色猫薄荷</td>
+				<td>黄色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/39.png"></td>
+			</tr>
+			<tr>
+				<th>5000</th>
+				<td>获得5个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>5050</th>
+				<td>解放「基本角色」的附加等级上限<br>※可附加至＋65※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>5100</th>
+				<td>解放「基本角色」的附加等级上限<br>※可附加至＋70※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>5150</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>5200</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>5250</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>5300</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>5350</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>5400</th>
+				<td>获得3个宝物雷达</td>
+				<td>宝物雷达 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/1.png"></td>
+			</tr>
+			<tr>
+				<th>5450</th>
+				<td>获得5个绿色猫薄荷</td>
+				<td>绿色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/38.png"></td>
+			</tr>
+			<tr>
+				<th>5500</th>
+				<td>获得5个紫色猫薄荷</td>
+				<td>紫色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/35.png"></td>
+			</tr>
+			<tr>
+				<th>5550</th>
+				<td>获得5个红色猫薄荷</td>
+				<td>红色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/36.png"></td>
+			</tr>
+			<tr>
+				<th>5600</th>
+				<td>获得5个蓝色猫薄荷</td>
+				<td>蓝色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/37.png"></td>
+			</tr>
+			<tr>
+				<th>5650</th>
+				<td>获得5个黄色猫薄荷</td>
+				<td>黄色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/39.png"></td>
+			</tr>
+			<tr>
+				<th>5700</th>
+				<td>获得5个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>5750</th>
+				<td>解放「基本角色」的附加等级上限<br>※可附加至＋75※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>5800</th>
+				<td>解放「基本角色」的附加等级上限<br>※可附加至＋80※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>5850</th>
+				<td>解放「稀有角色」的附加等级上限<br>※可附加至＋80※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>5900</th>
+				<td>解放「激稀有角色」的附加等级上限<br>※可附加至＋70※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>5950</th>
+				<td>解放「超激稀有角色」的附加等级上限<br>※可附加至＋70※<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>6000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>6100</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>6200</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>6300</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>6400</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>6500</th>
+				<td>获得5个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>6600</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>6700</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>6800</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>6900</th>
+				<td>获得5个绿色猫薄荷</td>
+				<td>绿色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/38.png"></td>
+			</tr>
+			<tr>
+				<th>7000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>7100</th>
+				<td>获得5个紫色猫薄荷</td>
+				<td>紫色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/35.png"></td>
+			</tr>
+			<tr>
+				<th>7200</th>
+				<td>获得5个红色猫薄荷</td>
+				<td>红色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/36.png"></td>
+			</tr>
+			<tr>
+				<th>7300</th>
+				<td>获得5个蓝色猫薄荷</td>
+				<td>蓝色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/37.png"></td>
+			</tr>
+			<tr>
+				<th>7400</th>
+				<td>获得5个黄色猫薄荷</td>
+				<td>黄色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/39.png"></td>
+			</tr>
+			<tr>
+				<th>7500</th>
+				<td>获得5个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>7600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>7700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>7777</th>
+				<td>获得7张稀有券</td>
+				<td>稀有券 × 7</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>7800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>7900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>8000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>8100</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>8200</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>8300</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>8400</th>
+				<td>获得5个绿色猫薄荷</td>
+				<td>绿色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/38.png"></td>
+			</tr>
+			<tr>
+				<th>8500</th>
+				<td>获得5个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>8600</th>
+				<td>获得5个紫色猫薄荷</td>
+				<td>紫色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/35.png"></td>
+			</tr>
+			<tr>
+				<th>8700</th>
+				<td>获得5个红色猫薄荷</td>
+				<td>红色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/36.png"></td>
+			</tr>
+			<tr>
+				<th>8800</th>
+				<td>获得5个蓝色猫薄荷</td>
+				<td>蓝色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/37.png"></td>
+			</tr>
+			<tr>
+				<th>8900</th>
+				<td>获得5个黄色猫薄荷</td>
+				<td>黄色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/39.png"></td>
+			</tr>
+			<tr>
+				<th>9000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>9100</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>9200</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>9300</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>9400</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>9500</th>
+				<td>获得5个彩虹猫薄荷</td>
+				<td>彩虹猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/40.png"></td>
+			</tr>
+			<tr>
+				<th>9600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>9700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>9800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>9900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>9999</th>
+				<td>解放「基本角色」的附加等级上限<br>最高可附加至＋90<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>10000</th>
+				<td>获得1张白金券</td>
+				<td>白金券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/29.png"></td>
+			</tr>
+			<tr>
+				<th>10001</th>
+				<td>解放「基本角色（猫咪超人）」的附加等级上限<br>最高可附加至＋30<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>10100</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>10200</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>10300</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>10400</th>
+				<td>获得5个绿色猫薄荷</td>
+				<td>绿色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/38.png"></td>
+			</tr>
+			<tr>
+				<th>10500</th>
+				<td>获得1个古代猫薄荷</td>
+				<td>古代猫薄荷 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/42.png"></td>
+			</tr>
+			<tr>
+				<th>10600</th>
+				<td>获得5个紫色猫薄荷</td>
+				<td>紫色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/35.png"></td>
+			</tr>
+			<tr>
+				<th>10700</th>
+				<td>获得5个红色猫薄荷</td>
+				<td>红色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/36.png"></td>
+			</tr>
+			<tr>
+				<th>10800</th>
+				<td>获得5个蓝色猫薄荷</td>
+				<td>蓝色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/37.png"></td>
+			</tr>
+			<tr>
+				<th>10900</th>
+				<td>获得5个黄色猫薄荷</td>
+				<td>黄色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/39.png"></td>
+			</tr>
+			<tr>
+				<th>11000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>11001</th>
+				<td>解放「基本角色（猫咪超人）」的附加等级上限<br>最高可附加至＋40<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>11100</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>11200</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>11300</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>11400</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>11500</th>
+				<td>获得1个古代猫薄荷</td>
+				<td>古代猫薄荷 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/42.png"></td>
+			</tr>
+			<tr>
+				<th>11600</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>11700</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>11800</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>11900</th>
+				<td>获得5个绿色猫薄荷</td>
+				<td>绿色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/38.png"></td>
+			</tr>
+			<tr>
+				<th>12000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>12001</th>
+				<td>解放「基本角色（猫咪超人）」的附加等级上限<br>最高可附加至＋50<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>12100</th>
+				<td>获得5个紫色猫薄荷</td>
+				<td>紫色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/35.png"></td>
+			</tr>
+			<tr>
+				<th>12200</th>
+				<td>获得5个红色猫薄荷</td>
+				<td>红色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/36.png"></td>
+			</tr>
+			<tr>
+				<th>12300</th>
+				<td>获得5个蓝色猫薄荷</td>
+				<td>蓝色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/37.png"></td>
+			</tr>
+			<tr>
+				<th>12400</th>
+				<td>获得5个黄色猫薄荷</td>
+				<td>黄色猫薄荷 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/39.png"></td>
+			</tr>
+			<tr>
+				<th>12500</th>
+				<td>获得1个古代猫薄荷</td>
+				<td>古代猫薄荷 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/42.png"></td>
+			</tr>
+			<tr>
+				<th>12600</th>
+				<td>获得10个红砖</td>
+				<td>红砖 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/85.png"></td>
+			</tr>
+			<tr>
+				<th>12700</th>
+				<td>获得10个羽毛</td>
+				<td>羽毛 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/86.png"></td>
+			</tr>
+			<tr>
+				<th>12800</th>
+				<td>获得10个备长炭</td>
+				<td>备长炭 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/87.png"></td>
+			</tr>
+			<tr>
+				<th>12900</th>
+				<td>获得10个钢制齿轮</td>
+				<td>钢制齿轮 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/88.png"></td>
+			</tr>
+			<tr>
+				<th>13000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>13001</th>
+				<td>解放「基本角色（猫咪超人）」的附加等级上限<br>最高可附加至＋60<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>13100</th>
+				<td>获得10个黄金</td>
+				<td>黄金 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/89.png"></td>
+			</tr>
+			<tr>
+				<th>13200</th>
+				<td>获得10个宇宙石</td>
+				<td>宇宙石 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/90.png"></td>
+			</tr>
+			<tr>
+				<th>13300</th>
+				<td>获得10个神秘骨头</td>
+				<td>神秘骨头 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/91.png"></td>
+			</tr>
+			<tr>
+				<th>13400</th>
+				<td>获得10个菊石</td>
+				<td>菊石 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/140.png"></td>
+			</tr>
+			<tr>
+				<th>13500</th>
+				<td>获得2个古代猫薄荷</td>
+				<td>古代猫薄荷 × 2</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/42.png"></td>
+			</tr>
+			<tr>
+				<th>13600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>13700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>13800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>13900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>14000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>14001</th>
+				<td>解放「基本角色（猫咪超人）」的附加等级上限<br>最高可附加至＋70<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>14100</th>
+				<td>获得20个红砖</td>
+				<td>红砖 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/85.png"></td>
+			</tr>
+			<tr>
+				<th>14200</th>
+				<td>获得20个羽毛</td>
+				<td>羽毛 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/86.png"></td>
+			</tr>
+			<tr>
+				<th>14300</th>
+				<td>获得20个备长炭</td>
+				<td>备长炭 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/87.png"></td>
+			</tr>
+			<tr>
+				<th>14400</th>
+				<td>获得20个钢制齿轮</td>
+				<td>钢制齿轮 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/88.png"></td>
+			</tr>
+			<tr>
+				<th>14500</th>
+				<td>获得2个古代猫薄荷</td>
+				<td>古代猫薄荷 × 2</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/42.png"></td>
+			</tr>
+			<tr>
+				<th>14600</th>
+				<td>获得20个黄金</td>
+				<td>黄金 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/89.png"></td>
+			</tr>
+			<tr>
+				<th>14700</th>
+				<td>获得20个宇宙石</td>
+				<td>宇宙石 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/90.png"></td>
+			</tr>
+			<tr>
+				<th>14800</th>
+				<td>获得20个神秘骨头</td>
+				<td>神秘骨头 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/91.png"></td>
+			</tr>
+			<tr>
+				<th>14900</th>
+				<td>获得20个菊石</td>
+				<td>菊石 × 20</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/140.png"></td>
+			</tr>
+			<tr>
+				<th>15000</th>
+				<td>获得1张白金券</td>
+				<td>白金券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/29.png"></td>
+			</tr>
+			<tr>
+				<th>15001</th>
+				<td>解放「基本角色（猫咪超人）」的附加等级上限<br>最高可附加至＋80<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>15100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>15200</th>
+				<td>获得50个猫罐头</td>
+				<td>猫罐头 × 50</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/22.png"></td>
+			</tr>
+			<tr>
+				<th>15300</th>
+				<td>获得1个首领旗</td>
+				<td>首领旗 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/105.png"></td>
+			</tr>
+			<tr>
+				<th>15400</th>
+				<td>获得3个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>15500</th>
+				<td>获得2个古代猫薄荷</td>
+				<td>古代猫薄荷 × 2</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/42.png"></td>
+			</tr>
+			<tr>
+				<th>15600</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>15700</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>15800</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>15900</th>
+				<td>获得50个猫罐头</td>
+				<td>猫罐头 × 50</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/22.png"></td>
+			</tr>
+			<tr>
+				<th>16000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>16001</th>
+				<td>解放「基本角色（猫咪超人）」的附加等级上限<br>最高可附加至＋90<br><span class="fs76">※以转蛋升级※</span></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>16100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>16200</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>16300</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>16400</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>16500</th>
+				<td>获得3个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>16600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>16700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>16800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>16900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>17000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>17100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>17200</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>17300</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>17400</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>17500</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>17600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>17700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>17800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>17900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>18000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>18100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>18200</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>18300</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>18400</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>18500</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>18600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>18700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>18800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>18900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>19000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>19100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>19200</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>19300</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>19400</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>19500</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>19600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>19700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>19800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>19900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>20000</th>
+				<td>获得1张白金券</td>
+				<td>白金券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/29.png"></td>
+			</tr>
+			<tr>
+				<th>20001</th>
+				<td>获得3个猫眼石【暗】</td>
+				<td>猫眼石【暗】 × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/58.png"></td>
+			</tr>
+			<tr>
+				<th>20100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>20200</th>
+				<td>获得3个红砖Z</td>
+				<td>红砖Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/187.png"></td>
+			</tr>
+			<tr>
+				<th>20300</th>
+				<td>获得3个羽毛Z</td>
+				<td>羽毛Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/188.png"></td>
+			</tr>
+			<tr>
+				<th>20400</th>
+				<td>获得3个备长炭Z</td>
+				<td>备长炭Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/189.png"></td>
+			</tr>
+			<tr>
+				<th>20500</th>
+				<td>获得3个钢制齿轮Z</td>
+				<td>钢制齿轮Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/190.png"></td>
+			</tr>
+			<tr>
+				<th>20600</th>
+				<td>获得3个黄金Z</td>
+				<td>黄金Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/191.png"></td>
+			</tr>
+			<tr>
+				<th>20700</th>
+				<td>获得3个宇宙石Z</td>
+				<td>宇宙石Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/192.png"></td>
+			</tr>
+			<tr>
+				<th>20800</th>
+				<td>获得3个神秘骨头Z</td>
+				<td>神秘骨头Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/193.png"></td>
+			</tr>
+			<tr>
+				<th>20900</th>
+				<td>获得3个菊石Z</td>
+				<td>菊石Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/194.png"></td>
+			</tr>
+			<tr>
+				<th>21000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>21100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>21200</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>21300</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>21400</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>21500</th>
+				<td>获得10个猫型电脑</td>
+				<td>猫型电脑 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/3.png"></td>
+			</tr>
+			<tr>
+				<th>21600</th>
+				<td>获得3个红砖Z</td>
+				<td>红砖Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/187.png"></td>
+			</tr>
+			<tr>
+				<th>21700</th>
+				<td>获得3个羽毛Z</td>
+				<td>羽毛Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/188.png"></td>
+			</tr>
+			<tr>
+				<th>21800</th>
+				<td>获得3个备长炭Z</td>
+				<td>备长炭Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/189.png"></td>
+			</tr>
+			<tr>
+				<th>21900</th>
+				<td>获得3个钢制齿轮Z</td>
+				<td>钢制齿轮Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/190.png"></td>
+			</tr>
+			<tr>
+				<th>22000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>22100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>22200</th>
+				<td>获得3个黄金Z</td>
+				<td>黄金Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/191.png"></td>
+			</tr>
+			<tr>
+				<th>22300</th>
+				<td>获得3个宇宙石Z</td>
+				<td>宇宙石Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/192.png"></td>
+			</tr>
+			<tr>
+				<th>22400</th>
+				<td>获得3个神秘骨头Z</td>
+				<td>神秘骨头Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/193.png"></td>
+			</tr>
+			<tr>
+				<th>22500</th>
+				<td>获得3个菊石Z</td>
+				<td>菊石Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/194.png"></td>
+			</tr>
+			<tr>
+				<th>22600</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>22700</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>22800</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>22900</th>
+				<td>获得10个猫型电脑</td>
+				<td>猫型电脑 × 10</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/3.png"></td>
+			</tr>
+			<tr>
+				<th>23000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>23100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>23200</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>23300</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>23400</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>23500</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>23600</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>23700</th>
+				<td>获得3个红砖Z</td>
+				<td>红砖Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/187.png"></td>
+			</tr>
+			<tr>
+				<th>23800</th>
+				<td>获得3个羽毛Z</td>
+				<td>羽毛Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/188.png"></td>
+			</tr>
+			<tr>
+				<th>23900</th>
+				<td>获得3个备长炭Z</td>
+				<td>备长炭Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/189.png"></td>
+			</tr>
+			<tr>
+				<th>24000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>24100</th>
+				<td>获得1个白金券碎片</td>
+				<td>白金券碎片 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/157.png"></td>
+			</tr>
+			<tr>
+				<th>24200</th>
+				<td>获得3个钢制齿轮Z</td>
+				<td>钢制齿轮Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/190.png"></td>
+			</tr>
+			<tr>
+				<th>24300</th>
+				<td>获得3个黄金Z</td>
+				<td>黄金Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/191.png"></td>
+			</tr>
+			<tr>
+				<th>24400</th>
+				<td>获得3个宇宙石Z</td>
+				<td>宇宙石Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/192.png"></td>
+			</tr>
+			<tr>
+				<th>24500</th>
+				<td>获得3个神秘骨头Z</td>
+				<td>神秘骨头Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/193.png"></td>
+			</tr>
+			<tr>
+				<th>24600</th>
+				<td>获得3个菊石Z</td>
+				<td>菊石Z × 3</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/194.png"></td>
+			</tr>
+			<tr>
+				<th>24700</th>
+				<td>获得5个喵力达A</td>
+				<td>喵力达A × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/55.png"></td>
+			</tr>
+			<tr>
+				<th>24800</th>
+				<td>获得5个喵力达B</td>
+				<td>喵力达B × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/56.png"></td>
+			</tr>
+			<tr>
+				<th>24900</th>
+				<td>获得5个喵力达C</td>
+				<td>喵力达C × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/57.png"></td>
+			</tr>
+			<tr>
+				<th>25000</th>
+				<td>获得1张传说券</td>
+				<td>传说券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/145.png"></td>
+			</tr>
+			<tr>
+				<th>25100</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>25200</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>25300</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>25400</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>25500</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>25600</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>25700</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>25800</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>25900</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>26000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>26100</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>26200</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>26300</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>26400</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>26500</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>26600</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>26700</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>26800</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>26900</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>27000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>27100</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>27200</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>27300</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>27400</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>27500</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>27600</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>27700</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>27800</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>27900</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>28000</th>
+				<td>获得1张稀有券</td>
+				<td>稀有券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/21.png"></td>
+			</tr>
+			<tr>
+				<th>28100</th>
+				<td>获得5个猫眼石【激稀有】</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>28200</th>
+				<td>获得5个猫眼石【超激稀有】</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>28300</th>
+				<td>获得5个猫眼石【传说】</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>28400</th>
+				<td>获得5个猫眼石【EX】</td>
+				<td>猫眼石【EX】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/50.png"></td>
+			</tr>
+			<tr>
+				<th>28500</th>
+				<td>获得5个猫眼石【稀有】</td>
+				<td>猫眼石【稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/51.png"></td>
+			</tr>
+			<tr>
+				<th>28600</th>
+				<td>キャッツアイ【激レア】5個を獲得</td>
+				<td>猫眼石【激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/52.png"></td>
+			</tr>
+			<tr>
+				<th>28700</th>
+				<td>キャッツアイ【超激レア】5個を獲得</td>
+				<td>猫眼石【超激稀有】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/53.png"></td>
+			</tr>
+			<tr>
+				<th>28800</th>
+				<td>キャッツアイ【伝説】5個を獲得</td>
+				<td>猫眼石【传说】 × 5</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/54.png"></td>
+			</tr>
+			<tr>
+				<th>30000</th>
+				<td>获得1张传说券</td>
+				<td>传说券 × 1</td>
+				<td><img width="128" height="128" loading="lazy" src="/battle-cats-info/online/img/r/145.png"></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>

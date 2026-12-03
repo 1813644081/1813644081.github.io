@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>超极猫咪祭</title>
+	<meta name="description" content="超极猫咪祭转蛋详细资讯">
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="超极猫咪祭">
+	<meta property="og:description" content="超极猫咪祭转蛋详细资讯">
+	<meta property="og:image" content="https://i.meee.com.tw/omjderL.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<link rel="stylesheet" href="/battle-cats-info/online/dracula.css">
+	<link rel="stylesheet" href="/battle-cats-info/online/w3.css">
+	<style>
+	body {
+		width: 100%;
+		margin: 0 auto;
+		padding: 0;
+		padding-bottom: 4vh;
+		text-align: center;
+	}
+	table {
+		margin: 0 auto;
+		max-width: 1600px;
+	}
+	tbody > a {
+		display: block;
+	}
+	.tooltip svg {
+		margin-right: 0.6em;
+		fill: black;
+		width: 1.5em;
+		height: 1.5em;
+		cursor: pointer;
+	}
+	details {
+		margin-bottom: 1em;
+	}
+	summary {
+		cursor: pointer;
+		user-select: none;
+	}
+	.rate th {
+		border: 1px solid #b9b9b9;
+	}
+	.rate td,
+	.rate th {
+		padding: 0.3em 3em !important;
+		border: 1px solid #b9b9b9;
+	}
+	.B {
+		display: block;
+	}
+	.R td {
+		padding: 0;
+		padding-bottom: 1em;
+	}
+	.N th {
+		border: 1px solid #a9a9a9;
+	}
+	.N td {
+		padding: 0 2em !important;
+		border: 1px solid #a9a9a9;
+	}
+	.N img {
+		width: 5em;
+		height: auto;
+	}
+	.N a {
+		text-decoration: none;
+	}
+	.N td:first-child {
+		padding: 0 !important;
+	}
+	.Y th {
+		font-size: smaller;
+		border: 1px solid #999999;
+	}
+	.Y td {
+		font-size: smaller;
+		padding: 0.1em 2em !important;
+		border: 1px solid #999999;
+	}
+	.Y td:first-child {
+		background-color: #f3f3f3;
+	}
+	.Y td:nth-child(2) {
+		background-color: #d9d2e9;
+	}
+	.Y td:nth-child(3) {
+		background-color: #d9ead3;
+	}
+	.Y td:nth-child(4) {
+		background-color: #ead1dc;
+	}
+	.Y td:nth-child(5) {
+		background-color: #fce5cd;
+	}
+	.Y td:nth-child(6) {
+		background-color: #c9daf8;
+	}
+	.M {
+		box-sizing: border-box;
+		width: max(60%, 400px);
+		max-width: 100%;
+		margin: 0.7em auto;
+		padding: 0.3em 0.8em;
+		border: 1px solid #ccc;
+		text-align: left;
+	}
+	.M a {
+		text-decoration: none;
+		color: var(--color) !important;
+	}
+	.M a:hover {
+		color: var(--acolor) !important;
+		text-decoration: underline;
+	}
+	.dark td {
+		background-color: var(--bg) !important;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+	<script src="/battle-cats-info/online/gacha.js" type="module"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html" class="active">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="font-size:1.5em;">
+		超极猫咪祭
+		<span class="ss-sub">超極ネコ祭</span>
+		<span class="ss-sub">Superfest</span>
+	</h1>
+
+	<img style="display: block;margin: 0 auto;width:min(95%, 860px);height:auto;" src="https://i.meee.com.tw/omjderL.png" width="860" height="240">
+
+	<div style="font-size:0.8em">
+		P.S. 传说稀有猫于Lv60后成长幅度减半，于Lv80后成长幅度再次减半<br>
+		P.S. 超激稀有猫于Lv60后成长幅度减半，于Lv80后成长幅度再次减半<br>
+		P.S. 激稀有猫于Lv60后成长幅度减半，于Lv80后成长幅度再次减半<br>
+		P.S. 稀有猫于Lv70后成长幅度减半，于Lv90后成长幅度再次减半<br>
+	</div>
+	<table class="w3-table w3-border w3-centered w3-center rate" style="width:auto;margin-bottom:1.5em;margin-top:1.5em;">
+		<thead>
+			<tr class="w3-black">
+				<th colSpan=4>转蛋详细</th>
+			</tr>
+			<tr class="w3-light-gray">
+				<th>稀有度</th>
+				<th>机率</th>
+				<th>分母</th>
+				<th>单只</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr style="background-color:#fce5cd">
+				<td>传说稀有</td>
+				<td>0.3%</td>
+				<td>2</td>
+				<td>0.15%</td>
+			</tr>
+			<tr style="background-color:#c9daf8">
+				<td>超激稀有</td>
+				<td>10%</td>
+				<td>127</td>
+				<td>0.07874%</td>
+			</tr>
+			<tr style="background-color:#d9d2e9">
+				<td>激稀有</td>
+				<td>25%</td>
+				<td>17</td>
+				<td>1.47059%</td>
+			</tr>
+			<tr style="background-color:#d0e0e3">
+				<td>稀有</td>
+				<td>64.7%</td>
+				<td>25</td>
+				<td>2.588%</td>
+			</tr>
+		</tbody>
+	</table>
+	<details open>
+		<summary class="w3-tag w3-padding w3-round-large" style="background-color:#673AB7 !important">传说稀有</summary>
+		<table class="w3-table w3-centered R" style="width:95%;margin:0 auto">
+			<tbody>
+				<tr>
+					<td>
+						<div style="font-weight:bold">晓之伊邪那岐</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=731"><img src="/battle-cats-info/online/img/u/731/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							从超次元降临之起源的存在<br>
+							有着能将强烈的愿望实体化并召唤至战场的能力<br>
+							可以给予有属性敌人极度伤害（远距攻击）<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">宵之伊邪那美</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=738"><img src="/battle-cats-info/online/img/u/738/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							从超次元降临之终结的存在<br>
+							有着能将强烈的愿望实体化并召唤至战场的能力<br>
+							可以给予无属性敌人极度伤害（远距范围攻击）<br>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</details>
+	<details open>
+		<summary class="w3-tag w3-padding w3-round-large" style="background-color:#9C27B0 !important">超激稀有</summary>
+		<table class="w3-table w3-centered R" style="width:95%;margin:0 auto">
+			<tbody>
+				<tr>
+					<td>
+						<div style="font-weight:bold">幼兽加欧</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=269"><img src="/battle-cats-info/online/img/u/269/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							胆小爱哭的幼年野兽<br>
+							还不知道神秘的力量沉睡在自己体内<br>
+							善于攻击有属性的敌人(范围攻击)<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">巫女姬御灵</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=318"><img src="/battle-cats-info/online/img/u/318/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							受猫咪神宠爱的小巫女<br>
+							殊不知自己体内有着强大力量<br>
+							对上有属性的敌人很耐打（远方范围攻击）<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">黑兽牙王</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=333"><img src="/battle-cats-info/online/img/u/333/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							在冷漠的世界诞生的另一匹牙王<br>
+							徘徊找寻着强大的力量<br>
+							给予没有属性的敌人超大伤害(范围攻击)<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">黑无垢御灵</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=378"><img src="/battle-cats-info/online/img/u/378/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							与深爱的人永别，以另个姿态出现的御灵<br>
+							没人知道送别的行列要前往何方(远距范围攻击)<br>
+							对上没有属性的敌人很耐打，必定能使其动作变慢<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">幼杰达太猫</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=380"><img src="/battle-cats-info/online/img/u/380/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							只相信自己力量的调皮小孩<br>
+							殊不知自己身体里沉睡着莫大力量<br>
+							可以给予有属性的敌人超大伤害(远距范围攻击)<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">影杰漆黑达太猫</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=441"><img src="/battle-cats-info/online/img/u/441/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							追求无法贯彻的正义而徬徨的另一只达太猫。<br>
+							给予没有属性的敌人超大伤害，体力减少<br>
+							攻击力就会大幅上升(远距范围攻击)<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">灾难少女凯斯莉</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=529"><img src="/battle-cats-info/online/img/u/529/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							承受千诅咒所腐蚀，孤苦伶仃的少女<br>
+							殊不知自己体内有着未释出的力量(远距范围)<br>
+							偶尔打飞有属性敌人，必定能发射烈波<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">祸根魔女凯斯莉</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=543"><img src="/battle-cats-info/online/img/u/543/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							无落脚处可投靠的另一位凯斯莉<br>
+							日渐增大的怨恨化为诅咒寄托身体<br>
+							必定能诅咒敌人、发射烈波(远距范围攻击)<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">幼兽加尔</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=585"><img src="/battle-cats-info/online/img/u/585/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							一个尽力守护自己的野兽的孩子<br>
+							仍无法知道沉睡在自己体内的神秘力量<br>
+							对上有属性的敌人很耐打，使波动无效(全方位攻击)<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">黑兽加迪</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=609"><img src="/battle-cats-info/online/img/u/609/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							在冷漠的世界诞生的另一匹加迪模样猫咪<br>
+							对上没有属性的敌人很耐打，能发射小波动<br>
+							波动伤害无效(全方位攻击)<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">欢笑挥舞娘</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=641"><img src="/battle-cats-info/online/img/u/641/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							透过跳舞带给大家欢笑的学徒小舞娘<br>
+							殊不知自己体内有着强大力量<br>
+							可以给予有属性的敌人超大伤害(全方位攻击)<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">悲叹挥舞娘</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=657"><img src="/battle-cats-info/online/img/u/657/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							诞生于忧伤世界的另一位小舞娘<br>
+							用带着哀伤与祝福的舞蹈来安慰人们<br>
+							可以给予无属性敌人超大伤害(全方位攻击)<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">命运之子佛诺</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=690"><img src="/battle-cats-info/online/img/u/690/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							背负着灭亡的宿命，被命运玩弄的幼年野兽<br>
+							还不晓得自己体内沉睡着一股力量<br>
+							可以给予有属性敌人超大伤害(远距范围攻击)<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">非命之王佛挪</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=705"><img src="/battle-cats-info/online/img/u/705/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							背负着灭亡的宿命，内心充满着<br>
+							绝望火焰的另一位佛挪。必定能让<br>
+							敌人动作变慢，能发射小烈波(远距范围攻击)<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">幼天女露娜</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=779"><img src="/battle-cats-info/online/img/u/779/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							随心所欲环游世界，天真浪漫的顽皮少女。还不知道<br>
+							自己的使命。善于攻击红敌、异星战士、不死生物和<br>
+							古代种，有时候能让其动作瞬间停止，会发射爆波<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">冥佑天女露娜夏</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=787"><img src="/battle-cats-info/online/img/u/787/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							引导被悲惨命运束缚的猫咪们走向救赎的另一位天女<br>
+							善于攻击飘浮、天使、恶魔和无属性敌人，能使其<br>
+							攻击力下降、会发射爆波并能反击敌人的烈波(全方位)<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div style="font-weight:bold">幼骑士路诺</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=837"><img src="/battle-cats-info/online/img/u/837/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							还不知道自己的使命，对骑士道充满憧憬的少年<br>
+							有召唤能力，对上黑色、天使、古代种和恶魔<br>
+							很耐打，有时候能打飞他们(全方位攻击)<br>
+						</div>
+					</td>
+					<td>
+						<div style="font-weight:bold">孤月骑士路诺斯</div>
+						<a class="B" href="/battle-cats-info/online/unit.html?id=859"><img src="/battle-cats-info/online/img/u/859/0.png" width="104" height="79" loading="lazy"></a>
+						<div style="font-size:0.8em">
+							背负人们的绝望，如失去灵魂般持续战斗的另一位<br>
+							骑士。有召唤能力，对上飘浮、异星战士、不死生物<br>
+							和无属性敌人很耐打，必定能打飞他们(全方位攻击)<br>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">战国武神巴萨拉斯</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=71">真田幸村</a>、<a href="/battle-cats-info/online/unit.html?id=72">前田庆次</a>、<a href="/battle-cats-info/online/unit.html?id=73">织田信长</a>、<a href="/battle-cats-info/online/unit.html?id=124">伊达政宗</a>、<a href="/battle-cats-info/online/unit.html?id=125">武田信玄</a>、<a href="/battle-cats-info/online/unit.html?id=158">上杉谦信</a>、<a href="/battle-cats-info/online/unit.html?id=338">今川义元</a>、<a href="/battle-cats-info/online/unit.html?id=496">成田甲斐</a>、<a href="/battle-cats-info/online/unit.html?id=618">天草四郎</a>、<a href="/battle-cats-info/online/unit.html?id=649">服部半藏</a>、<a href="/battle-cats-info/online/unit.html?id=754">明智光秀</a>、<a href="/battle-cats-info/online/unit.html?id=850">风魔小太郎</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">电脑学园银河美少女</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=75">风神温蒂</a>、<a href="/battle-cats-info/online/unit.html?id=76">雷神珊迪亚</a>、<a href="/battle-cats-info/online/unit.html?id=105">猿帝・悟空猫</a>、<a href="/battle-cats-info/online/unit.html?id=106">召唤・八戒猫</a>、<a href="/battle-cats-info/online/unit.html?id=107">宝杖使者・悟净猫</a>、<a href="/battle-cats-info/online/unit.html?id=159">冥界卡莉法</a>、<a href="/battle-cats-info/online/unit.html?id=351">双掌星西儿＆小毬</a>、<a href="/battle-cats-info/online/unit.html?id=502">英雄令媛蜜斯</a>、<a href="/battle-cats-info/online/unit.html?id=619">妖贤女莉莉</a>、<a href="/battle-cats-info/online/unit.html?id=647">狩猎女孩媞伦</a>、<a href="/battle-cats-info/online/unit.html?id=733">铁笼的姵卡萨</a>、<a href="/battle-cats-info/online/unit.html?id=830">狮子番长拉克雷斯</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">古灵精怪元素小精灵</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=359">火精灵梅拉</a>、<a href="/battle-cats-info/online/unit.html?id=360">水精灵密兹</a>、<a href="/battle-cats-info/online/unit.html?id=361">风精灵艾尔</a>、<a href="/battle-cats-info/online/unit.html?id=401">雷精灵波特</a>、<a href="/battle-cats-info/online/unit.html?id=569">石精灵滚瓦</a>、<a href="/battle-cats-info/online/unit.html?id=631">暗精灵亚米</a>、<a href="/battle-cats-info/online/unit.html?id=655">冰精灵布莉兹</a>、<a href="/battle-cats-info/online/unit.html?id=719">铁精灵卡卿</a>、<a href="/battle-cats-info/online/unit.html?id=817">树精灵小魔丽</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">究极降临巨神宙斯</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=257">天空神宙斯</a>、<a href="/battle-cats-info/online/unit.html?id=258">守护神阿努比斯</a>、<a href="/battle-cats-info/online/unit.html?id=259">美女神阿芙萝黛蒂</a>、<a href="/battle-cats-info/online/unit.html?id=271">太阳神天照</a>、<a href="/battle-cats-info/online/unit.html?id=272">象头神迦内萨</a>、<a href="/battle-cats-info/online/unit.html?id=316">海王神波塞顿</a>、<a href="/battle-cats-info/online/unit.html?id=439">时空神克罗诺丝</a>、<a href="/battle-cats-info/online/unit.html?id=534">冥界神黑帝斯</a>、<a href="/battle-cats-info/online/unit.html?id=642">堕天神路西法</a>、<a href="/battle-cats-info/online/unit.html?id=723">光翼神伊西丝</a>、<a href="/battle-cats-info/online/unit.html?id=811">护法神韦驮天</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">革命军队钢铁战团</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=304">帝国陆军・石炮队</a>、<a href="/battle-cats-info/online/unit.html?id=305">古代军船・战桨队</a>、<a href="/battle-cats-info/online/unit.html?id=306">飞空袭击・轰炸队</a>、<a href="/battle-cats-info/online/unit.html?id=355">观测兵器・探天队</a>、<a href="/battle-cats-info/online/unit.html?id=417">温泉天堂・浴场队</a>、<a href="/battle-cats-info/online/unit.html?id=594">空中商店・探险家</a>、<a href="/battle-cats-info/online/unit.html?id=632">超龙战机・毁灭团</a>、<a href="/battle-cats-info/online/unit.html?id=674">周游艺团・杂耍队</a>、<a href="/battle-cats-info/online/unit.html?id=715">建筑兵团・运输队</a>、<a href="/battle-cats-info/online/unit.html?id=799">曲射炮台・炮击团</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">传说中的不明猫一族</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=34">不明猫</a>、<a href="/battle-cats-info/online/unit.html?id=168">踢脚猫</a>、<a href="/battle-cats-info/online/unit.html?id=169">头槌猫</a>、<a href="/battle-cats-info/online/unit.html?id=170">手甩猫</a>、<a href="/battle-cats-info/online/unit.html?id=171">异能猫</a>、<a href="/battle-cats-info/online/unit.html?id=240">刺骨猫</a>、<a href="/battle-cats-info/online/unit.html?id=436">卷卷猫</a>、<a href="/battle-cats-info/online/unit.html?id=546">角击猫</a>、<a href="/battle-cats-info/online/unit.html?id=625">怒发猫</a>、<a href="/battle-cats-info/online/unit.html?id=712">额头猫</a>、<a href="/battle-cats-info/online/unit.html?id=781">眼击猫</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">逆袭的战士黑暗英雄</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=194">阿激拉</a>、<a href="/battle-cats-info/online/unit.html?id=195">西园寺机器子</a>、<a href="/battle-cats-info/online/unit.html?id=196">猫侠大帝</a>、<a href="/battle-cats-info/online/unit.html?id=212">白兔女侠</a>、<a href="/battle-cats-info/online/unit.html?id=226">咒术师死亡小丑</a>、<a href="/battle-cats-info/online/unit.html?id=261">天诛飞隼</a>、<a href="/battle-cats-info/online/unit.html?id=431">亡者侦探吴仲力</a>、<a href="/battle-cats-info/online/unit.html?id=533">狙击天才沙纪</a>、<a href="/battle-cats-info/online/unit.html?id=634">白骑士库克洛普斯</a>、<a href="/battle-cats-info/online/unit.html?id=698">闪电杰克</a>、<a href="/battle-cats-info/online/unit.html?id=774">特命交警阿酷赛尔</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">超古代勇者超级灵魂勇者</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=134">浦岛太郎</a>、<a href="/battle-cats-info/online/unit.html?id=135">白鹤猫</a>、<a href="/battle-cats-info/online/unit.html?id=136">桃太郎</a>、<a href="/battle-cats-info/online/unit.html?id=137">斗笠地藏</a>、<a href="/battle-cats-info/online/unit.html?id=138">辉夜姬</a>、<a href="/battle-cats-info/online/unit.html?id=203">咔嚓咔嚓山崽子</a>、<a href="/battle-cats-info/online/unit.html?id=322">猴蟹大战猫</a>、<a href="/battle-cats-info/online/unit.html?id=525">金太郎</a>、<a href="/battle-cats-info/online/unit.html?id=633">舌切雀</a>、<a href="/battle-cats-info/online/unit.html?id=692">一寸法师</a>、<a href="/battle-cats-info/online/unit.html?id=769">开花爷爷</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">超激烈爆弹</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=42">冰雪猫</a>、<a href="/battle-cats-info/online/unit.html?id=43">机器猫</a>、<a href="/battle-cats-info/online/unit.html?id=44">恶鬼喵魔</a>、<a href="/battle-cats-info/online/unit.html?id=57">巨剑骑士猫</a>、<a href="/battle-cats-info/online/unit.html?id=59">猫咪Baby</a>、<a href="/battle-cats-info/online/unit.html?id=143">猫护士</a>、<a href="/battle-cats-info/online/unit.html?id=427">猫咪斗恶龙</a>、<a href="/battle-cats-info/online/unit.html?id=519">拉斯沃斯</a>、<a href="/battle-cats-info/online/unit.html?id=617">召唤少年小悟</a>、<a href="/battle-cats-info/online/unit.html?id=668">天狗猫</a>、<a href="/battle-cats-info/online/unit.html?id=763">喷火恐龙猫</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">超破坏大帝龙皇因佩拉斯</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=83">地龙索多姆</a>、<a href="/battle-cats-info/online/unit.html?id=84">圣龙梅基多拉</a>、<a href="/battle-cats-info/online/unit.html?id=85">龙骑士巴鲁斯</a>、<a href="/battle-cats-info/online/unit.html?id=86">神龙卡姆库拉</a>、<a href="/battle-cats-info/online/unit.html?id=87">龙战机雷电</a>、<a href="/battle-cats-info/online/unit.html?id=177">霸龙迪欧拉姆斯</a>、<a href="/battle-cats-info/online/unit.html?id=396">古龙刚格利昂</a>、<a href="/battle-cats-info/online/unit.html?id=505">角龙格拉迪欧斯</a>、<a href="/battle-cats-info/online/unit.html?id=620">邪龙赫维贾克</a>、<a href="/battle-cats-info/online/unit.html?id=660">海龙达莱亚萨</a>、<a href="/battle-cats-info/online/unit.html?id=760">炮龙刚多罗斯</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">常驻激稀有猫</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=30">菩萨猫</a>、<a href="/battle-cats-info/online/unit.html?id=31">猫咪番长</a>、<a href="/battle-cats-info/online/unit.html?id=32">放浪猫弟</a>、<a href="/battle-cats-info/online/unit.html?id=33">暖桌猫</a>、<a href="/battle-cats-info/online/unit.html?id=35">御宅猫</a>、<a href="/battle-cats-info/online/unit.html?id=36">快泳猫</a>、<a href="/battle-cats-info/online/unit.html?id=39">苹果猫</a>、<a href="/battle-cats-info/online/unit.html?id=40">浴缸猫</a>、<a href="/battle-cats-info/online/unit.html?id=61">寿司猫</a>、<a href="/battle-cats-info/online/unit.html?id=150">窗边少女猫</a>、<a href="/battle-cats-info/online/unit.html?id=151">举重猫</a>、<a href="/battle-cats-info/online/unit.html?id=152">冰刀二人组</a>、<a href="/battle-cats-info/online/unit.html?id=153">面包机猫</a>、<a href="/battle-cats-info/online/unit.html?id=199">冲浪猫</a>、<a href="/battle-cats-info/online/unit.html?id=307">业余撑杆跳猫</a>、<a href="/battle-cats-info/online/unit.html?id=377">击剑猫</a>、<a href="/battle-cats-info/online/unit.html?id=522">湖中女神猫</a></div>
+	</details>
+	<details>
+		<summary class="w3-tag w3-padding w3-round-large">常驻稀有猫</summary>
+		<div class="M"><a href="/battle-cats-info/online/unit.html?id=37">跳跳猫</a>、<a href="/battle-cats-info/online/unit.html?id=38">车轮猫</a>、<a href="/battle-cats-info/online/unit.html?id=41">美容猫</a>、<a href="/battle-cats-info/online/unit.html?id=46">侏罗猫</a>、<a href="/battle-cats-info/online/unit.html?id=47">斗士猫</a>、<a href="/battle-cats-info/online/unit.html?id=48">海贼猫</a>、<a href="/battle-cats-info/online/unit.html?id=49">小偷猫</a>、<a href="/battle-cats-info/online/unit.html?id=50">僧侣猫</a>、<a href="/battle-cats-info/online/unit.html?id=51">占卜猫</a>、<a href="/battle-cats-info/online/unit.html?id=52">萨满猫</a>、<a href="/battle-cats-info/online/unit.html?id=55">魔女猫</a>、<a href="/battle-cats-info/online/unit.html?id=56">弓箭手猫</a>、<a href="/battle-cats-info/online/unit.html?id=58">魔剑士猫</a>、<a href="/battle-cats-info/online/unit.html?id=145">神枪手猫</a>、<a href="/battle-cats-info/online/unit.html?id=146">高跷猫</a>、<a href="/battle-cats-info/online/unit.html?id=147">发条猫</a>、<a href="/battle-cats-info/online/unit.html?id=148">摇滚猫</a>、<a href="/battle-cats-info/online/unit.html?id=149">人鱼猫</a>、<a href="/battle-cats-info/online/unit.html?id=197">超能力猫</a>、<a href="/battle-cats-info/online/unit.html?id=198">猫咪阴阳师</a>、<a href="/battle-cats-info/online/unit.html?id=308">树剪猫</a>、<a href="/battle-cats-info/online/unit.html?id=325">拳击手猫</a>、<a href="/battle-cats-info/online/unit.html?id=376">猫咪探测器</a>、<a href="/battle-cats-info/online/unit.html?id=495">斗牛士猫</a>、<a href="/battle-cats-info/online/unit.html?id=523">猫咪格斗家</a></div>
+	</details>
+
+	<p style="margin-block-end:0;">
+		转蛋历史：<br>
+		2026/7/11-2026/7/20 超极猫咪祭,NEW孤月骑士路诺斯<br>
+		2026/2/13-2026/2/21 超极猫咪祭,NEW幼骑士路诺<br>
+		2025/7/1-2025/7/8 超极猫咪祭,NEW冥佑天女露娜夏<br>
+		2025/1/27-2025/2/3 超极猫咪祭,NEW幼天女露娜<br>
+		2024/7/12-2024/7/19 超极猫咪祭,NEW传说稀有 宵之伊邪那美<br>
+		2023/7/28(11:00)~7/31(10:59) 超极猫咪祭 10%<br>
+		2023/2/17(11:00)~2/20(10:59) 超极猫咪祭 10% (新增: 命运之子佛诺)<br>
+		2022/7/15(11:00)~7/18(10:59) 超极猫咪祭 10% (新增: 悲叹挥舞娘)<br>
+		2021/10/1(00:00)~2021/10/4(10:59) 超极猫咪祭 10%<br>
+		2021/2/12(0:00)~2021/2/15 超极猫咪祭 10%<br>
+		2020/10/2~2020/10/5 超极猫咪祭 10%<br>
+		2020/5/1~2020/5/4 超极猫咪祭 10%<br>
+	</p>
+
+	<p style="font-size:.8em">
+		<a href="https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1051.html">繁中版官方介绍</a><br>
+		<a href="https://ponosgames.com/information/appli/battlecats/gacha/rare/R1051.html">日文版官方介绍</a><br>
+		（连结可能失效）
+	</p>
+
+	<div style="display: none;" class="tooltip">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+			<path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" />
+		</svg>
+	</div>
+</body>
+</html>

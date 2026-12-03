@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>使用说明</title>
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="使用说明">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<style>
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: #f1f1f1;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #888;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #555;
+	}
+	h1 {
+		font-size: 2em;
+	}
+	h2 {
+		font-size: 1.5em;
+	}
+	h3 {
+		font-size: 1.3em;
+	}
+	:root {
+		--bg: #fff;
+		--color: black;
+		--ac: #4d64ff;
+	}
+	:root.dark {
+		--bg: #141414;
+		--color: #f8f8f2;
+		--ac: #7c8eff;
+	}
+	input {
+		font: inherit;
+		margin: 0;
+		text-align: left;
+	}
+	body {
+		color: var(--color);
+		background-color: var(--bg);
+		padding: 0;
+		margin: 0;
+		font-size: clamp(14px, 0.7vw + 5px, 24px);
+	}
+	.main-content {
+		width: 65%;
+		margin: 0 auto;
+	}
+	@media only screen and (max-width: 1100px) {
+		.main-content {
+		width: 80%;
+		}
+	}
+	@media only screen and (max-width: 768px) {
+		.main-content {
+		width: 96%;
+		}
+	}
+	a,
+	a:visited,
+	a:hover,
+	a:active {
+		color: var(--ac) !important;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	th,
+	td {
+		border: 1px solid #ccc;
+		padding: 0.5em;
+	}
+	table {
+		text-align: center;
+		display: block;
+		overflow: auto;
+		width: max-content;
+		max-width: 100%;
+		white-space: nowrap;
+		border-collapse: collapse;
+		margin: 0 auto;
+		margin-bottom: 1em;
+	}
+	blockquote {
+		border-left-style: solid;
+		border-left-width: 0.2em;
+		border-left-color: rgb(204, 204, 204);
+		margin: 1.5em 0;
+		padding-left: 1.5em;
+		line-height: 2.4em;
+	}
+	thead th {
+    	background-color: #cfcfcf;
+	    border: 1px solid #b2b2b2;
+	}
+	tbody th {
+		font-weight: normal;
+		background-color: #e2e2e2;
+	}
+	:root.dark thead th {
+		background-color: #2f2f2f !important;
+	}
+	:root.dark tbody th {
+		background-color: #2f2f2f !important;
+	}
+	.pink-tbl thead th {
+		background-color: #f1cac8;
+	}
+	.pink-tbl tbody th {
+		background-color: #f5dddc;
+	}
+	.blue-tbl thead th {
+		background-color: #c4ccff;
+	}
+	.blue-tbl tbody th {
+		background-color: #d7ddff;
+	}
+	.green-tbl thead th {
+		background-color: #c4e0c6;
+	}
+	.green-tbl tbody th {
+		background-color: #d2e7d3;
+	}
+	.icon {
+		vertical-align: middle;
+		height: 1.5em;
+		width: auto;
+	}
+	.icon-l {
+		vertical-align: middle;
+		height: 2.5em;
+		width: auto;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="text-align:center;">
+		使用说明
+		<div style="font-size:0.6em;">Ver 16.0</div>
+	</h1>
+<div class="main-content">
+	<h2>筛选表达式、排序表达式</h2>
+	<p>如<code>1 + 1</code>、<code>2 * 3</code>等，是用来筛选和排序猫咪的运算式，类似数学的表达式，在程式语言里通常称作 <i>expression</i>。</p>
+	<ul>
+		<li>
+			<p>用于筛选：筛选表达式将会算出一个结果，若结果成立（<code>true</code>），则会保留；若不成立（<code>false</code>），则会将该结果移除<br>
+			例如 <code>range &gt;= 400</code> 筛选距离大于 400 的猫咪<br>
+			例如 <code>(dps &gt; 40000) &amp;&amp; (price &lt;= 5000)</code> 筛选 DPS 大于 40000 且价格小于 5000 的猫咪</p>
+		</li>
+		<li>
+			<p>用于排序：排序表达式将会算出一个数值，会以这个数值将筛选过的结果做由大到小的排序<br>
+			如果没有指定排序表达式，将会以猫咪的ID大小作为预设排序<br>
+			例如，输入 <code>dps</code> 会将 DPS 由大到小排序<br>
+			例如，<code>dps / cd</code> 就是每秒的 DPS 产量（ADPS）<br>
+			例如，<code>dps * range</code> 就是 DPS 和距离的乘积<br>
+			如想看数值最小的排序，可加上负号，如 <code>-dps</code> 就是按 DPS 由最小排到最大</p>
+		</li>
+	</ul>
+	<h2 id="constants"><a class="anchor" href="#constants"><span class="octicon octicon-link"></span></a>常数</h2>
+	<p>有些预先定义的符号，称为常数</p>
+	<p>如 <code>RED</code> 代表红色敌人</p>
+	<p>如 <code>AB_WAVE</code> 代表波动能力</p>
+	<p>这些符号不用特别去记忆，点击筛选按钮就可以看到</p>
+	<h3 id="variables"><a class="anchor" href="#variables"><span class="octicon octicon-link"></span></a>变数</h3>
+	<p>在上面的例子中，<code>dps</code>、<code>cd</code>、<code>range</code> 等都称作变数，代表猫咪的某个资讯</p>
+	<p>以下是可以使用的变数清单（变数不分大小写）</p>
+	<table>
+		<thead>
+			<tr>
+				<th>变数</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><code>id</code></td>
+				<td>编号</td>
+			</tr>
+			<tr>
+				<td><code>trait</code></td>
+				<td>攻击对象、属性</td>
+			</tr>
+			<tr>
+				<td><code>imu</code></td>
+				<td>抗性</td>
+			</tr>
+			<tr>
+				<td><code>hp</code></td>
+				<td>体力</td>
+			</tr>
+			<tr>
+				<td><code>atk</code></td>
+				<td>攻击力总和</td>
+			</tr>
+			<tr>
+				<td><code>attack</code></td>
+				<td>同 atk</td>
+			</tr>
+			<tr>
+				<td><code>range</code></td>
+				<td>攻击距离或接触点（远方范围攻击、全方位攻击）</td>
+			</tr>
+			<tr>
+				<td><code>attacks</code></td>
+				<td>攻击周期（单位为秒）</td>
+			</tr>
+			<tr>
+				<td><code>attackf</code></td>
+				<td>攻击周期（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>dps</code></td>
+				<td>每秒总伤害</td>
+			</tr>
+			<tr>
+				<td><code>kb</code></td>
+				<td>击退数</td>
+			</tr>
+			<tr>
+				<td><code>cd</code></td>
+				<td>再生产（单位为秒）</td>
+			</tr>
+			<tr>
+				<td><code>cdf</code></td>
+				<td>再生产（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>crit</code></td>
+				<td>会心一击机率</td>
+			</tr>
+			<tr>
+				<td><code>wavelv</code></td>
+				<td>波动等级</td>
+			</tr>
+			<tr>
+				<td><code>miniwavelv</code></td>
+				<td>小波动等级</td>
+			</tr>
+			<tr>
+				<td><code>surgelv</code></td>
+				<td>烈波等级</td>
+			</tr>
+			<tr>
+				<td><code>minisurgelv</code></td>
+				<td>小烈波等级</td>
+			</tr>
+			<tr>
+				<td><code>atktype</code></td>
+				<td>攻击类型</td>
+			</tr>
+			<tr>
+				<td><code>rarity</code></td>
+				<td>稀有度</td>
+			</tr>
+			<tr>
+				<td><code>speed</code></td>
+				<td>移动速度</td>
+			</tr>
+			<tr>
+				<td><code>price</code></td>
+				<td>价格</td>
+			</tr>
+			<tr>
+				<td><code>cost</code></td>
+				<td>同price</td>
+			</tr>
+			<tr>
+				<td><code>orb_count</code></td>
+				<td>可装置的本能玉数量</td>
+			</tr>
+			<tr>
+				<td><code>thp</code></td>
+				<td>加上最多可能的能力、效果的体力（不含对使徒、魔女）</td>
+			</tr>
+			<tr>
+				<td><code>tatk</code></td>
+				<td>加上最多可能的能力、效果的攻击力（不含对敌城、使徒、魔女）</td>
+			</tr>
+			<tr>
+				<td><code>tdps</code></td>
+				<td>加上能力和效果的最大平均 DPS（不含对敌城、使徒、魔女）</td>
+			</tr>
+			<tr>
+				<td><code>tba</code></td>
+				<td>攻击间隔</td>
+			</tr>
+			<tr>
+				<td><code>backswing</code></td>
+				<td>后摇、收招时间</td>
+			</tr>
+			<tr>
+				<td><code>pre</code></td>
+				<td>前摇</td>
+			</tr>
+			<tr>
+				<td><code>pre1</code></td>
+				<td>第二个前摇</td>
+			</tr>
+			<tr>
+				<td><code>pre2</code></td>
+				<td>第三个前摇</td>
+			</tr>
+			<tr>
+				<td><code>formc</code></td>
+				<td>猫咪的型态（最小1-一阶，最大4-四阶）</td>
+			</tr>
+			<tr>
+				<td><code>maxformc</code></td>
+				<td>猫咪的最大型态</td>
+			</tr>
+			<tr>
+
+				<td><code>slow_time</code></td>
+				<td>使动作变慢时间（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>slow_prob</code></td>
+				<td>使动作变慢机率</td>
+			</tr>
+			<tr>
+				<td><code>stop_time</code></td>
+				<td>使动作停止时间（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>stop_prob</code></td>
+				<td>使动作停止机率</td>
+			</tr>
+			<tr>
+				<td><code>curse_time</code></td>
+				<td>诅咒时间（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>curse_prob</code></td>
+				<td>诅咒机率</td>
+			</tr>
+			<tr>
+				<td><code>knockback_prob</code></td>
+				<td>打飞敌人发动机率</td>
+			</tr>
+			<tr>
+				<td><code>weak_time</code></td>
+				<td>使攻击力下降时间（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>weak_prob</code></td>
+				<td>使攻击力下降发动机率</td>
+			</tr>
+			<tr>
+				<td><code>weak_extent</code></td>
+				<td>降低攻击力幅度</td>
+			</tr>
+			<tr>
+				<td><code>strengthen_extent</code></td>
+				<td>攻击力上升幅度</td>
+			</tr>
+			<tr>
+				<td><code>lethal_prob</code></td>
+				<td>死前存活机率</td>
+			</tr>
+			<tr>
+				<td><code>savage_extent</code></td>
+				<td>浑身一击程度</td>
+			</tr>
+			<tr>
+				<td><code>savage_prob</code></td>
+				<td>浑身一击机率</td>
+			</tr>
+			<tr>
+				<td><code>break_prob</code></td>
+				<td>破坏护盾（宇宙盾）机率</td>
+			</tr>
+			<tr>
+				<td><code>shield_break_prob</code></td>
+				<td>破坏恶魔盾机率</td>
+			</tr>
+			<tr>
+				<td><code>mini_wave_prob</code></td>
+				<td>发射小波动机率</td>
+			</tr>
+			<tr>
+				<td><code>wave_prob</code></td>
+				<td>发射波动机率</td>
+			</tr>
+			<tr>
+				<td><code>mini_surge_prob</code></td>
+				<td>发射小烈波机率</td>
+			</tr>
+			<tr>
+				<td><code>surge_prob</code></td>
+				<td>发射烈波机率</td>
+			</tr>
+			<tr>
+				<td><code>dodge_time</code></td>
+				<td>攻击无效化时间（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>dodge_prob</code></td>
+				<td>攻击无效化机率</td>
+			</tr>
+			<tr>
+				<td><code>range_min</code></td>
+				<td>用于全方位攻击或远距攻击。最小（短、右）的距离。</td>
+			</tr>
+			<tr>
+				<td><code>range_max</code></td>
+				<td>用于全方位攻击或远距攻击。最大（长、左）的距离。</td>
+			</tr>
+			<tr>
+				<td><code>reach_base</code></td>
+				<td>触塔。在塔前停着的距离。</td>
+			</tr>
+			<tr>
+				<td><code>range_interval_max</code></td>
+				<td>最长的跨距。<code>range_max - range_min</code>（绝对值）</td>
+			</tr>
+			<tr>
+				<td><code>range_interval</code></td>
+				<td>第一段攻击的跨距（绝对值）</td>
+			</tr>
+			<tr>
+				<td><code>atkcount</code></td>
+				<td>攻击次数</td>
+			</tr>
+			<tr>
+				<td><code>max_base_lv</code></td>
+				<td>最大基本等级</td>
+			</tr>
+			<tr>
+				<td><code>max_plus_lv</code></td>
+				<td>最大加值等级</td>
+			</tr>
+			<tr>
+				<td><code>beast_prob</code></td>
+				<td>超兽特效攻击无效机率</td>
+			</tr>
+			<tr>
+				<td><code>beast_time</code></td>
+				<td>超兽特效攻击无效时间（单位为F）</td>
+			</tr>
+			<tr>
+				<td><code>stop_cover</code></td>
+				<td>使动作停止的控场覆盖率</td>
+			</tr>
+			<tr>
+				<td><code>slow_cover</code></td>
+				<td>使动作变慢的控场覆盖率</td>
+			</tr>
+			<tr>
+				<td><code>weak_cover</code></td>
+				<td>攻击力下降的控场覆盖率</td>
+			</tr>
+			<tr>
+				<td><code>curse_cover</code></td>
+				<td>诅咒的控场覆盖率</td>
+			</tr>
+
+		</tbody>
+	</table>
+
+	<p>如只要选取最高型态的猫咪，可以用 <code>formc == maxformc</code>，如只想选取有三阶进化的猫咪，可以用<code>formc == 3</code></p>
+
+	<p>以下是第三型态进化所需的进化素材相关函式，如果是第四型态进化，请将<code>evol_require()</code>改成<code>evol4_require()</code></p>
+	<table>
+		<thead>
+			<tr>
+				<th>变数</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody>
+		
+			<tr>
+				<td><code>evol_require(0)</code></td>
+				<td>进化所需的XP</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(33)</code></td>
+				<td>绿色猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(38)</code></td>
+				<td>绿色猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(30)</code></td>
+				<td>紫色猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(35)</code></td>
+				<td>紫色猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(31)</code></td>
+				<td>红色猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(36)</code></td>
+				<td>红色猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(32)</code></td>
+				<td>蓝色猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(37)</code></td>
+				<td>蓝色猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(34)</code></td>
+				<td>黄色猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(39)</code></td>
+				<td>黄色猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(43)</code></td>
+				<td>彩虹猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(40)</code></td>
+				<td>彩虹猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(41)</code></td>
+				<td>古代猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(42)</code></td>
+				<td>古代猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(160)</code></td>
+				<td>恶猫猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(161)</code></td>
+				<td>恶猫猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(164)</code></td>
+				<td>黄金猫薄荷种子</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(44)</code></td>
+				<td>黄金猫薄荷果实</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(167)</code></td>
+				<td>紫兽石</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(179)</code></td>
+				<td>紫兽石结晶</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(168)</code></td>
+				<td>红兽石</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(180)</code></td>
+				<td>红兽石结晶</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(169)</code></td>
+				<td>苍兽石</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(181)</code></td>
+				<td>苍兽石结晶</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(170)</code></td>
+				<td>翠兽石</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(182)</code></td>
+				<td>翠兽石结晶</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(171)</code></td>
+				<td>黄兽石</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(183)</code></td>
+				<td>黄兽石结晶</td>
+			</tr>
+
+			<tr>
+				<td><code>evol_require(184)</code></td>
+				<td>虹兽石</td>
+			</tr>
+
+		</tbody>
+	</table>
+
+
+	<h3 id="default-variables"><a class="anchor" href="#default-variables"><span class="octicon octicon-link"></span></a>预设常数</h3>
+	<p>以下是预设的常数（不分大小写），不论在什么地方，它的数值都一样</p>
+
+	<p>以下是可以和<code>trait</code>（攻击对象、属性）变数一起使用的常数，如<code>trait & RED</code>代表猫咪有针对红色敌人，或敌人是红色敌人</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody class="left">
+			<tr>
+				<td><code>trait & RED</code></td>
+				<td>红色敌人</td>
+			</tr>
+			<tr>
+				<td><code>trait & FLOAT</code></td>
+				<td>飘浮敌人</td>
+			</tr>
+			<tr>
+				<td><code>trait & BLACK</code></td>
+				<td>黑色敌人</td>
+			</tr>
+			<tr>
+				<td><code>trait & METAL</code></td>
+				<td>钢铁敌人</td>
+			</tr>
+			<tr>
+				<td><code>trait & ANGEL</code></td>
+				<td>天使敌人</td>
+			</tr>
+			<tr>
+				<td><code>trait & ALIEN</code></td>
+				<td>异星战士</td>
+			</tr>
+			<tr>
+				<td><code>trait & ZOMBIE</code></td>
+				<td>不死生物</td>
+			</tr>
+			<tr>
+				<td><code>trait & WHITE</code></td>
+				<td>无属性敌人</td>
+			</tr>
+			<tr>
+				<td><code>trait & RELIC</code></td>
+				<td>古代种</td>
+			</tr>
+			<tr>
+				<td><code>trait & DEMON</code></td>
+				<td>恶魔</td>
+			</tr>
+			<tr>
+				<td><code>trait & BEAST</code></td>
+				<td>超兽</td>
+			</tr>
+			<tr>
+				<td><code>trait & INFN</code></td>
+				<td>道场塔</td>
+			</tr>
+			<tr>
+				<td><code>trait & BARON</code></td>
+				<td>超生命体</td>
+			</tr>
+			<tr>
+				<td><code>trait & EVA</code></td>
+				<td>使徒</td>
+			</tr>
+			<tr>
+				<td><code>trait & WITCH</code></td>
+				<td>魔女</td>
+			</tr>
+			<tr>
+				<td><code>trait & SAGE</code></td>
+				<td>贤者</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3 id="resistance"><a class="anchor" href="#resistance"><span class="octicon octicon-link"></span></a>耐性</h3>
+	<p>以下是可以和<code>hasres</code>函式一起使用的常数，如<code>hasres(RES_WEAK)</code>代表猫咪有降攻耐性</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody class="left">
+			<tr>
+				<td><code>hasres(RES_WEAK)</code></td>
+				<td>抗击耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_STOP)</code></td>
+				<td>动止耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_SLOW)</code></td>
+				<td>动慢耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_KB)</code></td>
+				<td>抗飞耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_WAVE)</code></td>
+				<td>抗波耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_SURGE)</code></td>
+				<td>抗烈波耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_CURSE)</code></td>
+				<td>抗古代诅咒耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_TOXIC)</code></td>
+				<td>抗毒耐性</td>
+			</tr>
+			<tr>
+				<td><code>hasres(RES_WARP)</code></td>
+				<td>抗传耐性</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3 id="immunity"><a class="anchor" href="#immunity"><span class="octicon octicon-link"></span></a>抗性</h3>
+	<p>以下是可以和<code>imu</code>（抗性）变数一起使用的常数，如<code>imu & IMU_WEAK</code>代表猫咪有降攻无效</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody class="left">
+			<tr>
+				<td><code>imu & IMU_WEAK</code></td>
+				<td>攻击力下降无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_STOP</code></td>
+				<td>动作停止无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_SLOW</code></td>
+				<td>动作变慢无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_KB</code></td>
+				<td>打飞无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_WAVE</code></td>
+				<td>波动伤害无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_SURGE</code></td>
+				<td>烈波伤害无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_WARP</code></td>
+				<td>传送无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_CURSE</code></td>
+				<td>古代诅咒无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_TOXIC</code></td>
+				<td>毒击伤害无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_BOSSWAVE</code></td>
+				<td>魔王震波无效</td>
+			</tr>
+			<tr>
+				<td><code>imu & IMU_EXPLOSION</code></td>
+				<td>爆波伤害无效</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3 id="ability"><a class="anchor" href="#ability"><span class="octicon octicon-link"></span></a>能力、效果</h3>
+	<p>以下是可以和<code>hasab</code>（拥有某能力或效果）函式一起使用的常数，如<code>hasab(AB_WEAK)</code>代表猫咪有使敌人攻击力下降</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody class="left">
+			<tr>
+				<td><code>hasab(AB_STRENGTHEN)</code></td>
+				<td>攻击力上升</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SURVIVE)</code></td>
+				<td>死前存活</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_ATKBASE)</code></td>
+				<td>善于攻城</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_CRIT)</code></td>
+				<td>会心一击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SAVAGE)</code></td>
+				<td>浑身一击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(MK)</code></td>
+				<td>钢铁杀手</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_ZKILL)</code></td>
+				<td>终结不死</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_CKILL)</code></td>
+				<td>灵魂攻击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_BREAK)</code></td>
+				<td>破坏护盾（宇宙盾）</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SHIELDBREAK)</code></td>
+				<td>破坏恶魔盾</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_BOUNTY)</code></td>
+				<td>得到很多金钱</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_METALIC)</code></td>
+				<td>钢铁</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_MINIWAVE)</code></td>
+				<td>小波动</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_WAVE)</code></td>
+				<td>波动</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_MINISURGE)</code></td>
+				<td>小烈波</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SURGE)</code></td>
+				<td>烈波攻击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_DEATHSURGE)</code></td>
+				<td>遗留烈波</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_COUNTER)</code></td>
+				<td>烈波反击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_EXPLOSION)</code></td>
+				<td>爆波攻击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_WAVES)</code></td>
+				<td>波动灭止</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_BAIL)</code></td>
+				<td>超生命体特效</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_BSTHUNT)</code></td>
+				<td>超兽特效</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SAGE)</code></td>
+				<td>超贤者特效</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_WKILL)</code></td>
+				<td>终结魔女</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_EKILL)</code></td>
+				<td>终结使徒</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SUICIDE)</code></td>
+				<td>一次攻击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_WEAK)</code></td>
+				<td>攻击力下降</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_STOP)</code></td>
+				<td>使动作停止</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SLOW)</code></td>
+				<td>使动作变慢</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_KB)</code></td>
+				<td>打飞</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_CURSE)</code></td>
+				<td>诅咒</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_IMUATK)</code></td>
+				<td>攻击无效</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_ONLY)</code></td>
+				<td>只能攻击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_GOOD)</code></td>
+				<td>善于攻击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_RESIST)</code></td>
+				<td>很耐打</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_RESISTS)</code></td>
+				<td>超耐打</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_MASSIVE)</code></td>
+				<td>超大伤害</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_MASSIVES)</code></td>
+				<td>极度伤害</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_SUMMON)</code></td>
+				<td>召唤</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_POIATK)</code></td>
+				<td>毒击</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_BURROW)</code></td>
+				<td>钻地</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_REVIVE)</code></td>
+				<td>复活</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_BARRIER)</code></td>
+				<td>护盾（宇宙盾）</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_DSHIELD)</code></td>
+				<td>恶魔盾</td>
+			</tr>
+			<tr>
+				<td><code>hasab(AB_DRAIN)</code></td>
+				<td>延迟</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3 id="talents"><a class="anchor" href="#talents"><span class="octicon octicon-link"></span></a>本能</h3>
+	<p>以下是可以搜寻本解放状态的表达式。</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody class="left">
+			<tr>
+				<td><code>orb_count == 0</code></td>
+				<td>可装置的本能玉数量为 0</td>
+			</tr>
+			<tr>
+				<td><code>orb_count == 1</code></td>
+				<td>可装置的本能玉数量为 1</td>
+			</tr>
+			<tr>
+				<td><code>orb_count == 2</code></td>
+				<td>可装置的本能玉数量为 2</td>
+			</tr>
+			<tr>
+				<td><code>talent_status(0)</code></td>
+				<td>此猫咪尚未开放本能</td>
+			</tr>
+			<tr>
+				<td><code>talent_status(1)</code></td>
+				<td>此猫咪开放本能</td>
+			</tr>
+			<tr>
+				<td><code>talent_status(2)</code></td>
+				<td>此猫咪开放超本能</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(1)</code></td>
+				<td>开放本能：攻击力下降</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(2)</code></td>
+				<td>开放本能：使动作停止</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(3)</code></td>
+				<td>开放本能：使动作变慢</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(4)</code></td>
+				<td>开放本能：只能攻击</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(5)</code></td>
+				<td>开放本能：善于攻击</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(6)</code></td>
+				<td>开放本能：很耐打</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(7)</code></td>
+				<td>开放本能：超大伤害</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(8)</code></td>
+				<td>开放本能：打飞敌人</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(9)</code></td>
+				<td>开放本能：传送</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(10)</code></td>
+				<td>开放本能：攻击力上升</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(11)</code></td>
+				<td>开放本能：死前存活</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(12)</code></td>
+				<td>开放本能：善于攻城</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(13)</code></td>
+				<td>开放本能：会心一击</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(14)</code></td>
+				<td>开放本能：终结不死</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(15)</code></td>
+				<td>开放本能：破坏护盾</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(16)</code></td>
+				<td>开放本能：得到很多金钱</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(17)</code></td>
+				<td>开放本能：波动</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(18)</code></td>
+				<td>开放本能：抗击耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(19)</code></td>
+				<td>开放本能：动止耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(20)</code></td>
+				<td>开放本能：动慢耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(21)</code></td>
+				<td>开放本能：抗飞耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(22)</code></td>
+				<td>开放本能：抗波耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(23)</code></td>
+				<td>开放本能：波动灭止</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(24)</code></td>
+				<td>开放本能：抗传耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(25)</code></td>
+				<td>开放本能：成本减少</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(26)</code></td>
+				<td>开放本能：生产加快</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(27)</code></td>
+				<td>开放本能：移动加快</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(28)</code></td>
+				<td>开放本能：增加击退</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(29)</code></td>
+				<td>开放本能：古代诅咒无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(30)</code></td>
+				<td>开放本能：抗古代诅咒耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(31)</code></td>
+				<td>开放本能：基本攻击力上升</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(32)</code></td>
+				<td>开放本能：基本体力上升</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(33)</code></td>
+				<td>开放本能：属性 红色敌人</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(34)</code></td>
+				<td>开放本能：属性 飘浮敌人</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(35)</code></td>
+				<td>开放本能：属性 黑色敌人</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(36)</code></td>
+				<td>开放本能：属性 钢铁敌人</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(37)</code></td>
+				<td>开放本能：属性 天使敌人</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(38)</code></td>
+				<td>开放本能：属性 异星战士</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(39)</code></td>
+				<td>开放本能：属性 不死生物</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(40)</code></td>
+				<td>开放本能：属性 古代种</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(41)</code></td>
+				<td>开放本能：无属性敌人</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(42)</code></td>
+				<td>开放本能：魔女</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(43)</code></td>
+				<td>开放本能：使徒</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(44)</code></td>
+				<td>开放本能：攻击力下降无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(45)</code></td>
+				<td>开放本能：使动作停止无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(46)</code></td>
+				<td>开放本能：使动作变慢无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(47)</code></td>
+				<td>开放本能：打飞敌人无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(48)</code></td>
+				<td>开放本能：波动伤害无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(49)</code></td>
+				<td>开放本能：传送无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(50)</code></td>
+				<td>开放本能：浑身一击</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(51)</code></td>
+				<td>开放本能：攻击无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(52)</code></td>
+				<td>开放本能：抗毒击耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(53)</code></td>
+				<td>开放本能：毒击伤害无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(54)</code></td>
+				<td>开放本能：抗烈波耐性</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(55)</code></td>
+				<td>开放本能：烈波伤害无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(56)</code></td>
+				<td>开放本能：烈波攻击</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(57)</code></td>
+				<td>开放本能：属性 恶魔</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(58)</code></td>
+				<td>开放本能：破坏恶魔盾</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(59)</code></td>
+				<td>开放本能：灵魂攻击</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(60)</code></td>
+				<td>开放本能：诅咒</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(61)</code></td>
+				<td>开放本能：攻击间隔缩短</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(62)</code></td>
+				<td>开放本能：小波动</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(63)</code></td>
+				<td>开放本能：超生命体特效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(64)</code></td>
+				<td>开放本能：超兽特效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(65)</code></td>
+				<td>开放本能：小烈波</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(66)</code></td>
+				<td>开放本能：超贤者特效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(67)</code></td>
+				<td>开放本能：爆波攻撃</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(68)</code></td>
+				<td>开放本能：烈波反击</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(69)</code></td>
+				<td>开放本能：爆波伤害无效</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(70)</code></td>
+				<td>开放本能：基本攻击力上升+</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(71)</code></td>
+				<td>开放本能：基本体力上升+</td>
+			</tr>
+			<tr>
+				<td><code>has_talent(72)</code></td>
+				<td>开放本能：缩短生产时间</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3 id="attack-type"><a class="anchor" href="#attack-type"><span class="octicon octicon-link"></span></a>攻击方式</h3>
+	<p>以下是可以和<code>atktype</code>（攻击方式）变数一起使用的常数，如<code>atktype & ATK_SINGLE</code>代表猫咪是单体攻击</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody class="left">
+			<tr>
+				<td><code>atktype & ATK_SINGLE</code></td>
+				<td>单体攻击</td>
+			</tr>
+			<tr>
+				<td><code>atktype & ATK_RANGE</code></td>
+				<td>范围攻击</td>
+			</tr>
+			<tr>
+				<td><code>atktype & ATK_LD</code></td>
+				<td>远距（远方范围）攻击</td>
+			</tr>
+			<tr>
+				<td><code>atktype & ATK_OMNI</code></td>
+				<td>全方位攻击</td>
+			</tr>
+			<tr>
+				<td><code>atktype & ATK_KB_REVENGE</code></td>
+				<td>击退反击</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>小知识：如果想要知道是否有<img src="/battle-cats-info/online/img/i/o/5.png" loading="lazy">连续攻击，可以用 <code>pre1</code>（第二个前摇），如果非零就是有二、三次连续攻击</p>
+
+	<h3 id="rarity"><a class="anchor" href="#rarity"><span class="octicon octicon-link"></span></a>稀有度</h3>
+	<p>以下是可以和<code>rarity</code>（稀有度）变数一起使用的常数，如<code>rarity == 0</code>代表猫咪的稀有度是基本</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>解释</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><code>rarity == 0</code></td>
+				<td>基本</td>
+			</tr>
+			<tr>
+				<td><code>rarity == 1</code></td>
+				<td>EX</td>
+			</tr>
+			<tr>
+				<td><code>rarity == 2</code></td>
+				<td>稀有</td>
+			</tr>
+			<tr>
+				<td><code>rarity == 3</code></td>
+				<td>激稀有</td>
+			</tr>
+			<tr>
+				<td><code>rarity == 4</code></td>
+				<td>超激稀有</td>
+			</tr>
+			<tr>
+				<td><code>rarity == 5</code></td>
+				<td>传说稀有</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3 id="operators"><a class="anchor" href="#operators"><span class="octicon octicon-link"></span></a>运算子</h3>
+	<p>类似数学中的运算式，可以用来作数值的运算和逻辑运算</p>
+	<table>
+		<thead>
+			<tr>
+				<th>运算子</th>
+				<th>解释</th>
+				<th>最先结合顺序（最高 6）</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><code>**</code></td>
+				<td>指数</td>
+				<td>6</td>
+			</tr>
+			<tr>
+				<td><code>*</code></td>
+				<td>乘法</td>
+				<td>5</td>
+			</tr>
+			<tr>
+				<td><code>/</code></td>
+				<td>除法</td>
+				<td>5</td>
+			</tr>
+			<tr>
+				<td><code>%</code></td>
+				<td>取余数</td>
+				<td>5</td>
+			</tr>
+			<tr>
+				<td><code>+</code></td>
+				<td>加法</td>
+				<td>4</td>
+			</tr>
+			<tr>
+				<td><code>-</code></td>
+				<td>减法</td>
+				<td>4</td>
+			</tr>
+			<tr>
+				<td><code>&gt;</code></td>
+				<td>大于</td>
+				<td>3</td>
+			</tr>
+			<tr>
+				<td><code>&gt;=</code></td>
+				<td>大于等于</td>
+				<td>3</td>
+			</tr>
+			<tr>
+				<td><code>&lt;</code></td>
+				<td>小于</td>
+				<td>3</td>
+			</tr>
+			<tr>
+				<td><code>&lt;=</code></td>
+				<td>小于等于</td>
+				<td>3</td>
+			</tr>
+			<tr>
+				<td><code>==</code></td>
+				<td>等于</td>
+				<td>2</td>
+			</tr>
+			<tr>
+				<td><code>!=</code></td>
+				<td>不等于</td>
+				<td>2</td>
+			</tr>
+			<tr>
+				<td><code>&amp;</code></td>
+				<td>位元AND</td>
+				<td>2</td>
+			</tr>
+			<tr>
+				<td><code>|</code></td>
+				<td>位元OR</td>
+				<td>2</td>
+			</tr>
+			<tr>
+				<td><code>^</code></td>
+				<td>位元XOR</td>
+				<td>2</td>
+			</tr>
+			<tr>
+				<td><code>&amp;&amp;</code></td>
+				<td>逻辑AND</td>
+				<td>1</td>
+			</tr>
+			<tr>
+				<td><code>||</code></td>
+				<td>逻辑OR</td>
+				<td>1</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>位元AND、位元OR、位元XOR平常较少用到，如果要用AND功能，请用<code>&amp;&amp;</code>，如果要用OR功能，请用<code>||</code></p>
+	<p>另外 <code>(</code> 和 <code>)</code> 可以指定优先运算，如 <code>-(1+2)*3</code> 是 <code>-9</code></p>
+
+	<p>另外 <code>-atk</code> 是负的意思，相当于乘 <code>-1</code>；<code>!atk</code> 是否（not）的意思，如果 <code>atk</code> 是 0 传回 1，否则传回 0</p>
+
+	<h3 id="special-functions"><a class="anchor" href="#special-functions"><span class="octicon octicon-link"></span></a>特殊函式</h3>
+	<p><code>dpsagainst(攻击对象)</code> 可以用在排序表达式上，用来表示对某攻击对象的 DPS</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>意义</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><code>dpsagainst(RED)</code></td>
+				<td>对红色敌人 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(FLOAT)</code></td>
+				<td>对飘浮敌人 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(BLACK)</code></td>
+				<td>对黑色敌人 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(METAL)</code></td>
+				<td>对钢铁敌人 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(ANGEL)</code></td>
+				<td>对天使敌人 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(ALIEN)</code></td>
+				<td>对异星战士 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(ZOMBIE)</code></td>
+				<td>对不死生物 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(WHITE)</code></td>
+				<td>对无属性敌人 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(RELIC)</code></td>
+				<td>对古代种 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(DEMON)</code></td>
+				<td>对恶魔 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(BEAST)</code></td>
+				<td>对超兽 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(INFN)</code></td>
+				<td>对道场塔 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(BARON)</code></td>
+				<td>对超生命体 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(EVA)</code></td>
+				<td>对使徒 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(WITCH)</code></td>
+				<td>对魔女 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(SAGE)</code></td>
+				<td>对超贤者 DPS</td>
+			</tr>
+			<tr>
+				<td><code>dpsagainst(0)</code></td>
+				<td>对敌城 DPS</td>
+			</tr>
+		</tbody>
+	</table>
+	<p><code>dpsagainst(METAL)</code> 比较特殊，它是计算对钢铁敌人造成的每秒伤害，所以没有爆击的机率会以 1 来计算（所以攻击频率高的猫也会有一点），爆击机率（含大伤、超伤、善攻）以双倍计算，DPS 为两者之和</p>
+	<p><code>hpagainst(攻击对象)</code> 可以用在排序表达式上，用来表示对某攻击对象的体力</p>
+	<table>
+		<thead>
+			<tr>
+				<th>表达式</th>
+				<th>意义</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><code>hpagainst(RED)</code></td>
+				<td>对红色敌人体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(FLOAT)</code></td>
+				<td>对飘浮敌人体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(BLACK)</code></td>
+				<td>对黑色敌人体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(METAL)</code></td>
+				<td>对钢铁敌人体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(ANGEL)</code></td>
+				<td>对天使敌人体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(ALIEN)</code></td>
+				<td>对异星战士体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(ZOMBIE)</code></td>
+				<td>对不死生物体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(WHITE)</code></td>
+				<td>对无属性敌人体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(RELIC)</code></td>
+				<td>对古代种体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(DEMON)</code></td>
+				<td>对恶魔体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(BEAST)</code></td>
+				<td>对超兽体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(INFN)</code></td>
+				<td>对道场塔体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(BARON)</code></td>
+				<td>对超生命体体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(EVA)</code></td>
+				<td>对使徒体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(WITCH)</code></td>
+				<td>对魔女体力</td>
+			</tr>
+			<tr>
+				<td><code>hpagainst(SAGE)</code></td>
+				<td>对超贤者体力</td>
+			</tr>
+		</tbody>
+	</table>
+	<ul>
+		<li><code>max</code>：最大值，如 <code>max(1, 2, 3) = 3</code></li>
+		<li><code>min</code>：最小值，如 <code>min(1, 2, 3) = 1</code></li>
+		<li><code>sqrt</code>：平方根值，如 <code>sqrt(81) = 9</code></li>
+		<li><code>pow</code>：<code>pow(2, 4) = 16</code></li>
+		<li><code>round</code>：四舍五入，如 <code>round(0.5) = 1</code></li>
+		<li><code>random</code>：生成 0-1 之间的乱数（包含 0，不包含 1）</li>
+		<li><code>floor</code>：无条件舍去法，如 <code>floor(0.9) = 0</code></li>
+		<li><code>ceil</code>：无条件进位法，如 <code>ceil(0.1) = 1</code></li>
+		<li><code>sign</code>：如果输入大于 0，传回 1，如果输入小于 0，传回 -1，否则传回 0 或 -0</li>
+	</ul>
+	<p><a href="https://developer.mozilla.org/zh-TW/docs/Web/JavaScript/Reference/Global_Objects/Math">在 MDN 上的数学函数参考</a></p>
+</div>
+</body>
+</html>

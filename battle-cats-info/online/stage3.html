@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>关卡资讯（特制分类）</title>
+	<meta name="description" content="查询关卡详细资讯">
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="关卡资讯（特制分类）">
+	<meta property="og:description" content="查询关卡详细资讯">
+	<meta property="og:image" content="/battle-cats-info/online/img/i/o/stage.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<link rel="stylesheet" href="/battle-cats-info/online/dracula.css">
+	<link rel="stylesheet" href="/battle-cats-info/online/w3.css">
+	<style>
+	body {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		font-size: clamp(8px, 0.75vw + 6px, 24px);
+		vertical-align:middle;
+		line-height: initial;
+	}
+	select {
+		text-overflow: ellipsis;
+		border: 1px solid #dde;
+		font-size: 1.2em;
+		border-radius: 4px;
+		padding: .25em .6em;
+		flex: 1;
+		margin: 0.7vh 0.3vw;
+	}
+	th { font-weight: normal; }
+	.Co {
+		margin-top: 2vh;
+		margin-bottom: 2vh;
+	}
+	.Co td {
+		padding: 0.5em;
+		border: 1px solid #575757;
+		vertical-align: middle;
+	}
+	.noPad td {
+		padding: 0;
+	}
+	#lines td {
+		padding: 0.3em;
+	}
+	div.An {
+		animation-name: An;
+		animation-duration: 0.7s
+	}
+	@keyframes An {
+		from { opacity:0; }
+		to { opacity:1; }
+	}
+	a.res {
+		display: block;
+		margin: 20px 10px;
+		text-decoration: none;
+	}
+	a.res:visited {
+		color: initial;
+	}
+	a.res span { color: #ff634e; }
+	.w3-table td:first-child, .w3-table th:first-child { padding-left: initial; }
+	span.boss {
+		color: #ff5722;
+	}
+	a img {
+		max-width: 2em;
+		height: auto;
+	}
+	a.L {
+		text-decoration: none;
+		display: block;
+		text-align: center;
+		width: 100%;
+	}
+	thead td {
+		background-color: #9d9a834d;
+	}
+	:root.dark thead td {
+		background-color: #7171714d;
+	}
+	:root.dark ::placeholder {
+		color: #ccc;
+	}
+	input, input button {
+		background-color: #cfcfcf40;
+	}
+	.w {
+		color: #ff795b;
+	}
+	.I {
+		color: #795548;
+	}
+	.W {
+		color: #094e6f;
+	}
+	.abyssal {
+		color: #808080;
+	}
+	:root.dark .abyssal {
+		color: #808080;
+	}
+	:root.dark .W {
+		color: #f0c030;
+	}
+	:root.dark .w {
+		color: #ff795b;
+	}
+	:root.dark .I {
+		color: #30f098;
+	}
+	.M {
+		max-width: 90vw;
+		margin: auto;
+		margin-top: 10vh;
+		background-color: #fff;
+		position: relative;
+		padding: 1em;
+		border-radius: 0.5em;
+		outline: 0;
+		box-shadow: 0 4px 10px 0 rgba(0,0,0,0.2), 0 4px 20px 0 rgba(0,0,0,0.19);
+		color: #efefef;
+	}
+	:root.dark .M {
+		background-color: #474747;
+	}
+	.modal {
+		position: fixed;
+		left: 0;
+		top: 0;
+		background-color: #0000008a;
+		width: 100%;
+		height: 100%;
+		overflow: auto;
+		z-index: 2;
+	}
+	.S {
+		width: max(6vw, 6vh);
+		height: auto;
+		cursor: pointer;
+	}
+	.V {
+		border-bottom: 1px dashed black;
+	}
+	:root.dark .V {
+		border-bottom: 1px dashed white;
+	}
+	@keyframes spin {
+		0% { transform: rotate(0deg); }
+		100% { transform: rotate(360deg); }
+	}
+	.a {
+		margin: 2px 12px;
+		cursor: pointer;
+	}
+	.A {
+		color: #904000;
+		text-decoration: underline;
+	}
+	:root.dark .A {
+		color: #50fa7b;
+	}
+	/* @TODO: reorganize the CSS to prevent this ad hoc handling */
+	[hidden] {
+		display: none !important;
+	}
+	.dialog-ctn {
+		margin: 0 auto;
+		max-width: max-content;
+		padding: 3vh 8vw;
+		color: black;
+		font-size: min(1.3em, 23px);
+		white-space: nowrap;
+	}
+	.dialog-ctn table {
+		background-color: inherit;
+	}
+	:root.dark .dialog-ctn {
+		background-color: #191a21;
+		color: white;
+	}
+	.dialog-header {
+		margin: .6em auto;
+		padding-bottom: 0;
+	}
+	.dialog-btn {
+		display: block;
+		margin: 0 auto;
+		margin-top: 1em;
+	}
+	.fixedln-img {
+		max-width: min(8vw, 8vh);
+		height: auto;
+	}
+	.enemy-table {
+	width: auto;
+}
+.enemy-table td {
+	vertical-align: middle;
+	padding: 9px 25px;
+	min-width: 60px;
+}
+.enemy-table .left > p {
+	margin-block-start: 7px;
+	margin-block-end: 7px;
+}
+.enemy-table .left {
+	text-align: left !important;
+	padding: 4px 12px !important;
+}
+.enemy-table td:first-child {
+	padding-left: 15px;
+}
+.enemy-table .F {
+	background-color: #f1f1f1 !important;
+}
+:root.dark .enemy-table .F {
+	background-color: #2b2f3d !important;
+}
+.enemy-table .left img {
+	max-width: 2em;
+	height: auto;
+	vertical-align: bottom !important;
+}
+.enemy-table .mag-lv {
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+	#enemy-modal {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.enemy-table td:first-child {
+		padding-left: 1.5vw;
+	}
+	#enemy-modal-ctn {
+		margin-top: 4vh;
+		padding: 1.5vh 2vw;
+		font-size: max(1em, 10px);
+		overflow: auto;
+	}
+	#enemy-modal-a {
+		display: block;
+		text-align: center;
+		margin-top: 0.8em;
+	}
+	.enemy-table td {
+		padding: 1vh 1vw !important;
+	}
+	.stage-tips {
+		color: #00f;
+	}
+	:root.dark .stage-tips {
+		color: #aaaaff;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+	<script src="stage.js" type="module"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html" class="active">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<div style="max-width: 2200px; margin: 0 auto;">
+		<div style="display:flex;width:100%;">
+			<select id="M1">
+				<option data-maps="1011,1083,1012,1084,1013,1085,1026,1086,1029,1087,1030,1088,1031,1089,1032,1090,1036,1091,1038,1092,1009,1093,1010,1094">月份猫</option>
+				<option data-maps="11032,11033,11039,11040,11043,11044,11046,11047,11050,11051,11015,11016,11017,11018,11021,11022,11023,11024,11025,11026,11028,11029,11030,11031">月间强袭</option>
+				<option data-maps="1184,1186,1192,1194,11050,1165,1166,1167,1168,1170,1171,1175">G券</option>
+				<option data-maps="1160,1140,1164,1149,1154,1174,1125">招福转蛋券</option>
+				<option data-maps="1000,1073,1001,1074,1002,1075,1003,1076,1004,1077">战斗道具</option>
+				<option data-maps="1097,1098,1099,1100,1101,1222,1162,1274,1326">进化素材</option>
+				<option data-maps="1014,1169,1096,1195,1015,1198,1066,1172,1016,1193,1259,1342,1039,1185,1189,1247,1043,1187,1157,1203,1111,1114,1112">漩涡</option>
+				<option data-maps="1095,1196,1117,1199,1119,1201,1128,1205,1158,1207,1177,1214,1215,1219,1381,1217,1296,1220,1226,1243,1229,1338,1231,1232,1375,1272,1273,1276,1251,1252,1253,1305,1306,1307,1377,1378,1379,1340,1348">极难/超极难/神难</option>
+				<option data-maps="1017,1102,1130,1350,1018,1103,1131,1351,1019,1104,1132,1352,1020,1105,1133,1353,1021,1106,1134,1354,1022,1107,1135,1355,1023,1108,1136,1356,1024,1109,1137,1357,1025,1110,1138,1358,1161,1208,1339,1376">狂乱/大狂乱/小小猫/洗脑</option>
+				<option data-maps="1049,1051,1046,1048,1054,1057,1055,1050,1053,1047,1052,1058,1056,1045">EX猫开眼</option>
+				<option data-maps="1028,1059,1124,1155,1319,1027,1250,1033,1034,1035,1070,1079,11049,12003,12004,12005">经验值</option>
+				<option data-maps="11020,11027,11034,11035,11037,11038,11061,11065">超生命体强袭</option>
+				<option data-maps="14000,14001,14002">超兽讨伐</option>
+				<option data-maps="12033,12034,12035,12012,12013,12014,12015,12016,12017,12018,12019,12020,12021,12022,12023,12024,12025,12026,12027,12028,12029,12063,12064,12065,12067,12068,12069">本能玉地图</option>
+				<option data-maps="12060,12061,12062,12066">兽石地图</option>
+			</select>
+			<select id="M2"></select>
+			<select id="M3"></select>
+		</div>
+		<form id="form" role="search" style="width: 100%;position: relative;" hidden action>
+			<input type="search" autocomplete="off" name="q" placeholder="搜寻关卡名称" aria-label="搜寻关卡名称" class="w3-input" style="margin-left: 1em;margin-top: .1em;padding: 0.4em 1em;width: 92%;border-radius: 4px;font-size: 1.2em;">
+			<svg title="筛选" id="fs" style="position: absolute;top: 0.5em;right: 2vw;height: 1.5em;width: 1.5em;fill: var(--color);cursor: pointer;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+				<path d="M3.9 54.9C10.5 40.9 24.5 32 40 32H472c15.5 0 29.5 8.9 36.1 22.9s4.6 30.5-5.2 42.5L320 320.9V448c0 12.1-6.8 23.2-17.7 28.6s-23.8 4.3-33.5-3l-64-48c-8.1-6-12.8-15.5-12.8-25.6V320.9L9 97.3C-.7 85.4-2.8 68.8 3.9 54.9z" />
+			</svg>
+		</form>
+		<div style="position: absolute;left: calc(50% - 60px);top: 60%;z-index: 2;text-align: center;width: 120px;height: 120px;">载入中...</div>
+		<div id="loader" style="position: absolute;left: 50%;top: 50%;z-index: 1;width: 120px;height: 120px;margin: -76px 0 0 -76px;border: 16px solid #f3f3f3;border-radius: 50%;border-top: 16px solid #3498db;animation: spin 2s linear infinite;"></div>
+		<div id="main" style="position: relative;" class="An" hidden>
+			<svg title="上一关" id="prev" style="position: absolute;top: 2vh;height: 1.5em;width: 1.5em;fill: var(--color);cursor: pointer;left: 5vw;" viewBox="0 0 512 512">
+				<path d="M459.5 440.6c9.5 7.9 22.8 9.7 34.1 4.4s18.4-16.6 18.4-29V96c0-12.4-7.2-23.7-18.4-29s-24.5-3.6-34.1 4.4L288 214.3V256v41.7L459.5 440.6zM256 352V256 128 96c0-12.4-7.2-23.7-18.4-29s-24.5-3.6-34.1 4.4l-192 160C4.2 237.5 0 246.5 0 256s4.2 18.5 11.5 24.6l192 160c9.5 7.9 22.8 9.7 34.1 4.4s18.4-16.6 18.4-29V352z" />
+			</svg>
+
+			<svg title="下一关" style="position: absolute;top: 2vh;height: 1.5em;width: 1.5em;fill: var(--color);cursor: pointer;right: 5vw;" viewBox="0 0 512 512">
+				<path d="M52.5 440.6c-9.5 7.9-22.8 9.7-34.1 4.4S0 428.4 0 416V96C0 83.6 7.2 72.3 18.4 67s24.5-3.6 34.1 4.4L224 214.3V256v41.7L52.5 440.6zM256 352V256 128 96c0-12.4 7.2-23.7 18.4-29s24.5-3.6 34.1 4.4l192 160c7.3 6.1 11.5 15.1 11.5 24.6s-4.2 18.5-11.5 24.6l-192 160c-9.5 7.9-22.8 9.7-34.1 4.4s-18.4-16.6-18.4-29V352z" />
+			</svg>
+
+			<div class="modal" id="filter" hidden>
+				<div class="M"></div>
+			</div>
+
+			<table class="w3-table w3-centered Co">
+				<tbody>
+					<tr>
+						<th id="st-name"></th>
+					</tr>
+					<tr>
+						<th id="st-name2" class="ss-sub-large"></th>
+					</tr>
+				</tbody>
+			</table>
+			<table class="w3-table w3-centered Co">
+				<tbody>
+					<tr id="st-1">
+						<td>消费统率力</td>
+						<td></td>
+						<td>敌方上限</td>
+						<td></td>
+						<td>难易度</td>
+						<td></td>
+					</tr>
+					<tr id="st-2">
+						<td>敌城体力</td>
+						<td></td>
+						<td>背景长度</td>
+						<td></td>
+						<td>背景</td>
+						<td></td>
+					</tr>
+					<tr id="st-3">
+						<td>经验值</td>
+						<td></td>
+						<td>显示条件</td>
+						<td></td>
+						<td>解放条件</td>
+						<td></td>
+					</tr>
+				</tbody>
+			</table>
+			<table class="w3-table w3-centered Co noPad">
+				<thead>
+					<tr>
+						<td>过关奖励</td>
+						<td style="width: 3em;"></td>
+						<td>机率</td>
+						<td>上限</td>
+					</tr>
+				</thead>
+				<tbody id="rewards"></tbody>
+			</table>
+			<table class="w3-table w3-centered Co noPad">
+				<thead>
+					<tr>
+						<td>深渊关卡次数奖励</td>
+						<td style="width: 3em;"></td>
+						<td>成功挑战次数</td>
+					</tr>
+				</thead>
+				<tbody id="abyssalrewards"></tbody>
+			</table>
+			<table class="w3-table w3-centered Co noPad">
+				<thead>
+					<tr>
+						<td>掉落素材</td>
+						<td style="width: 3em;">
+							<td id="mM">机率</td>
+					</tr>
+				</thead>
+				<tbody id="drops"></tbody>
+			</table>
+			<table class="w3-table w3-centered Co noPad">
+				<thead>
+					<tr>
+						<td>时间奖励</td>
+						<td style="width: 3em;"></td>
+						<td>数量</td>
+						<td>时间</td>
+					</tr>
+				</thead>
+				<tbody id="times"></tbody>
+			</table>
+			<div id="ex-stages" style="text-align: center;">
+			</div>
+			<table class="w3-table w3-centered Co">
+				<thead>
+					<tr>
+						<td>敌人</td>
+						<td>图示</td>
+						<td>倍率</td>
+						<td>数量</td>
+						<td>城堡体力触发</td>
+						<td>初登场</td>
+						<td>再登场</td>
+						<td>猫咪阵亡总数</td>
+					</tr>
+				</thead>
+				<tbody id="lines"></tbody>
+			</table>
+		</div>
+		<div id="search-result" hidden></div>
+		<div class="modal" id="tips-modal" style="display: flex;align-items: center;" hidden>
+			<div class="M dialog-ctn w3-animate-opacity">
+				<h2 class="w3-center dialog-header">关卡提示</h2>
+				<div class="dialog-content"></div>
+				<button class="w3-button w3-indigo w3-round dialog-btn">OK</button>
+			</div>
+		</div>
+		<div class="modal" id="fixedln-modal" hidden>
+			<div class="M dialog-ctn w3-animate-opacity">
+				<h2 class="w3-center dialog-header">固定编成</h2>
+				<div class="dialog-content"></div>
+				<button class="w3-button w3-indigo w3-round dialog-btn">OK</button>
+			</div>
+		</div>
+		<div class="modal" id="enemy-modal" hidden>
+			<div id="enemy-modal-ctn" class="M dialog-ctn w3-animate-opacity">
+				<h2 class="w3-center dialog-header">敌人资讯</h2>
+				<div class="dialog-content">
+					<table class="w3-table w3-centered enemy-table">
+	<thead>
+		<tr>
+			<th colspan="6" id="enemy-id"></th>
+			<th id="enemy-st-mag" class="mag-lv" contenteditable inputmode="numeric">
+			<th id="enemy-mult-atk" class="mag-lv" contenteditable inputmode="numeric"></th>
+			<th id="enemy-mult" class="mag-lv" contenteditable inputmode="numeric"></th>
+		</tr>
+	</thead>
+	<tbody id="enemy-stats">
+		<tr>
+			<td class="F" rowspan="3"><img width="64" height="64" style="max-width: 4em;height: auto;"></td>
+			<td class="F">HP</td>
+			<td></td>
+			<td class="F">攻击力</td>
+			<td></td>
+			<td class="F">速度</td>
+			<td></td>
+			<td class="F">属性</td>
+			<td colspan="2"></td>
+		</tr>
+		<tr>
+			<td class="F">KB</td>
+			<td></td>
+			<td class="F">DPS</td>
+			<td></td>
+			<td class="F">射程</td>
+			<td></td>
+			<td class="F">奖金</td>
+			<td></td>
+		</tr>
+		<tr>
+			<td class="F">出招时间</td>
+			<td></td>
+			<td class="F">收招时间</td>
+			<td></td>
+			<td class="F">攻击间隔</td>
+			<td></td>
+			<td class="F">攻击周期</td>
+			<td></td>
+		</tr>
+		<tr>
+			<td class="F">其他</td>
+			<td colspan="8" class="left"></td>
+		</tr>
+		<tr>
+			<td class="F">描述</td>
+			<td class="left" colspan="8"></td>
+		</tr>
+	</tbody>
+</table>
+
+				</div>
+				<a id="enemy-modal-a" target="_blank">在完整页面开启</a>
+				<button class="w3-button w3-indigo w3-round dialog-btn">OK</button>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

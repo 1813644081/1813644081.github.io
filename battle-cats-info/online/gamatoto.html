@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>加码多多队员一览</title>
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="加码多多队员一览">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<style>
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: #f1f1f1;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #888;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #555;
+	}
+	h1 {
+		font-size: 2em;
+	}
+	h2 {
+		font-size: 1.5em;
+	}
+	h3 {
+		font-size: 1.3em;
+	}
+	:root {
+		--bg: #fff;
+		--color: black;
+		--ac: #4d64ff;
+	}
+	:root.dark {
+		--bg: #141414;
+		--color: #f8f8f2;
+		--ac: #7c8eff;
+	}
+	input {
+		font: inherit;
+		margin: 0;
+		text-align: left;
+	}
+	body {
+		color: var(--color);
+		background-color: var(--bg);
+		padding: 0;
+		margin: 0;
+		font-size: clamp(14px, 0.7vw + 5px, 24px);
+	}
+	.main-content {
+		width: 65%;
+		margin: 0 auto;
+	}
+	@media only screen and (max-width: 1100px) {
+		.main-content {
+		width: 80%;
+		}
+	}
+	@media only screen and (max-width: 768px) {
+		.main-content {
+		width: 96%;
+		}
+	}
+	a,
+	a:visited,
+	a:hover,
+	a:active {
+		color: var(--ac) !important;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	th,
+	td {
+		border: 1px solid #ccc;
+		padding: 0.5em;
+	}
+	table {
+		text-align: center;
+		display: block;
+		overflow: auto;
+		width: max-content;
+		max-width: 100%;
+		white-space: nowrap;
+		border-collapse: collapse;
+		margin: 0 auto;
+		margin-bottom: 1em;
+	}
+	blockquote {
+		border-left-style: solid;
+		border-left-width: 0.2em;
+		border-left-color: rgb(204, 204, 204);
+		margin: 1.5em 0;
+		padding-left: 1.5em;
+		line-height: 2.4em;
+	}
+	thead th {
+    	background-color: #cfcfcf;
+	    border: 1px solid #b2b2b2;
+	}
+	tbody th {
+		font-weight: normal;
+		background-color: #e2e2e2;
+	}
+	:root.dark thead th {
+		background-color: #2f2f2f !important;
+	}
+	:root.dark tbody th {
+		background-color: #2f2f2f !important;
+	}
+	.pink-tbl thead th {
+		background-color: #f1cac8;
+	}
+	.pink-tbl tbody th {
+		background-color: #f5dddc;
+	}
+	.blue-tbl thead th {
+		background-color: #c4ccff;
+	}
+	.blue-tbl tbody th {
+		background-color: #d7ddff;
+	}
+	.green-tbl thead th {
+		background-color: #c4e0c6;
+	}
+	.green-tbl tbody th {
+		background-color: #d2e7d3;
+	}
+	.icon {
+		vertical-align: middle;
+		height: 1.5em;
+		width: auto;
+	}
+	.icon-l {
+		vertical-align: middle;
+		height: 2.5em;
+		width: auto;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="text-align:center;">
+		加码多多队员一览
+		<div style="font-size:0.6em;">Ver 16.0</div>
+	</h1>
+<div class="main-content">
+	<p>图片来源： <a href="https://battlecats.miraheze.org/wiki/Gamatoto_Expedition">The Battle Cats Wiki</a>
+	</p>
+	<table>
+		<thead>
+			<tr>
+				<th>名称</th>
+				<th>图片</th>
+				<th>等级</th>
+				<th>描述</th>
+				<th>效果</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>伊奈利（いなり）</td>
+				<td><img src="/battle-cats-info/online/img/g/jinja.png"></td>
+				<td>特殊</td>
+				<td>来自神的使者临时加入加码多多探险队的狐狸</td>
+				<td>获得奖励限一次数量增加<br>※猫罐头除外</td>
+			</tr>
+			<tr>
+				<td>雪音兔（ラビット・ユキネ）</td>
+				<td><img src="/battle-cats-info/online/img/g/gc3.png"></td>
+				<td>特殊</td>
+				<td>加码多多探险队中临时加入的雪未来的宠物兔子</td>
+				<td>将在合作期间中带来更多量的奖励。<br>※猫罐头除外</td>
+			</tr>
+			<tr>
+				<td>刚达（ガンダー）</td>
+				<td><img src="/battle-cats-info/online/img/g/gc0.png"></td>
+				<td>特殊</td>
+				<td>来自实况野球的加码多多探险队临时队员</td>
+				<td>合作活动期间中，会让获得奖励的数量增加<br>※猫罐头除外</td>
+			</tr>
+			<tr>
+				<td>祖克柏（ギーク）</td>
+				<td><img src="/battle-cats-info/online/img/g/gc1.png"></td>
+				<td>特殊</td>
+				<td>来自消灭都市的加码多多探险队临时队员技术者</td>
+				<td>合作活动期间中，获得奖励数量增加<br>※猫罐头除外</td>
+			</tr>
+			<tr>
+				<td>图图（トト）</td>
+				<td><img src="/battle-cats-info/online/img/g/gc2.png"></td>
+				<td>特殊</td>
+				<td>来自梅露可物语的加码多多探险队临时魔宠队员</td>
+				<td>活动期间中，获得奖励数量增加<br>※猫罐头除外</td>
+			</tr>
+			<tr>
+				<td>猫咪店员（ネコ店員）</td>
+				<td><img src="/battle-cats-info/online/img/g/gc4.png"></td>
+				<td>特殊</td>
+				<td>加码多多探险队中临时加入的猫咪店员</td>
+				<td>将在合作期间中带来更多量的奖励。<br>※猫罐头除外</td>
+			</tr>
+			<tr>
+				<td>巧欧（チャオ）</td>
+				<td><img src="/battle-cats-info/online/img/g/gc5.png"></td>
+				<td>特殊</td>
+				<td>加码多多探险队中临时加入的巧欧</td>
+				<td>将在合作期间中带来更多量的奖励。<br>※猫罐头除外</td>
+			</tr>
+			<tr>
+				<td>阿飞/にゃんた/Ralf /냥숙</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>志喵/しきお/T-Bone /냥철</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>小玉/たま/Pam /숙자</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>肥肥/ぷんぷん/Johann /테츠</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>二号/じろー/Elmo /춘화</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>丸子/でんでん/Joey /봉심</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>坦克/ぱーこ/Clyde /쿠로</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>小花/みけ/Max /삼순</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>虎毛/どら/Sammy /말숙</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>毛毛/こたろー/Bert /춘향</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>黄黄/ごん/Rosie /은실</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>螯虾/ざりがに/Banjo /우바</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>丹丹/ひろき/Angus /캐시</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>小黄瓜/きゅうり/Ian /스타</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>珍珠/たぴおか/Elmo /철수</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>点点/げんげん/Wilbur /참외</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>仙贝/せんべい/Ash /철호</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>阿西/かっしー/Felix /효민</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>甜甜/ぺろ/Chip /파인</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>小爱/あい/Kevin /애플</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>巧克力/ちょこ/Yuta /럼</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>绵绵/えの/Nate /봉식</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>豆豆/ぷるりん/Keith /달봉</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>老妈子/おふくろ/Gary /만득</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>可可/はにゃわ/Jack /봉남</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>伯朗/もんぶらん/Pedro /몽블랑</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>环环/りんく/Hank /사과</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>小红/べに/Morty /오렌지</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>雨果/ゆうご/Boris /감귤</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>亲亲/ころちん/Derp /철식</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>噗丁/ぷっちん/Helga /희순</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>玲玲/りんりん/Imogen /은미</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>真真/まさこ/Tina /찬스</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>中岛/なかじま/Deb /파브</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>橘子/ふじおか/Gordy /철쭉</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>妞妞/うっしー/Olli /지즈</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>小香/えりか/Arnie /아고</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>鱼板/かまぼこ/Yoyo /영철</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>干面/うどん/Peet /덕만</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>春天/かすが/Theo /방석</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>牛奶/みるく/Alex /충재</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>波波/ぽよん/Carrie /보영</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>凯莉/きゃりー/Ted /백금</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>露露/ぱみゅ/Annie /오이</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>小泉/いずみ/Simon /호현</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>纯纯/あつし/Marc /에마</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>宝宝/げれげれ/Jesse /유미</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>球球/さっちー/Bert /게레</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>呆呆/まさる/Sophie /계순</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>凯凯/にんたん/Jen /봉숙</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>绿藻/まりも/Donny /금실</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>文文/くにお/Finn /순자</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>阿强/かず/Lily /수박</td>
+				<td><img src="/battle-cats-info/online/img/g/g0.png"></td>
+				<td>小角色</td>
+				<td>累积经验中的见习队员</td>
+				<td>道具发掘效率上升【小】</td>
+			</tr>
+			<tr>
+				<td>艾玛/エマ/Tig /심유</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>雅戈/アゴ/Petey /원균</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>强森/チャンス/Bill /재섭</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>帕福/パフ/Baxter /은식</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>门贝/モンペ/Jann /중이</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>吉智/ジズー/Ian /현옥</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>拉姆/ラム/Sally /럼</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>乃麻/ウバ/Alvin /복룡</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>凯西/キャシー/Ursula /심토</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>明星/スター/Lee /용배</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>角头/クロ/Henry /성희</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>五郎/ゴロー/Jonny /미지</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>小铁/テツ/Axel /송이</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>沙科奇/サクジ/Sid /민규</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>利顿/リットン/Peggy /윤찬</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>年糕/モチ/Ilsa /성모</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>喵达/ニャンダ/Ellen /준선</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>马利/マリー/Butch /재형</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>腓力克/フェリック/Max /준석</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>椪柑/ヒロポン/Orville /필로</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>世修/セワシ/Howie /세우시</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>土星/サテン/Clara /사텐</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>奇纳利/キナリ/Maria /키나리</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>肋排/カルビ/Kumiko /갈비</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>西伯利亚/シベチョー/Chichi /소세</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>瘦爷/カリガリ/Jay /카리</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>荷西/ポンセ/Bjorn /사키</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>金刚/キング/Iris /폰세</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>彼得/ポロリ/Hiram /킹</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>火腿/ハム/Zip /햄</td>
+				<td><img src="/battle-cats-info/online/img/g/g1.png"></td>
+				<td>中坚</td>
+				<td>探险技术相当上手的优秀队员</td>
+				<td>道具发掘效率上升【中】</td>
+			</tr>
+			<tr>
+				<td>远志/えい太/Baron /최병장</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>松本/松本/Oliver /김서방</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>天妇罗/天ぷら/Lew /이부장</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>蛋花汤/出汁/Manuel /된장국</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>慕容喵/佐藤/Inga /설탕</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>柴猫/ジバねこ/Noah /전지현</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>少爷/若さま/Ziggy /도련님</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>军师/カン助/Frida /현빈</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>喵靖山/ゴン太/Walt /박비서</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>喵平蕊/伸介/Dewey /백사장</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>欧阳喵/ねこ三郎/Nova /송지효</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>喵雨竹/さち子/Mandy /채과장</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>喵镇南/とば次郎/Sue /위스키</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>鱼干/干物/Barry /유재석</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>夜雨/六三四/Kanta /김민희</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>喵慈大师/よね助/Sybil /김태희</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>天喵道长/がり蔵/Loki /이병헌</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>喵掌门/米蔵/Myra /원빈</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>金喵护法/ぬけ作/Rocky /가래떡</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>小喵助/ちょび助/Tess /배용준</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>喵一爪/玉三郎/Kitt /송중기</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>陈高/しげ里/Pierce /이슬</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>大吟酿/大吟醸/Otto /막걸리</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>弁庆/弁慶/Pearl /비어</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>飞燕/あさ子/May /해바라기</td>
+				<td><img src="/battle-cats-info/online/img/g/g2.png"></td>
+				<td>老手</td>
+				<td>经验老道且值得信赖的队员</td>
+				<td>道具发掘效率上升【大】</td>
+			</tr>
+			<tr>
+				<td>克莉丝汀/クリスティーナ/Pedro /크리스티나</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>黑胡椒牛柳/ストロガノフ/Keenan /윌리엄</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>克丽奥佩脱拉/クレオパトラ/Jordan /클레오파트라</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>拿破仑/ナポレオン/Ima /나폴레옹</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>备前长船长光/子鉄/Ivana /에디슨</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>卡美哈梅哈/カメハメハ/Ginger /베토벤</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>玉藻前/タマモノマエ/Herbie /알렉스</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>贾霸/まんぞく/Corey /에드워드</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>拉布拉多/ラブラドール/Brock /엘리자베스</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>安东尼/アントニオ/George /안토니오</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>加加林/ガガリン/Anita /브라이언</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>赤兔喵/ライスシャワー/Denny /크리스</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>阿尔弗雷德/アルフレド/Fredo /알프레드</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>莱茵哈特/ラインハルト/Sonny /토머스</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>红烧牛肉面/合点承知の助/Daisy /올리비아</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>香槟王喵贝里侬/ドンペリニャン/Toots /베티</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>亚森喵苹/峰不二ネコ/Nora /엔젤</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>喵咤三太子/聖徳にゃん子/Louie /라이언</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>风魔喵太郎/風魔ネコ太郎/Toni /제시카</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>鲫左卫门/フナ左衛門/Scotty /레오</td>
+				<td><img src="/battle-cats-info/online/img/g/g3.png"></td>
+				<td>精英</td>
+				<td>通过无数考验，技术高超的队员</td>
+				<td>道具发掘效率上升【特大】</td>
+			</tr>
+			<tr>
+				<td>战神/ちゅーる/Nottingham /진주</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>健次郎/けんしろう/Kenshiro /오팔</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>卑弥呼/ひみこ/Himiko /비취</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>龙王/りゅうおう/Merlin /문스톤</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>御灵魔/ミタマックス/Maximilian /가넷</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>素戋呜尊/スサノオ/Thorvald /사파이어</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>海克力斯/ヘラクレス/Hercules /토파즈</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>金刚钻石/ダイヤモンド/Diamond /다이아몬드</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>矿蓝宝石/サファイア/Sapphire /에메랄드</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>暮光之人/トワイライト/Twilight /카넬리안</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>戈贡佐拉/ゴルゴンゾーラ/Gorgonzola /페리도트</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>诺贝阿尔/ノーベル/Ludvig /루비</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>成之龙/ニャッキーチェン/Augustus /아쿠아마린</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>时尚主猫/ネコダンディズム/Fauntleroy /수정</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>波诺/ポノ/Pono /알렉산드라이트</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>猫政宗/ねこ政宗/Toyotomi /스피넬</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>鱼干伯爵/にぼし伯爵/Voltaire /탄자나이트</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>槌之子/ツチノ子/Tsuchinoko /로즈쿼츠</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>脆迪哥/クラッカー前田/Ramensky /코랄</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+			<tr>
+				<td>猫多夫/ニャンドロフ/Orlov /시트린</td>
+				<td><img src="/battle-cats-info/online/img/g/g4.png"></td>
+				<td>传说</td>
+				<td>历经千辛万苦战斗的传说队员</td>
+				<td>道具发掘效率上升【超特大】</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+</body>
+</html>

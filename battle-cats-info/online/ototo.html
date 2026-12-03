@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>城堡宝开发队</title>
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="城堡宝开发队">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<style>
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: #f1f1f1;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #888;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #555;
+	}
+	h1 {
+		font-size: 2em;
+	}
+	h2 {
+		font-size: 1.5em;
+	}
+	h3 {
+		font-size: 1.3em;
+	}
+	:root {
+		--bg: #fff;
+		--color: black;
+		--ac: #4d64ff;
+	}
+	:root.dark {
+		--bg: #141414;
+		--color: #f8f8f2;
+		--ac: #7c8eff;
+	}
+	input {
+		font: inherit;
+		margin: 0;
+		text-align: left;
+	}
+	body {
+		color: var(--color);
+		background-color: var(--bg);
+		padding: 0;
+		margin: 0;
+		font-size: clamp(14px, 0.7vw + 5px, 24px);
+	}
+	.main-content {
+		width: 65%;
+		margin: 0 auto;
+	}
+	@media only screen and (max-width: 1100px) {
+		.main-content {
+		width: 80%;
+		}
+	}
+	@media only screen and (max-width: 768px) {
+		.main-content {
+		width: 96%;
+		}
+	}
+	a,
+	a:visited,
+	a:hover,
+	a:active {
+		color: var(--ac) !important;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	th,
+	td {
+		border: 1px solid #ccc;
+		padding: 0.5em;
+	}
+	table {
+		text-align: center;
+		display: block;
+		overflow: auto;
+		width: max-content;
+		max-width: 100%;
+		white-space: nowrap;
+		border-collapse: collapse;
+		margin: 0 auto;
+		margin-bottom: 1em;
+	}
+	blockquote {
+		border-left-style: solid;
+		border-left-width: 0.2em;
+		border-left-color: rgb(204, 204, 204);
+		margin: 1.5em 0;
+		padding-left: 1.5em;
+		line-height: 2.4em;
+	}
+	thead th {
+    	background-color: #cfcfcf;
+	    border: 1px solid #b2b2b2;
+	}
+	tbody th {
+		font-weight: normal;
+		background-color: #e2e2e2;
+	}
+	:root.dark thead th {
+		background-color: #2f2f2f !important;
+	}
+	:root.dark tbody th {
+		background-color: #2f2f2f !important;
+	}
+	.pink-tbl thead th {
+		background-color: #f1cac8;
+	}
+	.pink-tbl tbody th {
+		background-color: #f5dddc;
+	}
+	.blue-tbl thead th {
+		background-color: #c4ccff;
+	}
+	.blue-tbl tbody th {
+		background-color: #d7ddff;
+	}
+	.green-tbl thead th {
+		background-color: #c4e0c6;
+	}
+	.green-tbl tbody th {
+		background-color: #d2e7d3;
+	}
+	.icon {
+		vertical-align: middle;
+		height: 1.5em;
+		width: auto;
+	}
+	.icon-l {
+		vertical-align: middle;
+		height: 2.5em;
+		width: auto;
+	}
+	</style>
+	<style>
+		#modal {
+			position: fixed;
+			inset: 0;
+			z-index: 9999;
+			display: none;
+			justify-content: center;
+			align-items: center;
+			padding: 24px;
+			background: rgba(0,0,0,.45);
+		}
+		#modal.show {
+			display: flex;
+		}
+		#modal-container {
+			margin: 0 auto;
+			position: relative;
+			background: var(--bg);
+			width: min(95vw, 1100px);
+			max-height: 90vh;
+			padding-top: 1em;
+			border-radius: 10px;
+			box-shadow: 0 10px 40px rgba(0,0,0,.3);
+			overflow: hidden;
+		}
+		#close-modal-btn {
+			position: absolute;
+			top: 0;
+			right: 0;
+			width: 48px;
+			height: 48px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 24px;
+			cursor: pointer;
+			user-select: none;
+			z-index: 1;
+		}
+
+		#close-modal-btn:hover {
+			background: #ddd;
+		}
+		#modal-content {
+			overflow: auto;
+			max-height: 90vh;
+		}
+		#modal-content th,
+		#modal-content td {
+			padding: .4rem .85rem;
+		}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+	<script src="ototo.js" type="module"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="text-align:center;">
+		城堡宝开发队
+		<div style="font-size:0.6em;">Ver 16.0</div>
+	</h1>
+	<div style="display: none;" id="modal">
+		<div id="modal-container">
+			<span id="close-modal-btn">×</span>
+			<div id="modal-content"></div>
+		</div>
+	</div>
+	<div class="main-content">
+		<h2>城堡素材</h2>
+		<div>　　又称古旧素材，用来开发<span style="color:#18a841">主炮</span>与强化<span style="color:#18a841">猫咪城</span>，通关传奇关卡与真传奇关卡时有机率掉落，也可透过关卡通关奖励、等级排行奖励等途径获得。各章节的素材掉落率不尽相同，详见网站上的<a href="/battle-cats-info/online/materials.html" target="_blank">城堡素材掉落率</a>。另外，<span style="color:#b629d4">红砖与宇宙石的洞窟</span>、<span style="color:#b629d4">备长炭与神秘骨头的岛</span>、<span style="color:#b629d4">羽毛与钢制齿轮的海岬</span>这三关也可以重复刷取城堡素材，不过并非全天开放。城堡素材分为以下几种：</div>
+		<ul>
+			<li>
+				<div>
+					<span style="color:#fd5d25">红砖</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#13d400">羽毛</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#515151">备长炭</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#d2d2d2">钢制齿轮</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#f1b94e">黄金</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#3e87af">宇宙石</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#b95cef">神秘骨头</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#5a6e3f">菊石</span>
+				</div>
+			</li>
+		</ul>
+		<h2>异次元素材</h2>
+		<div>　　简称 Z 素材，用来开发<b><span style="color:#18a841">基座</span></b>与<span style="color:#18a841">装饰</span>。异次元素材可由 5 个同种类的城堡素材搭配 1 名助手费时 1 小时合成（效率较低），或通关传奇故事 0 时有机率掉落。一般来说，最缺的 Z 素材通常是备长炭Z，解决的方法就是多刷素材，或专门刷备长炭掉落率较高的关卡；其中素材掉落平均且可速刷的关卡为<span style="color:#b629d4">质子中子没电子</span>。目前菊石Z仅能透过素材合成取得，没有直接掉落的关卡。异次元素材分为以下几种：</div>
+		<ul>
+			<li>
+				<div>
+					<span style="color:#fd5d25">红砖Z</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#13d400">羽毛Z</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#515151">备长炭Z</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#d2d2d2">钢制齿轮Z</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#f1b94e">黄金Z</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#3e87af">宇宙石Z</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#b95cef">神秘骨头Z</span>
+				</div>
+			</li>
+			<li>
+				<div>
+					<span style="color:#5a6e3f">菊石Z</span>
+				</div>
+			</li>
+		</ul>
+		<h2>主炮、基座、装饰</h2>
+		<div>　　<b>主炮</b>是指猫咪炮、低速炮、铁壁炮等充电完成后可发射的武器，需透过古旧素材与助手开发。游戏一开始仅开放猫咪炮，随着进度推进，会依等级排行、加码多多等级等条件依序解锁后续的特殊炮。只有特殊炮才拥有基座与装饰：开发满等（Lv20）的基座可减轻特定属性敌人 15% 的伤害；装饰则用于减轻敌人的特殊能力或妨害效果，各种装饰的计算方式可能不同，最高效果同样可达 15%。基座与装饰皆需透过异次元素材与助手开发。</div>
+		<h2>猫咪炮</h2>
+		<blockquote>以雷射光造成敌人伤害使其后仰</blockquote>
+		<div>　　游戏一开始的猫咪炮，会在范围内发射波动攻击敌人，造成轻微伤害并使其后退。拥有波动无效的敌人不受此猫炮影响。猫咪炮的攻击力无法透过城堡宝开发队升级，而是透过升级画面的<span style="color:#b629d4">猫咪炮攻击力</span>来提升，最高为 Lv30。虽然在前期（世界篇）猫咪炮能造成可观的伤害，但随着游戏进度推进、猫咪等级提升与敌人倍率强化，其攻击力便显得微不足道。常见的使用时机是对付黑熊——猫咪炮能一次命中所有射程内的敌人，由于黑熊的体力不多，微弱的攻击力通常足以将其击杀；另外在有大量小人的场合（如断罪天使海蝶降临），因小人体力极低，也能用猫咪炮一次清场。猫咪炮也能打断敌人的攻击动画，抓准敌人出手时发射，可为我方争取更多输出机会。在其他场合下，由于猫咪炮提供的后仰距离与伤害都偏小，较缺乏特色，因此较少使用。此外，提升<span style="color:#b629d4">猫咪炮攻击力</span>的同时也会延长充电时间（每提升一级延长 50F），因而产生了「最迟炮」与「最速炮」之分。</div>
+		<br>
+		<div>　　最迟炮是将<span style="color:#b629d4">猫咪炮攻击力</span>提升到 <b>Lv20+10</b>，虽然充电时间最久（可透过「猫咪炮充电速度」联组改善），但能将所有特殊猫炮（以下介绍的低速炮、铁壁炮等）升级至满等。</div>
+		<br>
+		<div>　　最速炮是将<span style="color:#b629d4">猫咪炮攻击力</span>提升到 <b>Lv9+10</b>，充电时间最快，但特殊炮最高只能升级到 <b>Lv10</b>。最速炮的攻击力会比最迟炮低一些，在一些有黑熊的关卡可能无法一击击杀黑熊，不过可透过<span style="color:#b629d4">猫咪炮攻击力联组</span>提升伤害。</div>
+		<br>
+		<div>※不论是最迟炮或是最速炮，蓝色的科技珠珠都会加满，都可以将 10 个科技珠珠换成金券。</div>
+		<div>※特殊猫炮升至 Lv10 后，若要继续升级到 Lv11~Lv30，必须将<span style="color:#b629d4">猫咪炮攻击力</span>升至 Lv30。因此建议只在最迟炮与最速炮之间二选一，停在中间等级不仅会拖慢充电速度，对特殊猫炮的升级也没有任何帮助。</div>
+		<br>
+		<div>※由于最迟炮与最速炮各有拥护者，且最速炮随时能升级为最迟炮，但最迟炮无法回头变成最速炮，因此一般建议新手时期不要将<span style="color:#b629d4">猫咪炮攻击力</span>升满；等天使炮、铁壁炮升至 Lv10，且有能力将特殊炮进一步升至 Lv30 时，再考虑转为最迟炮也不迟。升级成最迟炮的一大优势在于：满等天使炮可对不死敌人造成大量伤害（甚至成为主要输出），满等闪雷炮与低速炮也拥有更长的控制时间；例如<a target="_blank" href="https://youtu.be/vDbsHkySqh4">这部影片</a>便利用满等诅咒炮，让攻击力上升的喵魔能对 BOSS 多输出几下。相对地，最速炮在部分速攻关卡（搭配铁壁炮）更加灵活，冷却较快的斩盾炮在需要频繁打飞敌人的关卡（如起源的觉醒）也比最迟炮更合适。</div>
+		<br>
+		<div>※不论是最迟炮或是最速炮，都可以将猫咪城体力（下面介绍）提升至满等。</div>
+		<br>
+		<div>※注意：若新手时期花 33 元课金购买回归礼包，会直接将<span style="color:#b629d4">猫咪炮攻击力</span>升至 Lv20，从此失去选择最速炮的机会，购买前请慎重考虑（且还会丧失 3 次通关章节时可课金购买白金券的机会）。</div>
+		<br>
+		<h3>猫咪炮攻击力表格</h3>
+		<div>　　下表为集满世界篇与未来篇宝物后的数值：满世界篇宝物攻击力 +1,500、满未来篇宝物攻击力 +1,500，而<span style="color:#b629d4">猫咪炮攻击力</span>每提升一级仅增加 50 伤害（几乎无感）。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th></th>
+					<th>
+						攻击力
+					</th>
+					<th>
+						充电时间
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>
+						Lv19（最速炮）
+					</th>
+					<td>
+						<div>
+							<span style="color:#5724c2">4000</span>
+						</div>
+					</td>
+					<td>
+						<div>950F（31.6秒）</div>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						Lv20+10（最迟炮）
+					</th>
+					<td>
+						<div>
+							<span style="color:#fb5f2c">4550</span>
+						</div>
+					</td>
+					<td>
+						1500F（50秒）
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>猫咪炮攻击力详细</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>猫咪炮攻击力</th>
+					<th>攻击力</th>
+					<th>猫咪炮攻击力</th>
+					<th>攻击力</th>
+					<th>猫咪炮攻击力</th>
+					<th>攻击力</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>3100</td>
+					<th>Lv11</th>
+					<td>3600</td>
+					<th>Lv20+1</th>
+					<td>4100</td>
+				</tr>
+				<tr>
+					<th>Lv2</th>
+					<td>3150</td>
+					<th>Lv12</th>
+					<td>3650</td>
+					<th>Lv20+2</th>
+					<td>4150</td>
+				</tr>
+				<tr>
+					<th>Lv3</th>
+					<td>3200</td>
+					<th>Lv13</th>
+					<td>3700</td>
+					<th>Lv20+3</th>
+					<td>4200</td>
+				</tr>
+				<tr>
+					<th>Lv4</th>
+					<td>3250</td>
+					<th>Lv14</th>
+					<td>3750</td>
+					<th>Lv20+4</th>
+					<td>4250</td>
+				</tr>
+				<tr>
+					<th>Lv5</th>
+					<td>3300</td>
+					<th>Lv15</th>
+					<td>3800</td>
+					<th>Lv20+5</th>
+					<td>4300</td>
+				</tr>
+				<tr>
+					<th>Lv6</th>
+					<td>3350</td>
+					<th>Lv16</th>
+					<td>3850</td>
+					<th>Lv20+6</th>
+					<td>4350</td>
+				</tr>
+				<tr>
+					<th>Lv7</th>
+					<td>3400</td>
+					<th>Lv17</th>
+					<td>3900</td>
+					<th>Lv20+7</th>
+					<td>4400</td>
+				</tr>
+				<tr>
+					<th>Lv8</th>
+					<td>3450</td>
+					<th>Lv18</th>
+					<td>3950</td>
+					<th>Lv20+8</th>
+					<td>4450</td>
+				</tr>
+				<tr>
+					<th>Lv9</th>
+					<td>3500</td>
+					<th>Lv19</th>
+					<td>
+						<span style="color:#5724c2">4000</span>
+					</td>
+					<th>Lv20+9</th>
+					<td>4500</td>
+				</tr>
+				<tr>
+					<th>Lv10</th>
+					<td>3550</td>
+					<th>Lv20</th>
+					<td>4050</td>
+					<th>Lv20+10</th>
+					<td>
+						<span style="color:#fb5f2c">4550</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>　　与<span style="color:#b629d4">猫咪炮攻击力</span>不同，升级<span style="color:#1aa9b2">猫咪炮射程</span>不会有任何副作用。最高可升至 Lv20，初始为 Lv3 波动，每提升一级，波动等级就会增加 1 级。</div>
+		<h2>猫咪城体力</h2>
+		<div>　　升级可提升猫咪城的体力；除此之外，升级画面的「城堡体力」以及世界篇、未来篇的宝物也会影响猫咪城体力。大多数情况下，塔的体力对攻略影响不大，不过到后期通常还是会将其升满。</div>
+		<h3>城堡体力表格</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>城堡体力（开发队）</th>
+					<th>效果</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1~Lv10</th>
+					<td>每提升一级，城体力+3600</td>
+				</tr>
+				<tr>
+					<th>Lv11~Lv30</th>
+					<td>每提升一级，城体力+4000</td>
+				</tr>
+			</tbody>
+		</table>
+		<table>
+			<thead>
+				<tr>
+					<th>说明</th>
+					<th>城体力</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>游戏开始</th>
+					<td>1000</td>
+				</tr>
+				<tr>
+					<th>满科技（Lv20+10）</th>
+					<td>78,000</td>
+				</tr>
+				<tr>
+					<th>满科技、满世界篇宝物</th>
+					<td>99,000</td>
+				</tr>
+				<tr>
+					<th>满科技、满世界篇、未来篇宝物</th>
+					<td>120,000</td>
+				</tr>
+				<tr>
+					<th>满科技、满世界篇、未来篇宝物、开发队Lv10</th>
+					<td>156,000</td>
+				</tr>
+				<tr>
+					<th>满科技、满世界篇、未来篇宝物、开发队Lv20</th>
+					<td>196,000</td>
+				</tr>
+				<tr>
+					<th>满科技、满世界篇、未来篇宝物、满开发队（Lv30）</th>
+					<td>236,000（最大）</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="1" data-part="0">猫咪城体力升级详细</a>
+		<h2>
+			<span style="color:#1aa9b2">低速炮（缓速炮）</span>
+		</h2>
+		<blockquote>以热带气氛使敌人动作变慢</blockquote>
+		<div>　　发射一道无害的绿色光束，使射程内所有敌人动作变慢一段时间。拥有使动作变慢无效（缓速无效）的敌人不受此猫炮影响。升级后可延长动作变慢时间。</div>
+		<br>
+		<div>　　低速炮可以有效地阻挡敌人前进，其效果持续时间仅次于诅咒炮与铁壁炮。作用对象为所有命中的敌人，能有效牵制燕子、古代松鼠、古代河豚等跑速快的敌人，或是在碰塔后发射低速炮，将敌人卡在塔前；例如<a target="_blank" href="https://www.youtube.com/watch?v=-VHjWWXGCwk">这部影片</a>中，便是在大河童登场后使用低速炮，让大河童与小怪卡在塔前，以利飞脚爆塔。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>等级</th>
+					<th>使动作变慢时间</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>30F（1秒）</td>
+				</tr>
+				<tr>
+					<th>Lv10（最速炮）</th>
+					<td>
+						<span style="color:#5724c2">50F（1.67秒）</span>
+					</td>
+				</tr>
+				<tr>
+					<th>Lv20</th>
+					<td>100F（3.33秒）</td>
+				</tr>
+				<tr>
+					<th>Lv30（最迟炮）</th>
+					<td>
+						<span style="color:#fb5f2c">150F（5秒）</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="2" data-part="0">低速炮升级详细</a>
+		<h3>
+			<span style="color:#1aa9b2">低速炮的基座</span>
+		</h3>
+		<blockquote>能够减轻来自飘浮敌人的伤害</blockquote>
+		<a href="#" data-castle="2" data-part="1">低速炮的基座升级详细</a>
+		<h3>
+			<span style="color:#1aa9b2">低速炮的装饰</span>
+		</h3>
+		<blockquote>能够减轻敌人给予的动作变慢妨害效果</blockquote>
+		<a href="#" data-castle="2" data-part="2">低速炮的装饰升级详细</a>
+		<h2>
+			<span style="color:#1885e2">铁壁炮</span>
+		</h2>
+		<blockquote>以科学之力召唤猫盾</blockquote>
+		<div>　　在最前方的敌人面前召唤一座猫盾，吸引敌人攻击以阻挡其前进。猫盾视为一只具有钢铁能力的猫咪（停止、缓速、打飞、降攻、传送、魔王震波无效），不会攻击，并占用我方 1 个出击上限；经过一段时间或承受过多伤害后即会消失。升级后可提升猫盾体力并延长持续时间，使其能承受更多次攻击。</div>
+		<br>
+		<div>　　与低速炮类似，铁壁炮也能阻挡敌人前进，不同之处在于被铁壁炮挡住的敌人会停下来攻击猫盾，因此常用于速攻战术与防线阻挡；面对单体攻击的敌人时，更能替我方角色挡下攻击、避免受伤。此外，若场上有化为尸体的不死生物，铁壁炮会召唤在尸体前方，同时也会触发不死敌人的钻地能力。顾名思义，强化铁壁炮需要大量的钢制齿轮。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>等级</th>
+					<th>体力</th>
+					<th>持续时间</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>5</td>
+					<td>60F（2秒）</td>
+				</tr>
+				<tr>
+					<th>Lv10（最速炮）</th>
+					<td>14</td>
+					<td>
+						<span style="color:#5724c2">90F（3秒）</span>
+					</td>
+				</tr>
+				<tr>
+					<th>Lv20</th>
+					<td>16</td>
+					<td>135F（4.5秒）</td>
+				</tr>
+				<tr>
+					<th>Lv30（最迟炮）</th>
+					<td>18</td>
+					<td>
+						<span style="color:#fb5f2c">180F（6秒）</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="3" data-part="0">铁壁炮升级详细</a>
+		<h3 style="color:#1885e2">铁壁炮的基座</h3>
+		<blockquote>能够减轻来自黑色敌人的伤害</blockquote>
+		<a href="#" data-castle="3" data-part="1">铁壁炮的基座升级详细</a>
+		<h3 style="color:#1885e2">铁壁炮的装饰</h3>
+		<blockquote>能够减轻敌人的波动攻击伤害</blockquote>
+		<a href="#" data-castle="3" data-part="2">铁壁炮的装饰升级详细</a>
+		<h2 style="color:#0d3a99">闪雷炮</h2>
+		<blockquote>以雷电之力使敌人动作停止</blockquote>
+		<div>　　在我方猫咪前方召唤一道闪电，使范围内的敌人动作停止并造成伤害。拥有使动作停止无效（暂停无效）的敌人不会受到闪雷炮的暂停效果影响。升级后可提升攻击力并延长动作停止时间。</div>
+		<br>
+		<div>　　由于闪雷炮的控制效果在所有猫炮中最为强势，其持续时间也是最短的。闪雷炮对几乎所有敌人都有不错的效果，不过要注意避免对河豚等 KB 数高的敌人使用，因为它们受到微量伤害就会被击退（KB），反而立即反击我方角色。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>等级</th>
+					<th>使动作停止时间</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>15F（0.5秒）</td>
+				</tr>
+				<tr>
+					<th>Lv10（最速炮）</th>
+					<td>
+						<span style="color:#5724c2">30F（1秒）</span>
+					</td>
+				</tr>
+				<tr>
+					<th>Lv20</th>
+					<td>60F（2秒）</td>
+				</tr>
+				<tr>
+					<th>Lv30（最迟炮）</th>
+					<td>
+						<span style="color:#fb5f2c">90F（3秒）</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="4" data-part="0">闪雷炮升级详细</a>
+		<h3>
+			<span style="color:#0d3a99">闪雷炮的基座</span>
+		</h3>
+		<blockquote>能够减轻来自天使敌人的伤害</blockquote>
+		<a href="#" data-castle="4" data-part="1">闪雷炮的基座升级详细</a>
+		<h3 style="color:#0d3a99">闪雷炮的装饰</h3>
+		<blockquote>能够减轻敌人给予的动作停止妨害效果</blockquote>
+		<a href="#" data-castle="4" data-part="2">闪雷炮的装饰升级详细</a>
+		<h2 style="color:#1885e2">水喉炮</h2>
+		<blockquote>以水之力对钢铁敌人造成有效伤害</blockquote>
+		<div>　　在我方猫咪前方发射一道水流，对钢铁敌人造成当前体力一定百分比的伤害；击中非钢铁敌人时只会造成 0.1% 的伤害（四舍五入），通常仅为 1 点伤害。升级可提升造成伤害的百分比。</div>
+		<br>
+		<div>　　水喉炮是用途较单一的猫炮，满等时能对满血的钢铁敌人造成大量伤害。与我方单位的钢铁杀手能力类似，其伤害是以敌方<b>目前体力</b>而非最大体力计算，因此通常仍需搭配具备会心一击能力的猫咪来收尾。</div>
+		<br>
+		<div>　　在最速炮状态下，水喉炮的效果并不明显；但升至最迟炮后伤害会有大幅强化，适合用来对付高体力的钢铁敌人（如钢铁海豹），不过后续的伤害也会随着敌人体力下降而递减。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>等级</th>
+					<th>伤害比例</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>11%</td>
+				</tr>
+				<tr>
+					<th>Lv10（最速炮）</th>
+					<td>
+						<span style="color:#5724c2">20%</span>
+					</td>
+				</tr>
+				<tr>
+					<th>Lv20</th>
+					<td>35%</td>
+				</tr>
+				<tr>
+					<th>Lv30（最迟炮）</th>
+					<td>
+						<span style="color:#fb5f2c">45%</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="5" data-part="0">水喉炮升级详细</a>
+		<h3 style="color:#1885e2">水喉炮的基座</h3>
+		<blockquote>能够减轻来自红色敌人的伤害</blockquote>
+		<a href="#" data-castle="5" data-part="1">水喉炮的基座升级详细</a>
+		<h3>
+			<span style="color:#1885e2">水喉炮的装饰</span>
+		</h3>
+		<blockquote>能够减轻敌人的烈波攻击伤害</blockquote>
+		<a href="#" data-castle="5" data-part="2">水喉炮的装饰升级详细</a>
+		<h2 style="color:#e59e25">天使炮</h2>
+		<blockquote>以圣光之力挖出不死生物</blockquote>
+		<div>　　在范围内发射一道金色光束，对所有命中的不死生物造成最大体力一定百分比的伤害，使其动作停止一段时间并后仰（同猫咪炮）；钻地中的不死生物还会被强制挖出并承受更高的伤害。天使炮同时具备终结不死与灵魂攻击能力，能防止被其击杀的不死生物复活，也能攻击尚未复活的尸体。非不死生物则对天使炮免疫。升级后可提升攻击威力并延长动作停止时间。</div>
+		<br>
+		<div>　　天使炮同样属于用途单一的猫炮，但对付不死生物的效果十分显著。由于它是以敌人的最大体力计算伤害，敌人倍率愈高，造成的伤害就愈可观；此外也能用来终结不死敌人（净化），在队伍缺少终结不死单位时格外重要。另一项关键用途则是将钻地中的不死生物强制挖出，迫使其提早结束钻地。</div>
+		<br>
+		<div>　　最迟炮的天使炮优势在于能大幅削减不死生物（尤其是地下状态）的体力，是对付不死生物的强大武器；而最速炮的优势则是能够提高挖起不死生物的频率。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>等级</th>
+					<th>攻击力（地上）</th>
+					<th>攻击力（地下）</th>
+					<th>使动作停止时间</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>0.5%</td>
+					<td>10%</td>
+					<td>30F（1秒）</td>
+				</tr>
+				<tr>
+					<th>Lv10（最速炮）</th>
+					<td>
+						<span style="color:#5724c2">2.5%</span>
+					</td>
+					<td>
+						<span style="color:#5724c2">15%</span>
+					</td>
+					<td>
+						<span style="color:#5724c2">45F（1.5秒）</span>
+					</td>
+				</tr>
+				<tr>
+					<th>Lv20</th>
+					<td>10%</td>
+					<td>30%</td>
+					<td>60F（2秒）</td>
+				</tr>
+				<tr>
+					<th>Lv30（最迟炮）</th>
+					<td>
+						<span style="color:#fb5f2c">15%</span>
+					</td>
+					<td>
+						<span style="color:#fb5f2c">40%</span>
+					</td>
+					<td>
+						<span style="color:#fb5f2c">75F（2.5秒）</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="6" data-part="0">天使炮升级详细</a>
+		<h3>
+			<span style="color:#e59e25">天使炮的基座</span>
+		</h3>
+		<blockquote>能够减轻来自不死生物的伤害</blockquote>
+		<a href="#" data-castle="6" data-part="1">天使炮的基座升级详细</a>
+		<h3 style="color:#e59e25">天使炮的装饰</h3>
+		<blockquote>能够减轻敌人给予的攻击力下降妨害效果</blockquote>
+		<a href="#" data-castle="6" data-part="2">天使炮的装饰升级详细</a>
+		<h2 style="color:#fb5f2c">斩盾炮</h2>
+		<blockquote>以音速炮弹破坏护盾后打飞敌人</blockquote>
+		<div>　　在敌人最前线轰击炮弹，破坏敌人的护盾并将其打飞，因此名为「斩盾炮」。拥有打飞无效的敌人不受其打飞效果影响。升级后会微幅增加攻击力与攻击范围。</div>
+		<br>
+		<div>　　除了常见的破盾用途（如对付宇宙羊、大梦君）之外，斩盾炮也能打飞敌人、中断其攻击动画并将其推退一段距离。与能命中射程内所有敌人的猫咪炮不同，斩盾炮仅能攻击敌人前线的一小块区域，但打飞距离较长，且不需透过波动就能直接命中，可视为局部强化版的猫咪炮；不过也因为范围较小，不适合用来处理黑熊。需注意的是，斩盾炮无法破坏恶魔盾；若地面有不死生物的尸体，斩盾炮虽会锁定尸体，但因伤害低且无终结不死能力，通常不会用来攻击尸体。</div>
+		<br>
+		<div>　　由于升级斩盾炮所提升的攻击力与范围效益不大，加上最速炮的充电时间比最迟炮短，因此使用斩盾炮时，通常最速炮会比最迟炮更具优势。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>等级</th>
+					<th>攻击力</th>
+					<th>半径 （范围=2半径）</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>30%</td>
+					<td>80</td>
+				</tr>
+				<tr>
+					<th>Lv10（最速炮）</th>
+					<td>
+						<span style="color:#5724c2">50%</span>
+					</td>
+					<td>
+						<span style="color:#5724c2">100</span>
+					</td>
+				</tr>
+				<tr>
+					<th>Lv20</th>
+					<td>100%</td>
+					<td>160</td>
+				</tr>
+				<tr>
+					<th>Lv30（最迟炮）</th>
+					<td>
+						<span style="color:#fb5f2c">150%</span>
+					</td>
+					<td>
+						<span style="color:#fb5f2c">200</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="7" data-part="0">斩盾炮升级详细</a>
+		<h3>
+			<span style="color:#fb5f2c">斩盾炮的基座</span>
+		</h3>
+		<blockquote>能够减轻来自异星战士的伤害</blockquote>
+		<a href="#" data-castle="7" data-part="1">斩盾炮的基座升级详细</a>
+		<h3 style="color:#fb5f2c">斩盾炮的装饰</h3>
+		<blockquote>能够减轻敌人的毒击攻击伤害</blockquote>
+		<a href="#" data-castle="7" data-part="2">斩盾炮的装饰升级详细</a>
+		<h2 style="color:#18a841">诅咒炮</h2>
+		<blockquote>以诅咒之力封印敌人特殊能力</blockquote>
+		<div>　　发射一道无害的黄色光束，封印射程内敌人的特殊能力（实际上封印的是敌方的特殊「效果」）。拥有诅咒无效的敌人不受此猫炮影响。升级后可延长诅咒时间。</div>
+		<br>
+		<div>　　诅咒炮可以封印敌人的特殊效果，包含攻击力下降、使动作停止、使动作变慢、诅咒、毒击、传送、打飞与攻击无效，最高可持续 6 秒，是持续时间最长的猫炮（与铁壁炮并列）。通常用于对付具有棘手妨害效果的敌人，如圣者波普、阿龟我王等。</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>等级</th>
+					<th>诅咒时间</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Lv1</th>
+					<td>33F（1.1秒）</td>
+				</tr>
+				<tr>
+					<th>Lv10（最速炮）</th>
+					<td>
+						<span style="color:#5724c2">60F（2秒）</span>
+					</td>
+				</tr>
+				<tr>
+					<th>Lv20</th>
+					<td>120F（4秒）</td>
+				</tr>
+				<tr>
+					<th>Lv30（最迟炮）</th>
+					<td>
+						<span style="color:#fb5f2c">180F（6秒）</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="#" data-castle="8" data-part="0">诅咒炮升级详细</a>
+		<h3 style="color:#18a841">诅咒炮的基座</h3>
+		<blockquote>能够减轻来自古代种的伤害</blockquote>
+		<a href="#" data-castle="8" data-part="1">诅咒炮的基座升级详细</a>
+		<h3 style="color:#18a841">诅咒炮的装饰</h3>
+		<blockquote>能够减轻敌人给予的古代诅咒妨害效果</blockquote>
+		<a href="#" data-castle="8" data-part="2">诅咒炮的装饰升级详细</a>
+		<h2>其他</h2>
+		<div>最速炮与最迟炮比较</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th colspan="2"></th>
+					<th>最速炮</th>
+					<th>最迟炮</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th colspan="2">猫咪炮攻击力等级</th>
+					<td>Lv9+10</td>
+					<td>Lv20+10</td>
+				</tr>
+				<tr>
+					<th colspan="2">猫咪炮攻击力</th>
+					<td>4000</td>
+					<td>4550</td>
+				</tr>
+				<tr>
+					<th colspan="2">充电时间</th>
+					<td>950F（31.6秒）</td>
+					<td>1500F（50秒）</td>
+				</tr>
+				<tr>
+					<th colspan="2">特殊炮上限</th>
+					<td>Lv10</td>
+					<td>Lv30</td>
+				</tr>
+				<tr>
+					<th>低速炮</th>
+					<th>使动作变慢时间</th>
+					<td>50F（1.67秒）</td>
+					<td>150F（5秒）</td>
+				</tr>
+				<tr>
+					<th rowspan="2">铁壁炮</th>
+					<th>持续时间</th>
+					<td>90F（3秒）</td>
+					<td>180F（6秒）</td>
+				</tr>
+				<tr>
+					<th>体力</th>
+					<td>14</td>
+					<td>18</td>
+				</tr>
+				<tr>
+					<th>闪雷炮</th>
+					<th>使动作停止时间</th>
+					<td>30F（1秒）</td>
+					<td>90F（3秒）</td>
+				</tr>
+				<tr>
+					<th>水喉炮</th>
+					<th>伤害</th>
+					<td>20%</td>
+					<td>45%</td>
+				</tr>
+				<tr>
+					<th rowspan="3">天使炮</th>
+					<th>伤害（地上）</th>
+					<td>2.5%</td>
+					<td>15%</td>
+				</tr>
+				<tr>
+					<th>伤害（地下）</th>
+					<td>15%</td>
+					<td>40%</td>
+				</tr>
+				<tr>
+					<th>使动作停止时间</th>
+					<td>45F（1.5秒）</td>
+					<td>75F（2.5秒）</td>
+				</tr>
+				<tr>
+					<th rowspan="2">斩盾炮</th>
+					<th>攻击力</th>
+					<td>50%</td>
+					<td>150%</td>
+				</tr>
+				<tr>
+					<th>范围</th>
+					<td>200</td>
+					<td>400</td>
+				</tr>
+				<tr>
+					<th>诅咒炮</th>
+					<th>诅咒时间</th>
+					<td>60F（2秒）</td>
+					<td>180F（6秒）</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>打飞效果</div>
+		<br>
+		<table>
+			<thead>
+				<tr>
+					<th>项目</th>
+					<th>打飞</th>
+					<th>击退</th>
+					<th>狙击</th>
+					<th>猫咪炮</th>
+					<th>震波</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>说明</th>
+					<td>角色、敌人的打飞「效果」、斩盾炮</td>
+					<td>角色、敌人受到一定伤害后被击退</td>
+					<td>狙击道具</td>
+					<td>预设会发射波动的猫咪炮</td>
+					<td>BOSS（魔王）登场</td>
+				</tr>
+				<tr>
+					<th>后退距离</th>
+					<td>214.5</td>
+					<td>345</td>
+					<td>55</td>
+					<td>55</td>
+					<td>705</td>
+				</tr>
+				<tr>
+					<th>判定消灭F</th>
+					<td>12F（0.4秒）</td>
+					<td>24F（0.8秒）</td>
+					<td>12F（0.4秒）</td>
+					<td>12F（0.4秒）</td>
+					<td>48F（1.6秒）</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>升级顺序</h2>
+		<ul>
+			<li>
+				<div>主炮：<span style="color:#e59e25">天使炮</span>与<span style="color:#0d3a99">铁壁炮</span>最为常用，即使是最速炮也有不错的效果，建议优先升级；<span style="color:#5724c2">水喉炮</span>与<span style="color:#18a841">诅咒炮</span>应用场合较少，<span style="color:#1885e2">斩盾炮</span>的升级效益则不高，这三种都可以留到最后再升。</div>
+			</li>
+			<li>
+				<div>基座：若尚未通关真传奇关卡 1~4 星，建议优先升级<span style="color:#18a841">诅咒炮的基座</span>，以减轻来自古代种的伤害；其他属性的优先度较低。</div>
+			</li>
+			<li>
+				<div>装饰：如果缺乏应对烈波与毒击的手段，可优先升级<span style="color:#fb5f2c">烈波、毒击装饰</span>；其次是<span style="color:#1aa9b2">波动与暂停装饰</span>，其中暂停装饰能有效减轻灯笼鱼等敌人的妨害；其余装饰的优先度较低。</div>
+			</li>
+			<li>
+				<div>不论如何，新手请不要将<span style="color:#b629d4">猫咪炮攻击力</span>升满，以保留未来选择最速炮的弹性。</div>
+			</li>
+		</ul>
+		<h2>阅读更多</h2>
+		<ul>
+			<li>
+				<a target="_blank" href="https://forum.gamer.com.tw/C.php?bsn=23772&amp;snA=20783">【心得】【补充向】主城+各特殊炮升级优先度一览</a>
+			</li>
+			<li>
+				<div>
+					<a target="_blank" href="https://forum.gamer.com.tw/C.php?bsn=23772&amp;snA=20791">【心得】【新手向】请新手前期一律用最速炮</a>
+				</div>
+			</li>
+			<li>
+				<a target="_blank" href="https://forum.gamer.com.tw/C.php?bsn=23772&amp;snA=18901">【心得】主炮开发素材需求(1~30级)</a>
+			</li>
+			<li>
+				<a target="_blank" href="https://forum.gamer.com.tw/C.php?bsn=23772&amp;snA=14532">【心得】特殊炮等级上限效果整理 (含猫炮攻击力讨论 9+10? 20+10?)</a>
+			</li>
+			<li>
+				<a target="_blank" href="https://forum.gamer.com.tw/C.php?bsn=23772&amp;snA=10115">【心得】各种猫炮介绍 + 升级详细 + 素材掉落心得</a>
+			</li>
+			<li>
+				<a target="_blank" href="https://battlecats.miraheze.org/wiki/Cat_Cannon">Cat Cannon - The Battle Cats Wiki</a>
+			</li>
+			<li>
+				<a target="_blank" href="https://battlecats.miraheze.org/wiki/Ototo_Development_Team">Ototo Development Team - The Battle Cats Wiki</a>
+			</li>
+			<li>
+				<a target="_blank" href="https://seesaawiki.jp/battlecatswiki/d/%a5%aa%a5%c8%a1%bc%a5%c8%b3%ab%c8%af%c2%e2">オトート開発隊 - にゃんこ大戦争 攻略wiki避難所</a>
+			</li>
+			<li>
+				<a target="_blank" href="https://thanksfeanor.pythonanywhere.com/guides/documents/cannons.html">Cannons Guide</a>
+			</li>
+		</ul>
+	</div>
+</body>
+</html>

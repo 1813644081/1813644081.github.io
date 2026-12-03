@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>关卡奖励一览</title>
+	<meta property="og:site_name" content="battlecatsinfo.github.io">
+	<meta property="og:title" content="关卡奖励一览">
+	<link rel="apple-touch-icon" sizes="180x180" href="/battle-cats-info/online/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/battle-cats-info/online/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/battle-cats-info/online/favicon-16x16.png">
+	<link rel="manifest" href="/battle-cats-info/online/manifest.json">
+	<style>
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: #f1f1f1;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #888;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #555;
+	}
+	h1 {
+		font-size: 2em;
+	}
+	h2 {
+		font-size: 1.5em;
+	}
+	h3 {
+		font-size: 1.3em;
+	}
+	:root {
+		--bg: #fff;
+		--color: black;
+		--ac: #4d64ff;
+	}
+	:root.dark {
+		--bg: #141414;
+		--color: #f8f8f2;
+		--ac: #7c8eff;
+	}
+	input {
+		font: inherit;
+		margin: 0;
+		text-align: left;
+	}
+	body {
+		color: var(--color);
+		background-color: var(--bg);
+		padding: 0;
+		margin: 0;
+		font-size: clamp(14px, 0.7vw + 5px, 24px);
+	}
+	.main-content {
+		width: 65%;
+		margin: 0 auto;
+	}
+	@media only screen and (max-width: 1100px) {
+		.main-content {
+		width: 80%;
+		}
+	}
+	@media only screen and (max-width: 768px) {
+		.main-content {
+		width: 96%;
+		}
+	}
+	a,
+	a:visited,
+	a:hover,
+	a:active {
+		color: var(--ac) !important;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	th,
+	td {
+		border: 1px solid #ccc;
+		padding: 0.5em;
+	}
+	table {
+		text-align: center;
+		display: block;
+		overflow: auto;
+		width: max-content;
+		max-width: 100%;
+		white-space: nowrap;
+		border-collapse: collapse;
+		margin: 0 auto;
+		margin-bottom: 1em;
+	}
+	blockquote {
+		border-left-style: solid;
+		border-left-width: 0.2em;
+		border-left-color: rgb(204, 204, 204);
+		margin: 1.5em 0;
+		padding-left: 1.5em;
+		line-height: 2.4em;
+	}
+	thead th {
+    	background-color: #cfcfcf;
+	    border: 1px solid #b2b2b2;
+	}
+	tbody th {
+		font-weight: normal;
+		background-color: #e2e2e2;
+	}
+	:root.dark thead th {
+		background-color: #2f2f2f !important;
+	}
+	:root.dark tbody th {
+		background-color: #2f2f2f !important;
+	}
+	.pink-tbl thead th {
+		background-color: #f1cac8;
+	}
+	.pink-tbl tbody th {
+		background-color: #f5dddc;
+	}
+	.blue-tbl thead th {
+		background-color: #c4ccff;
+	}
+	.blue-tbl tbody th {
+		background-color: #d7ddff;
+	}
+	.green-tbl thead th {
+		background-color: #c4e0c6;
+	}
+	.green-tbl tbody th {
+		background-color: #d2e7d3;
+	}
+	.icon {
+		vertical-align: middle;
+		height: 1.5em;
+		width: auto;
+	}
+	.icon-l {
+		vertical-align: middle;
+		height: 2.5em;
+		width: auto;
+	}
+	</style>
+	<script src="/battle-cats-info/online/common.js"></script>
+</head>
+<body>
+	<!--nav-bar-->
+	<style>
+	html {
+		scrollbar-gutter: stable;
+	}
+	body {
+		font-family: 'Noto Sans TC', sans-serif;
+	}
+	.topnav, .topnav * {
+		box-sizing: border-box;
+	}
+	.topnav {
+		background-color: #333 !important;
+		margin-block: 0;
+		display: block;
+		width: 100%;
+		text-align: center;
+		line-height: 1.5;
+		font-size: clamp(10px, 1.1vw + 5px, 24px) !important;
+		position: relative;
+		z-index: 1001;
+	}
+	.topnav > a {
+		display: inline-block;
+		color: #f2f2f2 !important;
+		padding: 1.1vh 2vw;
+		text-decoration: none;
+		cursor: pointer;
+		vertical-align: middle;
+	}
+	.topnav > a.active {
+		background-color: #4caf50 !important;
+	}
+	.topnav > a:visited {
+		text-decoration: none;
+	}
+	.topnav > a:hover {
+		background-color: #009688 !important;
+	}
+	.topnav svg {
+		background-color: inherit !important;
+		height: 1.3em;
+	}
+	#site-search {
+		display: none;
+		position: relative;
+		float: right;
+		background-color: transparent;
+	}
+	#site-search form {
+		position: relative;
+		display: inline-block;
+	}
+	#site-search input {
+		border: 1px solid rgba(0, 0, 0, 0.25) !important;
+		border-radius: 25px;
+		padding: 0.1em 32px;
+		width: 175px;
+		font-size: 17px;
+		font-style: italic;
+		color: black !important;
+		background-color: white !important;
+	}
+	#search-btn, #search-clear {
+		all: unset;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		cursor: pointer;
+		background-color: transparent !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#search-btn {
+		left: 10px;
+	}
+	#search-clear {
+		right: 10px;
+	}
+	#search-clear[hidden] {
+		display: none;
+	}
+	#search-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: white;
+		display: block;
+	}
+	#search-clear svg {
+		width: 16px;
+		height: 16px;
+		fill: #666;
+		display: block;
+	}
+	#search-clear:hover svg {
+		fill: black;
+	}
+	@media (min-width: 800px) {
+		#site-search {
+			display: inline;
+		}
+		#site-search input {
+			display: inline-block;
+			width: clamp(175px, 20vw, 360px);
+		}
+		#search-btn svg {
+			height: 18px;
+			width: 18px;
+			fill: black;
+		}
+	}
+	#site-search-backdrop {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+	}
+	#site-search-dialog {
+		position: fixed;
+		top: 3.6em;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(92vw, 960px);
+		max-height: 75vh;
+		overflow-y: auto;
+		background-color: var(--bg, #fff);
+		color: var(--color, #000);
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+		padding: 16px;
+		z-index: 1001;
+		text-align: left;
+		font-size: 16px;
+	}
+	:root.dark #site-search-dialog {
+		border-color: #555;
+	}
+	.ss-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #ccc;
+		font-size: 0.9em;
+		opacity: 0.85;
+	}
+	:root.dark .ss-header {
+		border-bottom-color: #555;
+	}
+	.ss-close {
+		all: unset;
+		cursor: pointer;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-size: 1.2em;
+		line-height: 1;
+	}
+	.ss-close:hover {
+		background-color: rgba(128, 128, 128, 0.25);
+	}
+	.ss-sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.ss-section h4 {
+		margin: 0 0 8px 0;
+		padding-bottom: 4px;
+		border-bottom: 2px solid #4caf50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 1.05em;
+	}
+	.ss-section h4 a {
+		font-size: 0.8em;
+		font-weight: normal;
+		text-decoration: none;
+	}
+	.ss-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss-list li a {
+		display: block;
+		padding: 6px 8px;
+		border-radius: 4px;
+		text-decoration: none;
+		color: inherit !important;
+	}
+	.ss-list li a:hover {
+		background-color: rgba(128, 128, 128, 0.18);
+	}
+	.ss-sub {
+		display: block;
+		font-size: 0.82em;
+		opacity: 0.7;
+	}
+	.ss-sub-large {
+		display: block;
+		font-size: 0.9em;
+		opacity: 0.7;
+	}
+	.ss-empty {
+		padding: 8px;
+		opacity: 0.65;
+		font-size: 0.9em;
+	}
+	</style>
+	<div class="topnav">
+		<a href="/battle-cats-info/online/index.html">主页</a>
+		<a href="/battle-cats-info/online/search.html">猫咪</a>
+		<a href="/battle-cats-info/online/esearch.html">敌人</a>
+		<a href="/battle-cats-info/online/gachas.html">转蛋</a>
+		<a href="/battle-cats-info/online/stage.html">关卡</a>
+		<a href="/battle-cats-info/online/schedule.html">日程</a>
+		<a href="/battle-cats-info/online/enemy_stage_search.html">月间任务</a>
+		<a title="设定" href="/battle-cats-info/online/settings.html" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" fill="white" />
+			</svg>
+		</a>
+		<a id="theme-toggle" title="布景主题" style="float:right;">
+			<svg viewBox="0 0 24 24">
+				<path fill="white" d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20 L12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 Z" />
+			</svg>
+		</a>
+		<a id="site-search">
+			<form>
+				<button type="submit" id="search-btn" aria-label="搜寻">
+					<svg viewBox="0 0 50 50" width="50px" height="50px">
+						<path d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z" />
+					</svg>
+				</button>
+				<input autocomplete="off" type="text" placeholder="Search..." aria-label="search" aria-keyshortcuts="/ Control+P Meta+P" title="快速搜寻 (/、Ctrl+P / ⌘P)">
+				<button type="button" id="search-clear" aria-label="清除" hidden>
+					<svg viewBox="0 0 24 24">
+						<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+					</svg>
+				</button>
+			</form>
+		</a>
+	</div>
+	<div id="site-search-backdrop" hidden></div>
+	<div id="site-search-dialog" role="dialog" aria-label="即时搜寻结果" hidden>
+		<div class="ss-header">
+			<span id="ss-status">输入关键字即时搜寻猫咪、敌人、关卡</span>
+			<button type="button" id="ss-close" class="ss-close" aria-label="关闭搜寻 (Esc)">✕</button>
+		</div>
+		<div id="ss-body" class="ss-sections"></div>
+	</div>
+	<script src="/battle-cats-info/online/navbar.js"></script>
+	<!--/nav-bar-->
+	<h1 style="text-align:center;">
+		关卡奖励一览
+		<div style="font-size:0.6em;">Ver 16.0</div>
+	</h1>
+<div class="main-content">
+	<h3>超生命体强袭</h3>
+	<p>Lv. 1 ~ Lv. MAX 奖励</p>
+	<table class="blue-tbl">
+		<thead>
+			<tr>
+				<th>Lv. 1</th>
+				<th>Lv. 2</th>
+				<th>Lv. 3</th>
+				<th>Lv. 4</th>
+				<th>Lv. 5</th>
+				<th>Lv. 6</th>
+				<th>Lv. 7</th>
+				<th>Lv. 8</th>
+				<th>Lv. 9</th>
+				<th>Lv. 10</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>喵力达A ×3</td>
+				<td>城堡素材</td>
+				<td>XP 50万</td>
+				<td>城堡素材</td>
+				<td>猫咪转蛋券 ×1</td>
+				<td>喵力达B ×3</td>
+				<td>城堡素材</td>
+				<td>XP 100万</td>
+				<td>城堡素材</td>
+				<td>猫咪转蛋券 ×2</td>
+			</tr>
+		</tbody>
+		<thead>
+			<tr>
+				<th>Lv. 11</th>
+				<th>Lv. 12</th>
+				<th>Lv. 13</th>
+				<th>Lv. 14</th>
+				<th>Lv. 15</th>
+				<th>Lv. 16</th>
+				<th>Lv. 17</th>
+				<th>Lv. 18</th>
+				<th>Lv. 19</th>
+				<th>Lv. MAX</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>喵力达C ×3</td>
+				<td>城堡素材</td>
+				<td>XP 150万</td>
+				<td>城堡素材</td>
+				<td style="color:#ff8f00;">稀有券 ×1</td>
+				<td>城堡素材</td>
+				<td>城堡素材</td>
+				<td>彩虹猫薄荷种子 ×1</td>
+				<td style="color:#ff8f00;">稀有券 ×1</td>
+				<td style="color:#e53935;">猫眼石【暗】 ×1</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>EX 关卡进入机率</p>
+	<table class="blue-tbl">
+		<thead>
+			<tr>
+				<th></th>
+				<th>起源的树海</th>
+				<th>顶点的树海</th>
+				<th>秘境的树海</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>Lv. 1</th>
+				<td>1%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 2</th>
+				<td>3%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 3</th>
+				<td>7%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 4</th>
+				<td>11%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 5</th>
+				<td>15%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 6</th>
+				<td>18%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 7</th>
+				<td>21%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 8</th>
+				<td>24%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 9</th>
+				<td>27%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 10</th>
+				<td>30%</td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 11</th>
+				<td>33.66%</td>
+				<td>1%</td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 12</th>
+				<td>36.26%</td>
+				<td>2%</td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 13</th>
+				<td>38.77%</td>
+				<td>3%</td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 14</th>
+				<td>45.6%</td>
+				<td>5%</td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 15</th>
+				<td>50.4%</td>
+				<td>10%</td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>Lv. 16</th>
+				<td>78.21%</td>
+				<td>20.79%</td>
+				<td>1%</td>
+			</tr>
+			<tr>
+				<th>Lv. 17</th>
+				<td>74.42%</td>
+				<td>20.58%</td>
+				<td>2%</td>
+			</tr>
+			<tr>
+				<th>Lv. 18</th>
+				<td>71.78%</td>
+				<td>25.22%</td>
+				<td>3%</td>
+			</tr>
+			<tr>
+				<th>Lv. 19</th>
+				<td>69.35%</td>
+				<td>25.65%</td>
+				<td>5%</td>
+			</tr>
+			<tr>
+				<th>Lv. MAX</th>
+				<td>59.4%</td>
+				<td>30.6%</td>
+				<td>10%</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>EX 关卡掉落机率</p>
+	<table class="blue-tbl">
+		<thead>
+			<tr>
+				<th></th>
+				<th colspan="3">D 级</th>
+				<th colspan="3">C 级</th>
+				<th colspan="3">B 级</th>
+				<th colspan="3">A 级</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th></th>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+			</tr>
+			<tr>
+				<th>起源的树海</th>
+				<td>20%</td>
+				<td>60%</td>
+				<td>80%</td>
+				<td>5%</td>
+				<td>15%</td>
+				<td>20%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>顶点的树海</th>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>20%</td>
+				<td>60%</td>
+				<td>80%</td>
+				<td>5%</td>
+				<td>15%</td>
+				<td>20%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>秘境的树海</th>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>20%</td>
+				<td>60%</td>
+				<td>80%</td>
+				<td>5%</td>
+				<td>15%</td>
+				<td>20%</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>※普通玉：提升伤害（增伤玉）、减轻伤害（减伤玉）<br>
+	※特殊玉：善于攻击（善攻玉）、超大伤害（超伤玉）、很耐打（耐打玉）</p>
+	<h3>本能玉地图、秘宝沉眠之孤岛</h3>
+	<table class="blue-tbl">
+		<thead>
+			<tr>
+				<th rowspan="2"></th>
+				<th colspan="3">D 级</th>
+				<th colspan="3">C 级</th>
+				<th colspan="3">B 级</th>
+				<th colspan="3">A 级</th>
+			</tr>
+			<tr>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+				<th>普通玉</th>
+				<th>特殊玉</th>
+				<th>总和</th>
+			</tr>
+		</thead>
+			<tr>
+				<th colspan="13">红色（红）、飘浮（浮）、黑色（黑）、神圣（天）、苍蓝（异）、腐朽（死）</th>
+			</tr>
+			<tr>
+				<th>起源的树海</th>
+				<td>82%</td>
+				<td>3%</td>
+				<td>85%</td>
+				<td>15%</td>
+				<td>0%</td>
+				<td>15%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>顶点的树海</th>
+				<td>75.5%</td>
+				<td>4.5%</td>
+				<td>80%</td>
+				<td>17%</td>
+				<td>0%</td>
+				<td>17%</td>
+				<td>3%</td>
+				<td>0%</td>
+				<td>3%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>秘境的树海</th>
+				<td>65%</td>
+				<td>6%</td>
+				<td>71%</td>
+				<td>22%</td>
+				<td>0%</td>
+				<td>22%</td>
+				<td>7%</td>
+				<td>0%</td>
+				<td>7%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th colspan="13">恶意（恶）、古代（古）</th>
+			</tr>
+			<tr>
+				<th>起源的树海</th>
+				<td>20%</td>
+				<td>60%</td>
+				<td>80%</td>
+				<td>5%</td>
+				<td>15%</td>
+				<td>20%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>顶点的树海</th>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>20%</td>
+				<td>60%</td>
+				<td>80%</td>
+				<td>5%</td>
+				<td>15%</td>
+				<td>20%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>秘境的树海</th>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>20%</td>
+				<td>60%</td>
+				<td>80%</td>
+				<td>5%</td>
+				<td>15%</td>
+				<td>20%</td>
+			</tr>
+			<tr>
+				<th colspan="13">强硬（钢）</th>
+			</tr>
+			<tr>
+				<th>起源的树海</th>
+				<td>85%</td>
+				<td>0%</td>
+				<td>85%</td>
+				<td>15%</td>
+				<td>0%</td>
+				<td>15%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>顶点的树海</th>
+				<td>80%</td>
+				<td>0%</td>
+				<td>80%</td>
+				<td>17%</td>
+				<td>0%</td>
+				<td>17%</td>
+				<td>3%</td>
+				<td>0%</td>
+				<td>3%</td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			<tr>
+				<th>秘境的树海</th>
+				<td>73%</td>
+				<td>0%</td>
+				<td>73%</td>
+				<td>20%</td>
+				<td>0%</td>
+				<td>20%</td>
+				<td>6%</td>
+				<td>0%</td>
+				<td>6%</td>
+				<td>1%</td>
+				<td>0%</td>
+				<td>1%</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>月间强袭</h3>
+	<table class="green-tbl">
+		<thead>
+			<tr>
+				<th colspan="10">月间强袭（每月1~15日）</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>Lv. 1</th>
+				<th>Lv. 2</th>
+				<th>Lv. 3</th>
+				<th>Lv. 4</th>
+				<th>Lv. 5</th>
+				<th>Lv. 6</th>
+				<th>Lv. 7</th>
+				<th>Lv. 8</th>
+				<th>Lv. 9</th>
+				<th>Lv. 10</th>
+			</tr>
+			<tr>
+				<td>加速 ×1</td>
+				<td>喵力达A ×1</td>
+				<td>猫型电脑 ×1</td>
+				<td>土豪猫 ×1</td>
+				<td style="color:#00838f;">白金券碎片 ×1</td>
+				<td>喵力达B ×1</td>
+				<td>狙击手 ×1</td>
+				<td>喵力达C ×1</td>
+				<td>洞悉先机 ×1</td>
+				<td style="color:#ff8f00;">稀有券 ×1</td>
+			</tr>
+		</tbody>
+		<thead>
+			<tr>
+				<th colspan="10">续・月间强袭（每月16日~月底）</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>Lv. 11</th>
+				<th>Lv. 12</th>
+				<th>Lv. 13</th>
+				<th>Lv. 14</th>
+				<th>Lv. 15</th>
+				<th>Lv. 16</th>
+				<th>Lv. 17</th>
+				<th>Lv. 18</th>
+				<th>Lv. 19</th>
+				<th>Lv. MAX</th>
+			</tr>
+			<tr>
+				<td>加速 ×2</td>
+				<td>喵力达A ×2</td>
+				<td>猫型电脑 ×2</td>
+				<td>土豪猫 ×2</td>
+				<td style="color:#00838f;">白金券碎片 ×1</td>
+				<td>喵力达B ×2</td>
+				<td>狙击手 ×2</td>
+				<td>喵力达C ×2</td>
+				<td>恶猫薄荷种子 ×1</td>
+				<td style="color:#ff8f00;">稀有券 ×1</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>月间活动全明星 众星云集大感谢祭！</h3>
+	<table class="green-tbl">
+		<thead>
+			<tr>
+				<th>Lv. 1</th>
+				<th>Lv. 2</th>
+				<th>Lv. 3</th>
+				<th>Lv. 4</th>
+				<th>Lv. 5</th>
+				<th>Lv. 6</th>
+				<th>Lv. 7</th>
+				<th>Lv. 8</th>
+				<th>Lv. 9</th>
+				<th>Lv. MAX</th>
+				<th>总和</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>XP 50万</td>
+				<td>XP 75万</td>
+				<td>XP 100万</td>
+				<td>XP 150万</td>
+				<td>XP 200万</td>
+				<td>XP 250万</td>
+				<td>XP 300万</td>
+				<td>XP 375万</td>
+				<td>XP 500万</td>
+				<td>XP 1000万</td>
+				<td>XP 3000万</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3>每月G券</h3>
+	<table class="green-tbl">
+		<thead>
+			<tr>
+				<th>关卡</th>
+				<th>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></th>
+				<th>期望值</th>
+				<th>每 300 统率力</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>第一关</th>
+				<td>150</td>
+				<td>0.3</td>
+				<td>0.6</td>
+			</tr>
+			<tr>
+				<th>第二关</th>
+				<td>180</td>
+				<td>0.45</td>
+				<td>0.75</td>
+			</tr>
+			<tr>
+				<th>第三关</th>
+				<td>210</td>
+				<td>0.67</td>
+				<td>0.96</td>
+			</tr>
+			<tr>
+				<th>第四关</th>
+				<td>250</td>
+				<td>0.875</td>
+				<td>1.05</td>
+			</tr>
+			<tr>
+				<th>第五关</th>
+				<td>300</td>
+				<td>1.3</td>
+				<td>1.3</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>招福转蛋券</h3>
+	<table class="green-tbl">
+		<thead>
+			<tr>
+				<th>关卡</th>
+				<th>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></th>
+				<th>期望值</th>
+			</tr>
+		</thead>
+			<tr>
+				<th>第一关</th>
+				<td>30</td>
+				<td>0.3</td>
+			</tr>
+			<tr>
+				<th>第二关</th>
+				<td>50</td>
+				<td>0.6</td>
+			</tr>
+			<tr>
+				<th>第三关</th>
+				<td>100</td>
+				<td>1.3</td>
+			</tr>
+			<tr>
+				<th>第四关</th>
+				<td>100</td>
+				<td>1.4</td>
+			</tr>
+			<tr>
+				<th>第五关</th>
+				<td>100</td>
+				<td>1.8</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>道具关卡</h3>
+	<table class="pink-tbl">
+		<thead>
+			<tr>
+				<th>道具</th>
+				<th>关卡</th>
+				<th>日文</th>
+				<th>小关</th>
+				<th>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></th>
+				<th>期望值</th>
+				<th>每 360 统率力</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th rowspan="4">土豪猫</th>
+				<td rowspan="3"><a href="/battle-cats-info/online/stage.html?s=1-0">星期一关卡</a></td>
+				<td rowspan="3">月曜ステージ</td>
+				<td>富二代的豪宅 初级</td>
+				<td>60</td>
+				<td>0.1</td>
+				<td>0.6</td>
+			</tr>
+			<tr>
+				<td>富二代的豪宅 中级</td>
+				<td>120</td>
+				<td>0.25</td>
+				<td>0.75</td>
+			</tr>
+			<tr>
+				<td>富二代的豪宅 高级</td>
+				<td>180</td>
+				<td>0.5</td>
+				<td>1</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-73">游击星期一关卡</a></td>
+				<td>ゲリラ月曜ステージ</td>
+				<td>富二代的豪宅 超高级</td>
+				<td>200</td>
+				<td>1</td>
+				<td>1.8</td>
+			</tr>
+			<tr>
+				<th rowspan="4">加速</th>
+				<td rowspan="3"><a href="/battle-cats-info/online/stage.html?s=1-1">星期二关卡</a></td>
+				<td rowspan="3">火曜ステージ</td>
+				<td>极速战斗者 初级</td>
+				<td>40</td>
+				<td>0.2</td>
+				<td>1.8</td>
+			</tr>
+			<tr>
+				<td>极速战斗者 中级</td>
+				<td>80</td>
+				<td>0.5</td>
+				<td>2.25</td>
+			</tr>
+			<tr>
+				<td>极速战斗者 高级</td>
+				<td>120</td>
+				<td>1</td>
+				<td>3</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-74">游击星期二关卡</a></td>
+				<td>ゲリラ火曜ステージ</td>
+				<td>极速战斗者 超高级</td>
+				<td>200</td>
+				<td>2</td>
+				<td>3.6</td>
+			</tr>
+			<tr>
+				<th rowspan="4">洞悉先机</th>
+				<td rowspan="3"><a href="/battle-cats-info/online/stage.html?s=1-2">星期三关卡</a></td>
+				<td rowspan="3">水曜ステージ</td>
+				<td>谋略道场 初级</td>
+				<td>40</td>
+				<td>0.1</td>
+				<td>0.9</td>
+			</tr>
+			<tr>
+				<td>谋略道场 中级</td>
+				<td>60</td>
+				<td>0.25</td>
+				<td>1.5</td>
+			</tr>
+			<tr>
+				<td>谋略道场 高级</td>
+				<td>80</td>
+				<td>0.5</td>
+				<td>2.25</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-75">游击星期三关卡</a></td>
+				<td>ゲリラ水曜ステージ</td>
+				<td>谋略道场 超高级</td>
+				<td>150</td>
+				<td>1</td>
+				<td>2.4</td>
+			</tr>
+			<tr>
+				<th rowspan="4">狙击手</th>
+				<td rowspan="3"><a href="/battle-cats-info/online/stage.html?s=1-3">星期四关卡</a></td>
+				<td rowspan="3">木曜ステージ</td>
+				<td>狙击神人 初级</td>
+				<td>60</td>
+				<td>0.1</td>
+				<td>0.6</td>
+			</tr>
+			<tr>
+				<td>狙击神人 中级</td>
+				<td>80</td>
+				<td>0.25</td>
+				<td>1.125</td>
+			</tr>
+			<tr>
+				<td>狙击神人 高级</td>
+				<td>120</td>
+				<td>50</td>
+				<td>1.5</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-76">游击星期四关卡</a></td>
+				<td>ゲリラ木曜ステー</td>
+				<td>狙击神人 超高级</td>
+				<td>200</td>
+				<td>1</td>
+				<td>1.8</td>
+			</tr>
+			<tr>
+				<th rowspan="4">猫型电脑</th>
+				<td rowspan="3"><a href="/battle-cats-info/online/stage.html?s=1-4">星期五关卡</a></td>
+				<td rowspan="3">金曜ステージ</td>
+				<td>猫咪也能做的事 初级</td>
+				<td>60</td>
+				<td>0.3</td>
+				<td>1.8</td>
+			</tr>
+			<tr>
+				<td>猫咪也能做的事 中级</td>
+				<td>80</td>
+				<td>0.6</td>
+				<td>2.7</td>
+			</tr>
+			<tr>
+				<td>猫咪也能做的事 高级</td>
+				<td>100</td>
+				<td>1</td>
+				<td>3.6</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-77">游击星期五关卡</a></td>
+				<td>ゲリラ金曜ステージ</td>
+				<td>猫咪也能做的事 超高级</td>
+				<td>170</td>
+				<td>2</td>
+				<td>4.24</td>
+			</tr>
+			<tr>
+				<th>加速</th>
+				<td rowspan="6"><a href="/battle-cats-info/online/stage.html?s=1-182">活动全明星 超级豪华大礼</a></td>
+				<td rowspan="6">略…</td>
+				<td rowspan="6">发礼物了！ 超级难</td>
+				<td rowspan="6">300</td>
+				<td colspan="2">0.666…</td>
+			</tr>
+			<tr>
+				<th>宝物雷达</th>
+				<td colspan="2">0.333…</td>
+			</tr>
+			<tr>
+				<th>土豪猫</th>
+				<td colspan="2">0.333…</td>
+			</tr>
+			<tr>
+				<th>猫型电脑</th>
+				<td colspan="2">0.666…</td>
+			</tr>
+			<tr>
+				<th>洞悉先机</th>
+				<td colspan="2">0.333…</td>
+			</tr>
+			<tr>
+				<th>狙击手</th>
+				<td colspan="2">0.333…</td>
+			</tr>
+			<tr>
+				<th>加速</th>
+				<td rowspan="6" colspan="3">招福转蛋券关卡</td>
+				<td rowspan="6">100</td>
+				<td>0.12</td>
+				<td>0.37</td>
+			</tr>
+			<tr>
+				<th>宝物雷达</th>
+				<td>0.06</td>
+				<td>0.17</td>
+			</tr>
+			<tr>
+				<th>土豪猫</th>
+				<td>0.08</td>
+				<td>0.23</td>
+			</tr>
+			<tr>
+				<th>猫型电脑</th>
+				<td>0.08</td>
+				<td>0.25</td>
+			</tr>
+			<tr>
+				<th>洞悉先机</th>
+				<td>0.08</td>
+				<td>0.23</td>
+			</tr>
+			<tr>
+				<th>狙击手</th>
+				<td>0.08</td>
+				<td>0.23</td>
+			</tr>
+			<tr>
+				<th rowspan="2">加速</th>
+				<td rowspan="4"><a href="/battle-cats-info/online/stage.html?s=1-182">传说的开始</a></td>
+				<td rowspan="4">伝説のはじまり</td>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-182-0">天摇地动</a></td>
+				<td rowspan="2">50 + 宝物雷达 × 1</td>
+				<td rowspan="2">1</td>
+				<td rowspan="2">7.2</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=0-0-1">恐怖再现</a></td>
+			</tr>
+			<tr>
+				<th>土豪猫</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=0-0-6">牧场的守护者</a></td>
+				<td>70 + 宝物雷达 × 1</td>
+				<td>1</td>
+				<td>5.14</td>
+			</tr>
+			<tr>
+				<th>洞悉先机</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=0-0-2">疲累日落</a></td>
+				<td>55 + 宝物雷达 × 1</td>
+				<td>1</td>
+				<td>6.55</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3>经验值关卡</h3>
+	<table class="blue-tbl">
+		<thead>
+			<tr>
+				<th colspan="2">关卡</th>
+				<th colspan="2">日文</th>
+				<th>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></th>
+				<th>关卡本身 XP（+洞悉先机）</th>
+				<th>最大掉落 XP</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th colspan="2"><a href="/battle-cats-info/online/stage.html?s=1-27">周末关卡</a></th>
+				<th colspan="2">土日ステージ</th>
+				<td rowspan="6">500</td>
+				<td rowspan="2">约 62 万</td>
+				<td rowspan="2">10 万</td>
+			</tr>
+			<tr>
+				<th colspan="2"><a href="/battle-cats-info/online/stage.html?s=1-28">游击战经验值喵！</a></th>
+				<th colspan="2">ゲリラ経験値にゃ！</th>
+			</tr>
+			<tr>
+				<th colspan="2"><a href="/battle-cats-info/online/stage.html?s=1-59">超级游击经验值喵！</a></th>
+				<th colspan="2">超ゲリラ経験値にゃ！</th>
+				<td>约 73 万</td>
+				<td>53 万</td>
+			</tr>
+			<tr>
+				<th colspan="2"><a href="/battle-cats-info/online/stage.html?s=1-124">终极游击经验值喵！</a></th>
+				<th colspan="2">極ゲリラ経験値にゃ！</th>
+				<td>约 87 万</td>
+				<td>123 万</td>
+			</tr>
+			<tr>
+				<th colspan="2"><a href="/battle-cats-info/online/stage.html?s=1-155">超终极游击经验值喵！</a></th>
+				<th colspan="2">超極ゲリラ経験値にゃ！</th>
+				<td>约 104 万</td>
+				<td>203 万</td>
+			</tr>
+			<tr>
+				<th colspan="2"><a href="/battle-cats-info/online/stage.html?s=1-319">超终极恶游击经验值喵！</a></th>
+				<th colspan="2">超極悪ゲリラ経験値にゃ！</th>
+				<td>约 138 万</td>
+				<td>323 万</td>
+			</tr>
+			<tr>
+				<th rowspan="2"><a href="/battle-cats-info/online/stage.html?s=1-250">终末连战场</a></th>
+				<th><a href="/battle-cats-info/online/stage.html?s=1-250-0">一之修练 初级</a></th>
+				<th rowspan="2">終末ノ連戦場</th>
+				<th>一の修練 初級</th>
+				<td>100</td>
+				<td>约 4.6 万</td>
+				<td>75 万</td>
+			</tr>
+			<tr>
+				<th><a href="/battle-cats-info/online/stage.html?s=1-250-1">一之修练 困难</a></th>
+				<th>一の修練 激ムズ</th>
+				<td>300</td>
+				<td>约 10 万</td>
+				<td>270 万</td>
+			</tr>
+		</tbody>
+	</table>
+	※游击经验值喵系列皆已最后一关计算
+	<br>
+	※开放时只能通关一次
+	<h3>猫薄荷</h3>
+	<table class="green-tbl">
+		<thead>
+			<tr>
+				<th>开放时间</th>
+				<th>地图</th>
+				<th>日文</th>
+				<th>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></th>
+				<th colspan="2">关卡</th>
+				<th>奖励</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th rowspan="5">
+					全天开放
+				</th>
+				<td rowspan="5">
+					<a class="internal-link" href="/battle-cats-info/online/stage.html?s=1-422" data-href="/battle-cats-info/online/stage.html?s=1-422">进化的猫薄荷</a>
+				</td>
+				<td rowspan="5">
+					進化のマタタビ
+				</td>
+				<td rowspan="5">
+					200
+				</td>
+				<td colspan="2">
+					翡翠诱惑
+				</td>
+				<td rowspan="5">
+					#1
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					紫电一闪
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					红色热情
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					苍天幻惑
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					神秘光芒
+				</td>
+			</tr>
+			<tr>
+				<th rowspan="7">每天固定时段</th>
+				<td rowspan="7"><a href="/battle-cats-info/online/stage.html?s=1-162">进化的古代猫薄荷</a></td>
+				<td rowspan="7">進化の古代マタタビ</td>
+				<td rowspan="7">300</td>
+				<td rowspan="7">古代神秘　极难</td>
+				<td><a href="/battle-cats-info/online/stage.html?s=4-22">太古的鲜血 极难</a></td>
+				<td rowspan="7">表关无奖励
+					<br>100%进入EX关
+					<br>EX关平分机率
+					<br>1%果实
+					<br>99%种子</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=4-22-1">太古的振翅 极难</a></td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=4-22-2">太古的黑星 极难</a></td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=4-22-3">太古的天界 极难</a></td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=4-22-4">太古的异梦 极难</a></td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=4-22-5">太古的铁坑 极难</a></td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=4-22-6">太古的死海 极难</a></td>
+			</tr>
+			<tr>
+				<th>周末固定时段</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-222">进化的彩虹猫薄荷</a></td>
+				<td>進化の虹マタタビ</td>
+				<td>350</td>
+				<td>极彩色的真实　极难</td>
+				<td>奇迹的虹彩种　极难</td>
+				<td>表关100%果实
+					<br>40%进入里关
+					<br>里关100%种子</td>
+			</tr>
+			<tr>
+				<th rowspan="4">每天固定时段</th>
+				<td rowspan="4"><a href="/battle-cats-info/online/stage.html?s=1-274">进化的恶猫薄荷</a></td>
+				<td rowspan="4">進化の悪マタタビ</td>
+				<td rowspan="4">300</td>
+				<td colspan="2">恶魔的自言自语 超级难（无恶魔城）</td>
+				<td>5% 种子 × 1</td>
+			</tr>
+			<tr>
+				<td colspan="2">恶魔的自言自语 极难（无恶魔城）</td>
+				<td>10% 种子 × 1</td>
+			</tr>
+			<tr>
+				<td colspan="2">恶魔的喃喃细语 极难（有恶魔城）</td>
+				<td>100% 种子 × 1</td>
+			</tr>
+			<tr>
+				<td colspan="2">恶魔的喃喃细语 超极难（有恶魔城）</td>
+				<td>25% 种子 × 2
+					<br>75% 种子 × 1</td>
+			</tr>
+			<tr>
+				<th>每天固定时段</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-326">进化的彩虹兽石</a></td>
+				<td>進化の虹獣石</td>
+				<td>1,000</td>
+				<td colspan="2">天灾七道光 超极难</td>
+				<td>100% 种子</td>
+			</tr>
+			<tr>
+				<th>周末固定时段 不定期开放</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=1-118">猫薄荷挑战</a></td>
+				<td>マタタビチャレンジ</td>
+				<td>500</td>
+				<td colspan="2">分三种难易度
+					<br>周一到周五的薄荷关卡+奇迹的彩虹猫薄荷</td>
+				<td>前五关 #1
+					<br>尾关 #3</td>
+			</tr>
+		</tbody>
+	</table>#1 各色猫薄荷关卡奖励
+	<table class="pink-tbl">
+		<thead>
+			<tr>
+				<th>种子</th>
+				<th>果实</th>
+				<th>彩虹果实</th>
+				<th>无掉落</th>
+				<th>EX里关机率</th>
+				<th>EX 关卡掉落</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>27.2%</td>
+				<td>60%</td>
+				<td>2.82%</td>
+				<td>9.98%</td>
+				<td>15%</td>
+				<td>#2</td>
+			</tr>
+		</tbody>
+	</table>#2 猫薄荷 EX 关卡奖励
+	<table class="pink-tbl">
+		<thead>
+			<tr>
+				<th>EX里关</th>
+				<th>种子</th>
+				<th>果实</th>
+				<th>彩虹果实</th>
+				<th>备注</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>白天背景</th>
+				<td>14.95%</td>
+				<td>50.05%</td>
+				<td>35%</td>
+				<td rowspan="3">各 EX 关卡平分机率</td>
+			</tr>
+			<tr>
+				<th>傍晚背景</th>
+				<td>9.5%</td>
+				<td>40.5%</td>
+				<td>50%</td>
+			</tr>
+			<tr>
+				<th>晚上背景</th>
+				<td>4.5%</td>
+				<td>25.5%</td>
+				<td>70%</td>
+			</tr>
+		</tbody>
+	</table>#3 猫薄荷挑战 EX 关卡奖励
+	<table class="pink-tbl">
+		<thead>
+			<tr>
+				<th>EX尾关</th>
+				<th>果实</th>
+				<th>彩虹果实</th>
+				<th>备注</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>白天背景</th>
+				<td>65%</td>
+				<td>35%</td>
+				<td rowspan="3">各 EX 关卡平分机率</td>
+			</tr>
+			<tr>
+				<th>傍晚背景</th>
+				<td>50%</td>
+				<td>50%</td>
+			</tr>
+			<tr>
+				<th>晚上背景</th>
+				<td>30%</td>
+				<td>70%</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>发掘地图</h3>
+	<table>
+		<thead>
+			<tr>
+				<th colspan="3">发掘地图资讯</th>
+				<th colspan="4">常规地图</th>
+				<th colspan="4">本能珠珠地图</th>
+				<th colspan="4">兽石地图</th>
+			</tr>
+			<tr>
+				<th>发掘Lv</th>
+				<th>开始角色</th>
+				<th>对应章节</th>
+				<th>粗劣</th>
+				<th>普通</th>
+				<th>最棒</th>
+				<th>总和</th>
+				<th>起源</th>
+				<th>顶点</th>
+				<th>秘境</th>
+				<th>总和</th>
+				<th>粗劣</th>
+				<th>普通</th>
+				<th>最棒</th>
+				<th>猎人的地图</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>1</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=130">狼与少女</a></td>
+				<td>Sol 18-6</td>
+				<td>12.5%</td>
+				<td>6.5%</td>
+				<td></td>
+				<td>19%</td>
+				<td>22.5%</td>
+				<td>8.5%</td>
+				<td></td>
+				<td>31%</td>
+				<td>50%</td>
+				<td></td>
+				<td></td>
+				<td>Ⅰ</td>
+			</tr>
+			<tr>
+				<th>2</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=172">小战士猫弹</a></td>
+				<td>Sol 23-6</td>
+				<td>7.5%</td>
+				<td>6.5%</td>
+				<td></td>
+				<td>14%</td>
+				<td>18.5%</td>
+				<td>16.5%</td>
+				<td></td>
+				<td>35%</td>
+				<td>50%</td>
+				<td></td>
+				<td></td>
+				<td>Ⅰ</td>
+			</tr>
+			<tr>
+				<th>3</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=268">猫红帽咪娜</a></td>
+				<td>Sol 28-6</td>
+				<td>3.5%</td>
+				<td>9.5%</td>
+				<td>2%</td>
+				<td>15%</td>
+				<td>13.5%</td>
+				<td>18.5%</td>
+				<td>3%</td>
+				<td>35%</td>
+				<td></td>
+				<td>50%</td>
+				<td></td>
+				<td>Ⅰ</td>
+			</tr>
+			<tr>
+				<th>4</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=323">宫木武藏</a></td>
+				<td>Sol 37-6</td>
+				<td>2.6%</td>
+				<td>7.2%</td>
+				<td>5.2%</td>
+				<td>15%</td>
+				<td>13.2%</td>
+				<td>12.6%</td>
+				<td>9.2%</td>
+				<td>35%</td>
+				<td></td>
+				<td>50%</td>
+				<td></td>
+				<td>Ⅱ</td>
+			</tr>
+			<tr>
+				<th>5</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=426">喷喷猫骑士</a></td>
+				<td>Sol 49-1</td>
+				<td>2.5%</td>
+				<td>4.5%</td>
+				<td>7.5%</td>
+				<td>14.5%</td>
+				<td>6.5%</td>
+				<td>11.5%</td>
+				<td>17.5%</td>
+				<td>35.5%</td>
+				<td></td>
+				<td>50%</td>
+				<td></td>
+				<td>Ⅱ</td>
+			</tr>
+			<tr>
+				<th>6</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=464">土偶喵丸</a></td>
+				<td>UL 12-6</td>
+				<td></td>
+				<td>4.7%</td>
+				<td>10.7%</td>
+				<td>15.4%</td>
+				<td></td>
+				<td>11.8%</td>
+				<td>22.8%</td>
+				<td>34.6%</td>
+				<td></td>
+				<td></td>
+				<td>50%</td>
+				<td>Ⅲ</td>
+			</tr>
+			<tr>
+				<th>7</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=532">巨狼与乌尔斯</a></td>
+				<td>UL 21-6</td>
+				<td></td>
+				<td>9%</td>
+				<td></td>
+				<td>9%</td>
+				<td></td>
+				<td>6%</td>
+				<td>30%</td>
+				<td>36%</td>
+				<td></td>
+				<td></td>
+				<td>55%</td>
+				<td>Ⅲ</td>
+			</tr>
+			<tr>
+				<th>8</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=613">古神面多龙</a></td>
+				<td>UL 36-6</td>
+				<td></td>
+				<td>5%</td>
+				<td></td>
+				<td>5%</td>
+				<td></td>
+				<td></td>
+				<td>35%</td>
+				<td>35%</td>
+				<td></td>
+				<td></td>
+				<td>60%</td>
+				<td>Ⅲ</td>
+			</tr>
+			<tr>
+				<th>9</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=653">古兽纳拉</a></td>
+				<td>UL 43-6</td>
+				<td></td>
+				<td>2%</td>
+				<td></td>
+				<td>2%</td>
+				<td></td>
+				<td></td>
+				<td>33%</td>
+				<td>33%</td>
+				<td></td>
+				<td></td>
+				<td>65%</td>
+				<td>Ⅲ</td>
+			</tr>
+			<tr>
+				<th>10</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=691">远古的蛋：N000</a></td>
+				<td>UL 49-1</td>
+				<td></td>
+				<td>2%</td>
+				<td></td>
+				<td>2%</td>
+				<td></td>
+				<td></td>
+				<td>33%</td>
+				<td>33%</td>
+				<td></td>
+				<td></td>
+				<td>65%</td>
+				<td>Ⅳ</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>常规地图</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>品质</th>
+				<th>关卡</th>
+				<th>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></th>
+				<th>奖励</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th rowspan="3">粗劣</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-0">道具古战场</a></td>
+				<td rowspan="9">100</td>
+				<td>任意一种战斗道具 × 2</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-1">维他命溪谷</a></td>
+				<td>任意一种喵力达 × 1</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-3">精神与时间的小屋</a></td>
+				<td>XP 50 万</td>
+			</tr>
+			<tr>
+				<th rowspan="3">普通</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-7">维他命火山</a></td>
+				<td>任意一种喵力达 × 2</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-4">精神与时间的洞窟</a></td>
+				<td>XP 100 万</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-2">猫咪券★猎人</a></td>
+				<td>63% 猫咪券 x 1
+					<br>27% 猫咪券 x 2
+					<br>10% 猫咪券 x 3</td>
+			</tr>
+			<tr>
+				<th rowspan="3">最棒</th>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-6">猫眼洞窟</a></td>
+				<td>任意一种猫眼石 × 1</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-5">精神与时间的迷宫</a></td>
+				<td>XP 200 万</td>
+			</tr>
+			<tr>
+				<td><a href="/battle-cats-info/online/stage.html?s=12-8">猫咪券★猎人G</a></td>
+				<td>63% 猫咪券 x 2
+					<br>27% 猫咪券 x 3
+					<br>10% 猫咪券 x 4</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>猎人的地图</h3>
+	<table>
+		<thead>
+			<tr>
+				<th></th>
+				<th><a href="/battle-cats-info/online/stage.html?s=12-60">猎人的地图Ⅰ</a></th>
+				<th><a href="/battle-cats-info/online/stage.html?s=12-61">猎人的地图Ⅱ</a></th>
+				<th><a href="/battle-cats-info/online/stage.html?s=12-62">猎人的地图Ⅲ</a></th>
+				<th colspan="3"><a href="/battle-cats-info/online/stage.html?s=12-66">猎人的地图Ⅳ</a></th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th>发掘Lv</th>
+				<td>1~3</td>
+				<td>4~5</td>
+				<td>6~9</td>
+				<td colspan="3">10~11</td>
+			</tr>
+			<tr>
+				<th>开始角色</th>
+				<td><a href="/battle-cats-info/online/unit.html?id=130">狼与少女</a></td>
+				<td><a href="/battle-cats-info/online/unit.html?id=323">宫木武藏</a></td>
+				<td><a href="/battle-cats-info/online/unit.html?id=464">土偶喵丸</a></td>
+				<td colspan="3"><a href="/battle-cats-info/online/unit.html?id=691">远古的蛋：N000</a></td>
+			</tr>
+			<tr>
+				<th>对应章节</th>
+				<td>Sol 18-6
+					<br><a href="/battle-cats-info/online/stage.html?s=0-17-5">越狱隧道 - 大逃亡</a></td>
+				<td>Sol 37-6
+					<br><a href="/battle-cats-info/online/stage.html?s=0-36-5">豪来坞帝国 - 大胆换囚影城</a></td>
+				<td>UL 12-6
+					<br><a href="/battle-cats-info/online/stage.html?s=9-11-5">打从魂魄的归化 - 原始旅居魂</a></td>
+				<td colspan="3">UL 49-1
+					<br><a href="/battle-cats-info/online/stage.html?s=9-48">古代神木 - 起源的觉醒</a></td>
+			</tr>
+			<tr>
+				<th>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></th>
+				<td>200</td>
+				<td>250</td>
+				<td>300</td>
+				<td colspan="3">300</td>
+			</tr>
+			<tr>
+				<th style="color: #fa1eff;">紫兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/167.png"></th>
+				<td rowspan="2">100% 2颗</td>
+				<td rowspan="2">30% 2颗
+					<br>40% 3颗
+					<br>30% 4颗</td>
+				<td rowspan="2">30% 3颗
+					<br>40% 4颗
+					<br>30% 5颗</td>
+				<td rowspan="2">10% 4颗
+					<br>60% 5颗
+					<br>30% 6颗</td>
+				<td rowspan="5">40%进入
+					<br>EX里关</td>
+				<td rowspan="2">40% 5颗兽石
+					<br>40% 3颗结晶
+					<br>20% 4颗结晶</td>
+			</tr>
+			<tr>
+				<th style="color:#ef5350;">红兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/168.png"></th>
+			</tr>
+			<tr>
+				<th style="color: #2596be;">苍兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/169.png"></th>
+				<td rowspan="3"></td>
+				<td rowspan="2">50% 1颗
+					<br>50% 2颗</td>
+				<td rowspan="2">30% 1颗
+					<br>40% 2颗
+					<br>30% 3颗</td>
+				<td rowspan="2">58% 2颗
+					<br>32% 3颗
+					<br>10% 4颗</td>
+				<td rowspan="2">40% 3颗兽石
+					<br>20% 1颗结晶
+					<br>40% 2颗结晶</td>
+			</tr>
+			<tr>
+				<th style="color:#558b2f;">翠兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/170.png"></th>
+			</tr>
+			<tr>
+				<th style="color:#ff8f00;">黄兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/171.png"></th>
+				<td>-</td>
+				<td>100% 1颗</td>
+				<td>70% 1颗
+					<br>30% 2颗</td>
+				<td>50% 1颗兽石
+					<br>50% 1颗结晶</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h3>超兽讨伐关卡</h3>
+	<figure class="table">
+		<table>
+			<thead>
+				<tr>
+					<th>关卡</th>
+					<th>项目</th>
+					<th colspan="4">1~4</th>
+					<th colspan="5">5~10</th>
+					<th colspan="6">11~16</th>
+					<th colspan="3">17~19</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th rowspan="3">甲普拉密林</th>
+					<td>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></td>
+					<td colspan="4">100</td>
+					<td colspan="6">150</td>
+					<td colspan="6">200</td>
+					<td colspan="3">250</td>
+				</tr>
+				<tr>
+					<td><span style="color:#ef5350;">红兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/168.png"></span> / <span style="color: #fa1eff;">紫兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/167.png"></span></td>
+					<td>15%</td>
+					<td>20%</td>
+					<td colspan="2">30%</td>
+					<td colspan="6">70%</td>
+					<td colspan="6">72%</td>
+					<td colspan="3">130%</td>
+				</tr>
+				<tr>
+					<td><span style="color: #2596be;">苍兽石</span><img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/169.png"> / <span style="color:#558b2f;">翠兽石</span><img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/170.png"></td>
+					<td colspan="10">-</td>
+					<td colspan="9">5%</td>
+				</tr>
+				<tr>
+					<th rowspan="4">亚蜥比沙漠</th>
+					<td>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></td>
+					<td colspan="4">150</td>
+					<td colspan="6">200</td>
+					<td colspan="9">250</td>
+				</tr>
+				<tr>
+					<td><span style="color:#ef5350;">红兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/168.png"></span> / <span style="color: #fa1eff;">紫兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/167.png"></span></td>
+					<td>3%</td>
+					<td>4.5%</td>
+					<td>6%</td>
+					<td>12.5%</td>
+					<td colspan="6">15%</td>
+					<td colspan="6">16.5%</td>
+					<td colspan="3">16%</td>
+				</tr>
+				<tr>
+					<td><span style="color: #2596be;">苍兽石</span><img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/169.png"> / <span style="color:#558b2f;">翠兽石</span><img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/170.png"></td>
+					<td>7%</td>
+					<td>10.5%</td>
+					<td>14%</td>
+					<td>16.5%</td>
+					<td colspan="6">35%</td>
+					<td colspan="6">38.5%</td>
+					<td colspan="3">60.5%</td>
+				</tr>
+				<tr>
+					<td style="color:#ff8f00;">黄兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/171.png"></td>
+					<td colspan="10">-</td>
+					<td colspan="9">5%</td>
+				</tr>
+				<tr>
+					<th rowspan="4">将弗裂火山</th>
+					<td>统率力<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/105.png"></td>
+					<td colspan="4">200</td>
+					<td colspan="15">250</td>
+				</tr>
+				<tr>
+					<td><span style="color:#ef5350;">红兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/168.png"></span> / <span style="color: #fa1eff;">紫兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/167.png"></span></td>
+					<td rowspan="3">4%</td>
+					<td rowspan="3">6%</td>
+					<td rowspan="3">8%</td>
+					<td rowspan="3">9.5%</td>
+					<td colspan="6" rowspan="2">19%</td>
+					<td colspan="6" rowspan="2">18.7%</td>
+					<td colspan="3">16.2%</td>
+				</tr>
+				<tr>
+					<td><span style="color: #2596be;">苍兽石</span><img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/169.png"> / <span style="color:#558b2f;">翠兽石</span><img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/170.png"></td>
+					<td colspan="3">16.3%</td>
+				</tr>
+				<tr>
+					<td style="color:#ff8f00;">黄兽石<img loading="lazy" class="icon" src="/battle-cats-info/online/img/r/171.png"></td>
+					<td colspan="6">24%</td>
+					<td colspan="6">25.2%</td>
+					<td colspan="3">35%</td>
+				</tr>
+			</tbody>
+		</table>
+	</figure>
+	<figure class="table">
+		<table>
+			<thead>
+				<tr>
+					<th></th>
+					<th>7:00 ~ 11:00</th>
+					<th>12:00 ~ 16:00</th>
+					<th>19:00 ~ 23:00</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Mon</th>
+					<td style="color:#558b2f;">密林</td>
+					<td style="color:#ff8f00;">沙漠</td>
+					<td style="color:#ef5350;">火山</td>
+				</tr>
+				<tr>
+					<th>Tue</th>
+					<td style="color:#ef5350;">火山</td>
+					<td style="color:#558b2f;">密林</td>
+					<td style="color:#ff8f00;">沙漠</td>
+				</tr>
+				<tr>
+					<th>Wed</th>
+					<td style="color:#ff8f00;">沙漠</td>
+					<td style="color:#ef5350;">火山</td>
+					<td style="color:#558b2f;">密林</td>
+				</tr>
+				<tr>
+					<th>Thu</th>
+					<td style="color:#558b2f;">密林</td>
+					<td style="color:#ff8f00;">沙漠</td>
+					<td style="color:#ef5350;">火山</td>
+				</tr>
+				<tr>
+					<th>Fri</th>
+					<td>火山</td>
+					<td style="color:#558b2f;">密林</td>
+					<td style="color:#ff8f00;">沙漠</td>
+				</tr>
+				<tr>
+					<th>Sat</th>
+					<td style="color:#ff8f00;">沙漠</td>
+					<td style="color:#ef5350;">火山</td>
+					<td style="color:#558b2f;">密林</td>
+				</tr>
+				<tr>
+					<th>Sun</th>
+					<td style="color:#558b2f;">密林</td>
+					<td style="color:#ff8f00;">沙漠</td>
+					<td style="color:#ef5350;">火山</td>
+				</tr>
+			</tbody>
+		</table>
+	</figure>
+	<p>※甲普拉密林需要通过世界篇第3章解放，亚蜥比沙漠需要通过未来篇第1章解放，将弗裂火山需要通过未来篇第3章解放
+	<br>※超兽讨伐关卡过关奖励是城堡素材、各种兽石中挑选一个掉落
+	<br>※标示为平均期望值，不是实际掉落机率
+	<br>※如有复数奖励在同一格，则代表各自的机率，如在「红兽石 / 紫兽石」标示 4% 代表红兽石与紫兽石的期望值都是 4%
+	<br>※将弗裂火山的素材掉落机率省略
+	<br>※第 20 区是最终关，只会掉落一次的稀有券</p>
+</div>
+</body>
+</html>

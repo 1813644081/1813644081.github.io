@@ -1,0 +1,78 @@
+{
+	"name": "猫咪大战争 中文资讯网站",
+	"short_name": "中文网",
+	"description": "猫咪大战争 (The Battle Cats) 简体中文资料网站：提供猫咪、敌人、关卡、转蛋、日程等资讯。",
+	"lang": "zh-CN",
+	"id": "/battle-cats-info/online/",
+	"dir": "ltr",
+	"start_url": "/battle-cats-info/online/",
+	"scope": "/battle-cats-info/online/",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#ffffff",
+	"theme_color": "#333333",
+	"categories": [
+		"reference",
+		"games"
+	],
+	"icons": [
+		{
+			"src": "/battle-cats-info/online/favicon-16x16.png",
+			"sizes": "16x16",
+			"type": "image/png"
+		},
+		{
+			"src": "/battle-cats-info/online/android-chrome-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/battle-cats-info/online/android-chrome-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/battle-cats-info/online/android-chrome-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	],
+	"shortcuts": [
+		{
+			"name": "猫咪搜寻",
+			"short_name": "猫咪",
+			"url": "/battle-cats-info/online/search.html",
+			"icons": [
+				{
+					"src": "/battle-cats-info/online/favicon-32x32.png",
+					"sizes": "32x32"
+				}
+			]
+		},
+		{
+			"name": "关卡资讯",
+			"short_name": "关卡",
+			"url": "/battle-cats-info/online/stage.html",
+			"icons": [
+				{
+					"src": "/battle-cats-info/online/favicon-32x32.png",
+					"sizes": "32x32"
+				}
+			]
+		},
+		{
+			"name": "转蛋一览",
+			"short_name": "转蛋",
+			"url": "/battle-cats-info/online/gachas.html",
+			"icons": [
+				{
+					"src": "/battle-cats-info/online/favicon-32x32.png",
+					"sizes": "32x32"
+				}
+			]
+		}
+	]
+}

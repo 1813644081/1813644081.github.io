@@ -1,0 +1,68 @@
+const language = {
+	"processing": "处理中...",
+	"loadingRecords": "载入中...",
+	"paginate": {
+		"first": "第一页",
+		"previous": "上一页",
+		"next": "下一页",
+		"last": "最后一页",
+	},
+	"emptyTable": "目前没有资料",
+	"buttons": {
+		"copySuccess": {
+			"_": "复制了 %d 笔资料",
+			"1": "复制了 1 笔资料",
+		},
+		"copyTitle": "已经复制到剪贴簿",
+		"excel": "Excel",
+		"pdf": "PDF",
+		"print": "列印",
+		"copy": "复制",
+		"colvis": "栏位显示",
+		"colvisRestore": "重置栏位显示",
+		"csv": "CSV",
+		"pageLength": {
+			"-1": "显示全部",
+			"_": "显示 %d 笔",
+		},
+		"createState": "建立状态",
+		"removeAllStates": "移除所有状态",
+		"removeState": "移除",
+		"renameState": "重新命名",
+		"savedStates": "储存状态",
+		"stateRestore": "状态 %d",
+		"updateState": "更新",
+		"collection": "更多",
+	},
+	"searchPanes": {
+		"collapse": {
+			"_": "搜寻面版 (%d)",
+			"0": "搜寻面版",
+		},
+		"emptyPanes": "没搜寻面版",
+		"loadMessage": "载入搜寻面版中...",
+		"clearMessage": "清空",
+		"count": "{total}",
+		"countFiltered": "{shown} ({total})",
+		"showMessage": "显示全部",
+		"collapseMessage": "折叠全部",
+		"title": "筛选条件 - %d",
+	},
+	"zeroRecords": "没有符合的资料",
+	"aria": {
+		"sortAscending": "：升幂排列",
+		"sortDescending": "：降幂排列",
+	},
+	"info": "显示第 _START_ 至 _END_ 笔结果，共 _TOTAL_ 笔",
+	"infoEmpty": "显示第 0 至 0 笔结果，共 0 笔",
+	"infoThousands": ",",
+	"lengthMenu": "显示 _MENU_ 笔结果",
+	"search": "搜寻：",
+	"searchPlaceholder": "请输入关键字",
+	"thousands": ",",
+	"infoFiltered": "(从 _MAX_ 笔结果中筛选)",
+};
+
+export {
+	language,
+};
