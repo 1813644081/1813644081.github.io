@@ -2,7 +2,7 @@
 // Generated at build time with the deployment and database versions baked in.
 
 const APP_VERSION = '16000003';
-const DEPLOYMENT_ID = '94dd2ab0a81a-pages-path-fix-1';
+const DEPLOYMENT_ID = '94dd2ab0a81a-pages-path-fix-2';
 const CACHE_NAME = `battlecatsinfo-v${DEPLOYMENT_ID}-${APP_VERSION}`;
 
 // App shell: static assets that rarely change between deployments.
@@ -67,7 +67,7 @@ const CDN_LIBRARY_PATTERNS = [
 self.addEventListener('install', (event) => {
 	event.waitUntil(
 		caches.open(CACHE_NAME).then((cache) => {
-			return cache.addAll(PRECACHE_URLS);
+			return cache.addAll(PRECACHE_URLS.map(url => new Request(url, {cache: 'reload'})));
 		}).then(() => {
 			// Activate the new service worker immediately without waiting for
 			// all tabs to close.
@@ -158,7 +158,7 @@ self.addEventListener('fetch', (event) => {
 					return cachedResponse;
 				}
 
-				return fetch(event.request).then((networkResponse) => {
+				return fetch(event.request, {cache: 'no-cache'}).then((networkResponse) => {
 					// Only cache successful responses.
 					if (networkResponse.ok) {
 						cache.put(cacheKey, networkResponse.clone());
