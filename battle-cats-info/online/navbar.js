@@ -265,12 +265,12 @@
 				};
 			});
 			appendSection('转蛋', '/battle-cats-info/online/gachas.html', gachasFound, item => ({
-				href: `/${item.path}`,
+				href: `/battle-cats-info/online/${item.path}`,
 				main: item.tw_name || item.jp_name || item.en_name,
 				sub: item.en_name || item.jp_name || '',
 			}));
 			appendSection('合作', '/battle-cats-info/online/collabs.html', collabsFound, item => ({
-				href: `/${item.path}`,
+				href: `/battle-cats-info/online/${item.path}`,
 				main: item.tw_name || item.jp_name || item.en_name,
 				sub: item.en_name || item.jp_name || '',
 			}));

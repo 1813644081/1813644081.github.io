@@ -7,7 +7,7 @@ async function loadAllTranslations() {
 	for (const name of translatorStores) {
 		db = await (class extends AutoIdb {
 			static storeName = name;
-			static src = `/${name}.json`;
+			static src = new URL(`${name}.json`, import.meta.url).href;
 		}).open();
 		db._data = null;
 	}

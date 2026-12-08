@@ -268,7 +268,7 @@ class SchemeIdb extends AutoIdb {
 
 	static async open(domain) {
 		return await super.open({
-			reloadSrc: `/${domain}_scheme.json`,
+			reloadSrc: new URL(`${domain}_scheme.json`, import.meta.url).href,
 			reloadExtra: domain,
 			checkKey: this.domainKeyRange(domain),
 		});

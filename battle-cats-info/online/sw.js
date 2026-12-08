@@ -2,7 +2,7 @@
 // Generated at build time with the deployment and database versions baked in.
 
 const APP_VERSION = '16000003';
-const DEPLOYMENT_ID = '94dd2ab0a81a-bmx7m10jz';
+const DEPLOYMENT_ID = '94dd2ab0a81a-pages-path-fix-1';
 const CACHE_NAME = `battlecatsinfo-v${DEPLOYMENT_ID}-${APP_VERSION}`;
 
 // App shell: static assets that rarely change between deployments.
