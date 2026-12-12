@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>东方迷宫3 中文百科 · 迷宫全书</title>
+<meta name="description" content="《东方的迷宫 Tri》中文资料库。探索 35 层交互地图，查询 48 位角色、敌人弱点、技能和物品，试算升级加点、符卡伤害和装备材料。">
+<meta name="theme-color" content="#102e36">
+<link rel="canonical" href="https://1813644081.github.io/touhou-labyrinth-3/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=39b75c42732c">
+
+</head><body>
+<a href="#content" class="skip">跳到正文</a>
+<div class="shell">
+<aside id="rail"><a class="brand" href="#home"><svg width="43" height="43" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M3 24 24 3l21 21-21 21z M10 24l14-14 14 14-14 14-7-7 7-7m7 7-14-14M10 24l7 7"/><circle cx="24" cy="24" r="3.4" fill="#db9961"/></svg><b>迷宫全书<small>东方迷宫 TRI</small></b></a>
+<nav id="nav"></nav>
+<div class="railend"><a href="../">← 返回个人博客</a><span></span> Steam 1.100a <br><small>Build 27262243 · 在线版</small></div></aside>
+<button id="veil" aria-label="收起导航"></button>
+<div class="main"><header><div class="headwrap">
+<button id="menu" aria-label="展开导航"></button>
+<div id="crumb"></div>
+<form id="search" role="search" autocomplete="off"><button aria-label="搜索" id="loupe"></button><input id="q" type="search" aria-label="搜索全书" placeholder="搜索人物、招式、物品或机制…" maxlength="120"><kbd>/</kbd></form>
+<a href="#saved" id="fave" aria-label="我的收藏"></a></div></header>
+<main id="content" tabindex="-1"><section id="boot-status" class="panel" role="status">
+<b>东方迷宫3 中文百科</b><small>正在加载地图、角色与资料索引…</small>
+<button type="button" class="retry">重新加载</button>
+</section><noscript>请开启浏览器 JavaScript 以查看本百科。</noscript></main>
+<footer><a href="../">返回博客首页</a><span>东方的迷宫 Tri　·　玩家资料集　/　含剧情与通关后内容</span><a href="#about">版本及数据说明 ↗</a></footer>
+</div></div>
+<button id="backtop" title="回到顶部" aria-label="回到顶部">↑</button>
+
+<script>
+addEventListener('error',function(event){
+  const box=document.getElementById('boot-status');
+  if(!box || !(event.target instanceof HTMLScriptElement || event instanceof ErrorEvent))return;
+  box.classList.add('failed');
+  box.querySelector('small').textContent='百科数据加载失败，请检查网络后重试。';
+  box.querySelector('button').onclick=()=>location.reload();
+},true);
+</script>
+<script defer src="data/core.js?v=7eaae5dc51a1"></script>
+<script defer src="data/maps.js?v=796307036512"></script>
+<script defer src="data/enemies.js?v=9acc918dad5a"></script>
+<script defer src="data/chars.js?v=424c35eceea0"></script>
+<script defer src="data/rewards.js?v=b4f3e7638af2"></script>
+<script defer src="app.js?v=bb5bd8729d6c"></script>
+</body></html>
